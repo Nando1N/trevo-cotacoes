@@ -7,8 +7,18 @@ import { ETAPAS } from "@/formato";
 const MOTIVOS = ["Achou caro", "Fechou com outra empresa", "Parou de responder", "Veículo sem cobertura", "Desistiu"];
 
 /** Troca a etapa. Perdida só vale com motivo. */
-export function MudarEtapa({ id, etapa, nome }: { id: string; etapa: string; nome: string }) {
-  const [pedindoMotivo, setPedindoMotivo] = useState(false);
+export function MudarEtapa({
+  id,
+  etapa,
+  nome,
+  perguntarMotivo = false,
+}: {
+  id: string;
+  etapa: string;
+  nome: string;
+  perguntarMotivo?: boolean;
+}) {
+  const [pedindoMotivo, setPedindoMotivo] = useState(perguntarMotivo);
   const [erro, setErro] = useState("");
   const [mudando, executar] = useTransition();
 
