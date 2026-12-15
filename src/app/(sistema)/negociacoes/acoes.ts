@@ -7,7 +7,7 @@ import { bancoDoServidor, bancoDoUsuario } from "@/banco/servidor";
 import { exigirPerfil } from "@/banco/sessao";
 import type { Retorno } from "@/componentes/formulario";
 import { calcular, entradaDa } from "@/cotacao/calcular";
-import type { Escolhas, Retrato } from "@/cotacao/retrato";
+import { type Escolhas, montarRetrato } from "@/cotacao/retrato";
 import { ESTADOS, ETAPAS, soDigitos } from "@/formato";
 import type { Json } from "@/banco/tipos";
 import type { ResultadoDaCotacao } from "@/motor/tipos";
@@ -130,23 +130,7 @@ export async function gerarCotacao(
   if (valores(resultado) !== valores(previa)) {
     return { erro: "A tabela mudou enquanto você cotava. Confira os valores novos e gere de novo.", resultado };
   }
-  const retrato: Retrato = {
-    cliente: { nome: n.cliente_nome, celular: n.cliente_celular, email: n.cliente_email },
-    veiculo: {
-      placa: n.placa,
-      tipo: n.tipo,
-      marca: n.marca,
-      modelo: n.modelo,
-      ano_modelo: n.ano_modelo,
-      valor_fipe_centavos: n.valor_fipe_centavos,
-      uf: n.uf,
-    },
-    vendedor: { nome: n.perfis.nome, whatsapp: n.perfis.whatsapp },
-    cotado_por: perfil.nome,
-    base: { id: n.base_id, nome: n.bases.nome },
-    data: escolhas.data,
-    resultado,
-  };
+  const retrato = montarRetrato(n, perfil.nome, escolhas.data, resultado);
   const { error } = await bancoDoServidor().rpc("gravar_cotacao", {
     p_negociacao: id,
     p_autor: perfil.id,

@@ -10,6 +10,7 @@
     "test": "vitest run",
     "tipos": "next typegen && tsc --noEmit",
     "carga": "tsx --env-file=.env.local scripts/carregar.ts",
+    "demonstracao": "tsx --env-file=.env.local scripts/demonstracao.ts",
     "banco": "supabase start",
     "test:banco": "node --env-file=.env.local scripts/testar-banco.mjs",
     "test:telas": "playwright test"
