@@ -1,0 +1,27 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "trevo-cotacoes",
+  // Portas próprias, para conviver com outros projetos na mesma máquina.
+  "api": { "enabled": true, "port": 56421, "schemas": ["public"], "max_rows": 1000 },
+  "db": {
+    "port": 56422,
+    "shadow_port": 56420,
+    "major_version": 17,
+    // A carga é o "npm run carga", que precisa do dados.json.
+    "seed": { "enabled": false }
+  },
+  "realtime": { "enabled": false },
+  "studio": { "enabled": false, "port": 56423 },
+  "local_smtp": { "enabled": false, "port": 56424 },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false, "port": 56427 },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:4350",
+    // Quem cria usuário é o administrador, dentro do sistema.
+    "enable_signup": false,
+    "minimum_password_length": 8,
+    "email": { "enabled": true, "enable_confirmations": false }
+  }
+}
