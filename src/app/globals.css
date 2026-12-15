@@ -154,6 +154,7 @@ textarea.codigo { font: 0.86rem/1.5 ui-monospace, Consolas, monospace; }
   .lista thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lista, .lista tbody, .lista tr, .lista td { display: block; }
   .lista tr { border-top: 1px solid var(--linha); padding: 14px 0; display: grid; gap: 8px; }
+  .lista tbody tr:first-child { border-top: 0; padding-top: 0; }
   .lista td { border: 0; padding: 0; }
   .lista td[data-rotulo] { display: flex; justify-content: space-between; gap: 16px; text-align: right; }
   .lista td[data-rotulo]::before { content: attr(data-rotulo); color: var(--cinza); font-weight: 400; text-align: left; flex: none; }
@@ -227,6 +228,51 @@ fieldset.plano-parte legend + * { clear: both; }
   .busca, .cabecalho-etapa, .mudar-etapa { flex: 1 1 100%; width: 100%; }
   .enviar, .enviar .acoes { width: 100%; }
   .enviar .acoes .botao { flex: 1 1 100%; }
+}
+
+/* início e funil */
+.numeros-do-dia { grid-template-columns: repeat(3, 1fr); gap: 0; }
+.numeros-do-dia > div { display: grid; align-content: start; padding-inline: clamp(12px, 2vw, 32px); border-left: 1px solid var(--linha); }
+.numeros-do-dia > div:first-child { border: 0; padding-left: 0; }
+.numeros-do-dia dt, .numeros-do-dia small { color: var(--cinza); line-height: 1.3; }
+.numeros-do-dia dd { font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fila li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(min-content, 225px); gap: 8px 24px; align-items: center; padding: 15px 0; border-top: 1px solid var(--linha); }
+.fila li:last-child { padding-bottom: 0; }
+.fila a:not(.botao) { font-weight: 600; }
+.fila .acoes { flex-wrap: nowrap; }
+.funil-etapas { display: none; }
+.funil { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.coluna { display: grid; gap: 12px; align-content: start; padding: 14px 10px; border-radius: 14px; background: #e6ecea; min-height: 60vh; min-width: 0; outline: 3px dashed transparent; outline-offset: -3px; }
+.coluna.sobre { outline-color: var(--placa); background: var(--placa-clara); }
+.coluna h2 { display: flex; justify-content: space-between; font-size: 1rem; padding: 0 6px; }
+.coluna h2 span { color: var(--cinza); font-variant-numeric: tabular-nums; }
+.coluna-vazia { padding: 16px 6px; color: var(--cinza); font-size: 0.9rem; }
+.ficha-funil { display: grid; gap: 6px; padding: 14px; border-radius: 10px; background: var(--papel); border: 1px solid var(--linha); cursor: grab; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; font-size: 0.94rem; }
+.ficha-funil.levando { opacity: 0.45; }
+.ficha-funil h3 a { color: var(--asfalto); }
+.ficha-funil .passo { justify-self: start; padding: 2px 8px; border-radius: 6px; background: var(--alerta-clara); font-weight: 600; }
+.ficha-funil .mudar-etapa { min-width: 0; margin-top: 4px; }
+.ficha-funil select { min-height: 40px; padding: 4px 8px; font-size: 0.9rem; }
+@media (max-width: 1180px) {
+  .so-no-computador { display: none; }
+  .funil { grid-template-columns: minmax(0, 1fr); }
+  .funil-etapas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .funil-etapas button { min-height: 44px; padding: 6px 13px; border: 1.5px solid #8b9893; border-radius: 8px; background: var(--papel); }
+  .funil-etapas button[aria-pressed="true"] { background: var(--placa); border-color: var(--placa); color: #fff; }
+  .coluna { display: none; min-height: 0; }
+  .coluna.visivel { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .coluna h2, .coluna-vazia { grid-column: 1 / -1; }
+  .ficha-funil { cursor: auto; }
+}
+@media (max-width: 760px) {
+  .numeros-do-dia dt { font-size: 0.85rem; }
+  .fila li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .numeros-do-dia { grid-template-columns: 1fr; gap: 12px; }
+  .numeros-do-dia > div { grid-template-columns: 1fr auto; align-items: center; border: 0; padding: 0; }
+  .numeros-do-dia dd { font-size: 1.6rem; }
+  .numeros-do-dia small { grid-column: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
