@@ -486,6 +486,9 @@ isOneToOne: false
 "registrar_acesso":
 { Args: { "p_token": string }; Returns: undefined
                            },
+"salvar_adicional":
+{ Args: { "p_conflita_com": (string)[],"p_id": string,"p_nome": string,"p_preco_centavos": number }; Returns: number
+                           },
 "salvar_base":
 { Args: { "p_id": string,"p_nome": string,"p_publico": string,"p_regionais": (string)[] }; Returns: undefined
                            },
