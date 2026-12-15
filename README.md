@@ -1,3 +1,75 @@
-# Trevo Proteção Veicular
+<p align="center">
+  <img src="docs/imagens/simbolo.svg" width="96" alt="Símbolo da Trevo: um trevo rodoviário visto de cima">
+</p>
+<h1 align="center">Trevo Proteção Veicular</h1>
+<p align="center"><b>Do cliente à proposta, sem fazer conta.</b></p>
+<p align="center">
+  <a href="https://github.com/Nando1N/trevo-cotacoes/actions/workflows/testes.yml"><img src="https://github.com/Nando1N/trevo-cotacoes/actions/workflows/testes.yml/badge.svg" alt="Testes"></a>
+</p>
 
-Sistema para o vendedor cotar e enviar propostas de proteção veicular. Em construção.
+O vendedor cadastra o cliente e o veículo, compara os planos com o preço da tabela certa e envia um link. O cliente abre no celular, sem login. O administrador muda preços, planos e equipe sem chamar ninguém do código.
+
+![Demonstração: do cadastro à proposta aberta no celular](docs/imagens/demonstracao.webp)
+
+[Vídeo em alta](docs/imagens/demonstracao.mp4) · [Manual de como cotar](docs/manual.md) · [Documentação](docs/inicio.md)
+
+> A Trevo é uma marca fictícia, criada para um teste técnico. Pessoas e preços das imagens são inventados.
+
+## As telas
+
+| | |
+|---|---|
+| ![Início](docs/imagens/telas/inicio.webp)<br>**Início.** Quem chamar agora, e por quê | ![Planos](docs/imagens/telas/cotacao.webp)<br>**Cotador.** Planos lado a lado, com o que muda em negrito |
+| ![Funil](docs/imagens/telas/funil.webp)<br>**Funil.** Anda sozinho quando a cotação sai e a proposta vai | ![Conferência](docs/imagens/telas/conferencia.webp)<br>**Conferência.** Os dez casos oficiais contra as tabelas do banco |
+
+<p align="center"><img src="docs/imagens/telas/proposta.webp" width="620" alt="Proposta com os dois planos, serviços, participação e contato do vendedor"></p>
+
+## O que já funciona
+
+- Cotação de carro, moto e caminhão, com regional, tabela vigente, faixa, adicionais, cupom e adesão combinada
+- Busca FIPE que ajuda, mas não trava a venda quando cai
+- Cotação que ninguém altera depois de gerada, nem o administrador
+- Proposta pública que abre no celular e sai em PDF de uma página
+- Funil com histórico, motivo de perda e próximo passo de cada negociação
+- Configuração de regionais, bases, serviços, adicionais, planos, tabelas e usuários
+- Reajuste por tabela nova, com data para começar
+
+## Como o preço não erra
+
+- **O cálculo é separado de tudo.** [As 26 regras](docs/regras.md) são funções puras em [`src/motor`](src/motor), em centavos inteiros.
+- **O servidor calcula duas vezes**, na prévia e na hora de gravar. Se o preço mudou no meio, ele recusa e mostra o novo.
+- **O banco protege o resultado.** Permissões e imutabilidade valem mesmo que uma tela tenha defeito.
+- **Os casos oficiais rodam em três lugares**: nos testes, no banco local e na tela de Conferência.
+
+## Rodar pelo código
+
+Precisa de Node 24 e Docker.
+
+```bash
+npm install
+npm run banco              # sobe o Supabase local e aplica o esquema
+cp .env.example .env.local # preencha com os dados que o comando acima mostrou
+npm run carga              # carrega as tabelas e cria os dois acessos
+npm run demonstracao       # opcional: funil com clientes inventados
+npm run dev                # http://localhost:4350
+```
+
+A carga precisa do `dados.json` recebido no teste, na pasta `dados`. Ele tem os preços da operação e por isso [não está no repositório](dados/LEIA-ME.md). Sem ele, `npm test` roda com uma operação inventada e pula os casos oficiais.
+
+| Comando | O que confere |
+|---|---|
+| `npm test` | regras, formatos e próximo passo |
+| `npm run test:banco` | permissões e casos oficiais, no banco local |
+| `npm run test:telas` | a venda e a administração no navegador |
+
+## Documentação
+
+A pasta [`docs`](docs/inicio.md) é um cofre do Obsidian e também se lê aqui: [negócio](docs/negocio.md), [regras](docs/regras.md), [produto](docs/produto.md), [arquitetura](docs/arquitetura.md), [banco](docs/banco.md), [segurança](docs/seguranca.md), [decisões e o que ficou de fora](docs/decisoes.md), [publicação](docs/publicacao.md) e [como a IA participou](docs/uso-de-ia.md).
+
+## In English
+
+Trevo is a quoting system for vehicle protection sales, built for a technical test. A salesperson registers a client and a vehicle, compares plans priced from versioned tables, and sends a public proposal link. Quotes are immutable, money is stored in integer cents, and permissions are enforced by Postgres row level security. The brand, the people and the prices in the images are made up.
+
+## Licença
+
+[MIT](LICENSE).
