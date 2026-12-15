@@ -8,7 +8,10 @@
     "start": "next start -p 4350",
     "lint": "eslint",
     "test": "vitest run",
-    "tipos": "next typegen && tsc --noEmit"
+    "tipos": "next typegen && tsc --noEmit",
+    "carga": "tsx --env-file=.env.local scripts/carregar.ts",
+    "banco": "supabase start",
+    "test:banco": "node --env-file=.env.local scripts/testar-banco.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
