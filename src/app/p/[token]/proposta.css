@@ -1,0 +1,64 @@
+/* A proposta é um documento: uma folha, com a placa no topo. */
+.proposta { min-height: 100dvh; padding: clamp(0px, 3vw, 56px) clamp(0px, 3vw, 40px); background: #dfe6e3; }
+.folha { width: min(100%, 1020px); margin: 0 auto; background: var(--papel); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px #0d2a2126, 0 18px 50px -20px #0d2a2159; }
+.folha-topo { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; margin: 10px; padding: clamp(18px, 3vw, 34px); border: 2px solid #fff; outline: 10px solid var(--placa); border-radius: 8px; background: var(--placa); color: #fff; }
+.folha-topo dl { position: relative; z-index: 1; display: flex; gap: 28px; }
+.folha-topo dt { font-size: 0.85rem; color: #c4e2d7; }
+.folha-topo dd { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.folha-simbolo { position: absolute; left: 44%; top: 50%; translate: 0 -50%; opacity: 0.1; pointer-events: none; }
+.folha-parte { padding: clamp(22px, 3.6vw, 42px) clamp(18px, 4.4vw, 52px); display: grid; gap: 20px; }
+.folha-parte + .folha-parte { border-top: 1px solid var(--linha); }
+.vencida { margin: 10px 10px 0; padding: 14px clamp(14px, 4vw, 42px); background: var(--alerta); font-weight: 600; border-radius: 8px; }
+.abertura h1 { max-width: 24ch; overflow-wrap: anywhere; }
+.ficha { display: grid; gap: 16px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.ficha dt, .custos dt { font-size: 0.85rem; color: var(--cinza); }
+.ficha dd { font-weight: 600; overflow-wrap: anywhere; }
+
+.ofertas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.oferta { display: grid; gap: 12px; padding: clamp(18px, 2.4vw, 28px); border: 1px solid var(--linha); border-radius: 12px; min-width: 0; }
+.oferta header { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.oferta h2 { font-size: 1.4rem; }
+.oferta h3 { padding-top: 14px; border-top: 1px solid var(--linha); }
+.oferta-descricao { color: var(--cinza); }
+.oferta.escolhida { border: 3px solid var(--placa); }
+.oferta-desconto { font-weight: 600; color: var(--placa); }
+.ofertas.uma .servicos { columns: 2 260px; column-gap: 36px; }
+
+.custos { display: grid; gap: 22px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.custos > div { display: grid; gap: 2px; align-content: start; }
+.custos dd { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.custos p { font-size: 0.92rem; color: var(--cinza); }
+.contato { grid-template-columns: 1fr auto; align-items: center; background: var(--placa-clara); }
+.contato small { color: var(--cinza); }
+.contato h2 { font-size: 1.5rem; }
+.folha-rodape { padding: 16px clamp(18px, 4.4vw, 52px) 22px; font-size: 0.82rem; color: var(--cinza); }
+
+@media (max-width: 700px) {
+  .proposta { background: var(--papel); }
+  .folha { border-radius: 0; box-shadow: none; }
+  .folha-topo { margin: 8px; outline-width: 8px; }
+  .folha-topo dl { width: 100%; justify-content: space-between; padding-top: 14px; border-top: 1px solid #ffffff40; }
+  .contato { grid-template-columns: minmax(0, 1fr); }
+  .contato .botao { width: 100%; }
+}
+
+@media print {
+  @page { size: A4; margin: 9mm; }
+  html { font-size: 9.6px; }
+  body, .proposta { background: #fff; }
+  .proposta { padding: 0; min-height: 0; }
+  .folha { width: 100%; box-shadow: none; border-radius: 0; overflow: visible; }
+  .folha-topo, .contato, .etiqueta, .vencida, .servicos li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .folha-topo { padding: 12px 20px; }
+  .folha-parte { padding: 11px 18px; gap: 8px; }
+  .abertura h1 { max-width: none; font-size: 1.7rem; }
+  .ficha { gap: 8px 20px; }
+  .custos { grid-template-columns: repeat(3, 1fr); }
+  .servicos { gap: 3px; line-height: 1.28; }
+  .folha-rodape { padding: 8px 18px 0; }
+  .ofertas { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .oferta { padding: 11px 14px; gap: 5px; }
+  .oferta h3 { padding-top: 7px; }
+  .oferta, .custos, .contato, .ficha { break-inside: avoid; }
+  .nao-imprime { display: none; }
+}

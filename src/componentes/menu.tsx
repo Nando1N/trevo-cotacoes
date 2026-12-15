@@ -70,7 +70,7 @@ export function Menu({ nome, papel, base }: { nome: string; papel: string; base:
         <div className="menu-pessoa">
           <b>{nome}</b>
           <small>
-            {papel === "administrador" ? "Administrador" : "Vendedor"} · {base}
+            {papel === "administrador" ? "Administrador" : "Vendedor"}, {base}
           </small>
           <form action={sair}>
             <button>Sair</button>

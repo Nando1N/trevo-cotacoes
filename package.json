@@ -11,7 +11,8 @@
     "tipos": "next typegen && tsc --noEmit",
     "carga": "tsx --env-file=.env.local scripts/carregar.ts",
     "banco": "supabase start",
-    "test:banco": "node --env-file=.env.local scripts/testar-banco.mjs"
+    "test:banco": "node --env-file=.env.local scripts/testar-banco.mjs",
+    "test:telas": "playwright test"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
