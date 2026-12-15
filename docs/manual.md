@@ -60,7 +60,7 @@ No **Funil**, arraste o cartão ou troque a etapa nele. Se a venda não saiu, ma
 | O que a tela diz | O que fazer |
 |---|---|
 | O valor FIPE passa do teto | confira o valor FIPE. Se estiver certo, clique em **Registrar fora da tabela** |
-| O ano não é coberto | confira o ano do modelo. Se estiver certo, registre fora da tabela |
+| A marca tem cobertura a partir de certo ano | confira o ano do modelo. Se estiver certo, registre fora da tabela |
 | Sem plano disponível para esse veículo | confira se o modelo foi escolhido na lista, e não escrito pela metade |
 | A base não atende a regional | confira o estado. Se estiver certo, fale com o administrador |
 
