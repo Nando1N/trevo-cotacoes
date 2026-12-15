@@ -1,0 +1,29 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store
+npm-debug.log*
+
+# segredos: só o exemplo vai para o repositório
+.env*
+!.env.example
+
+# material recebido no teste, com os preços reais da operação
+dados/*
+!dados/LEIA-ME.md
+
+# supabase local
+supabase/.temp
+supabase/.branches
+
+# preferências pessoais do obsidian
+docs/.obsidian/workspace*.json
+docs/.trash/
+
+# saída dos testes de navegador
+test-results/
+playwright-report/
