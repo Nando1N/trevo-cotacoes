@@ -2,8 +2,9 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { beforeAll, describe, expect, it } from "vitest";
 import { type CasoDeConferencia, comparar, resumir } from "@/motor/conferencia";
 import { cotar } from "@/motor/cotar";
+import { dadosDeExemplo } from "@/motor/exemplo";
 import { normalizar } from "@/motor/veiculos";
-import type { Database } from "./tipos";
+import type { Database, Json } from "./tipos";
 
 /** Roda contra o Supabase local já carregado: npm run test:banco */
 type Banco = SupabaseClient<Database>;
@@ -31,6 +32,20 @@ const veiculo = {
   uf: "SP",
 };
 
+/** Completo, para a cotação de teste também abrir nas telas. */
+const retrato = {
+  cliente: { nome: "Cliente de teste", celular: "11999990000", email: "a@b.c" },
+  veiculo: { tipo: "carro", marca: "Fiat", modelo: "Palio Fire", placa: null, ano_modelo: 2010, valor_fipe_centavos: 2_000_000, uf: "SP" },
+  vendedor: { nome: "Vendedor de teste", whatsapp: "11900000000" },
+  cotado_por: "Vendedor de teste",
+  base: { id: veiculo.base_id, nome: "Base de teste" },
+  data: "2026-12-14",
+  resultado: cotar(
+    { data: "2026-12-14", base: "duas", uf: "SP", tipo: "carro", marca: "Fiat", modelo: "Palio Fire", valor_fipe_centavos: 2_000_000 },
+    dadosDeExemplo(),
+  ),
+} as unknown as Json;
+
 async function entrar(banco: Banco, email: string, password: string) {
   const { data, error } = await banco.auth.signInWithPassword({ email, password });
   if (error) throw error;
@@ -46,7 +61,7 @@ async function novaCotacao() {
     p_status: "ok",
     p_data: "2026-12-14",
     p_valida_ate: "2026-12-21",
-    p_retrato: { cliente: { nome: "Cliente de teste", celular: "11999990000", email: "a@b.c" } },
+    p_retrato: retrato,
   });
   if (c.error) throw c.error;
   return { negociacao: n.data.id, ...c.data[0] };
