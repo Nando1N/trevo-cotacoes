@@ -4,8 +4,12 @@ import Link from "next/link";
 import { startTransition, useOptimistic, useState } from "react";
 import { mudarEtapa } from "@/app/(sistema)/negociacoes/acoes";
 import type { NegociacaoResumida } from "@/banco/negociacoes";
-import { ETAPAS, reais } from "@/formato";
+import { ETAPAS, palavrasDa, reais, semAcento } from "@/formato";
+import { Icone } from "./icones";
 import { MudarEtapa } from "./mudar-etapa";
+
+/** Fichas por coluna antes do "Mostrar mais": a coluna não vira uma rolagem sem fim. */
+export const POR_VEZ = 10;
 
 export function Funil({
   negociacoes,
@@ -25,6 +29,17 @@ export function Funil({
   const [sobre, setSobre] = useState<string | null>(null);
   const [perdendo, setPerdendo] = useState<string | null>(null);
   const [erro, setErro] = useState("");
+  const [quantas, setQuantas] = useState<Record<string, number>>({});
+  const [busca, setBusca] = useState("");
+
+  // Cada palavra da busca precisa aparecer no nome, no veículo ou no vendedor, sem ligar para acento.
+  const palavras = palavrasDa(busca);
+  const achados = palavras.length
+    ? cartoes.filter((n) => {
+        const texto = semAcento(`${n.cliente_nome} ${n.marca} ${n.modelo} ${n.vendedor ?? ""}`);
+        return palavras.every((p) => texto.includes(p));
+      })
+    : cartoes;
 
   function soltar(etapa: string) {
     const n = cartoes.find((c) => c.id === levando);
@@ -47,16 +62,39 @@ export function Funil({
           {erro}
         </p>
       )}
+      <div className="funil-barra">
+        <div className="busca-funil" role="search">
+          <label htmlFor="busca-funil" className="so-leitor">
+            Buscar no funil por cliente, veículo ou vendedor
+          </label>
+          <Icone nome="busca" tamanho={18} />
+          <input
+            id="busca-funil"
+            type="search"
+            placeholder="Buscar cliente ou veículo"
+            autoComplete="off"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+          />
+        </div>
+        {palavras.length > 0 && (
+          <p className="suave" role="status">
+            {achados.length === 1 ? "1 negociação encontrada" : `${achados.length} negociações encontradas`}
+          </p>
+        )}
+      </div>
       <div className="funil-etapas" role="group" aria-label="Etapa mostrada">
         {ETAPAS.map((e) => (
           <button key={e.id} type="button" aria-pressed={visivel === e.id} onClick={() => setVisivel(e.id)}>
-            {e.nome} <b>{cartoes.filter((n) => n.etapa === e.id).length}</b>
+            {e.nome} <b>{achados.filter((n) => n.etapa === e.id).length}</b>
           </button>
         ))}
       </div>
       <div className="funil">
         {ETAPAS.map((e) => {
-          const daqui = cartoes.filter((n) => n.etapa === e.id);
+          const daqui = achados.filter((n) => n.etapa === e.id);
+          const mostrar = quantas[e.id] ?? POR_VEZ;
+          const faltam = daqui.length - mostrar;
           return (
             <section
               key={e.id}
@@ -78,7 +116,7 @@ export function Funil({
               <h2>
                 {e.nome} <span>{daqui.length}</span>
               </h2>
-              {daqui.map((n) => (
+              {daqui.slice(0, mostrar).map((n) => (
                 <article
                   key={n.id}
                   className={`ficha-funil ${levando === n.id ? "levando" : ""}`}
@@ -118,7 +156,21 @@ export function Funil({
                   />
                 </article>
               ))}
-              {!daqui.length && <p className="coluna-vazia">Ninguém nesta etapa</p>}
+              {!daqui.length && (
+                <p className="coluna-vazia">{palavras.length ? "Ninguém com essa busca" : "Ninguém nesta etapa"}</p>
+              )}
+              {faltam > 0 && (
+                <button
+                  type="button"
+                  className="mostrar-mais"
+                  onClick={() => setQuantas({ ...quantas, [e.id]: mostrar + POR_VEZ })}
+                >
+                  Mostrar mais {Math.min(faltam, POR_VEZ)}
+                  <small>
+                    {mostrar} de {daqui.length}
+                  </small>
+                </button>
+              )}
             </section>
           );
         })}

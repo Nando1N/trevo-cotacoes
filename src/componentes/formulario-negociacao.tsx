@@ -7,6 +7,7 @@ import { normalizar } from "@/motor/veiculos";
 import { CampoComMascara } from "./campo-com-mascara";
 import { CampoDeBusca } from "./campo-de-busca";
 import { type Acao, Campo, Dinheiro, Formulario } from "./formulario";
+import { PassoAPasso } from "./passo-a-passo";
 
 type Opcao = { code: string; name: string };
 type Base = { id: string; nome: string; regionais: number };
@@ -145,122 +146,136 @@ export function FormularioNegociacao({
 
   return (
     <Formulario acao={acao} botao={botao} classe="negociacao">
-      <section className="cartao">
-        <h2>Cliente</h2>
-        <div className="grade-campos">
-          <Campo rotulo="Nome" classe="dobro">
-            <input name="cliente_nome" required minLength={2} maxLength={200} autoComplete="off" autoCapitalize="words" placeholder="Nome e sobrenome" defaultValue={inicial?.cliente_nome} />
-          </Campo>
-          <Campo rotulo="Celular com DDD">
-            <CampoComMascara mascara="celular" name="cliente_celular" required defaultValue={inicial && celular(inicial.cliente_celular)} />
-          </Campo>
-          <Campo rotulo="E-mail (opcional)">
-            <input name="cliente_email" type="email" inputMode="email" autoCapitalize="none" spellCheck={false} maxLength={200} autoComplete="off" placeholder="nome@email.com" defaultValue={inicial?.cliente_email ?? ""} />
-          </Campo>
-          {bases.length > 1 && !inicial && (
-            <Campo rotulo="Base" dica="Só o administrador escolhe. O vendedor cota pela base dele.">
-              <select name="base_id" value={baseAtual} onChange={(e) => setBaseAtual(e.target.value)}>
-                {bases.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.nome}
-                  </option>
-                ))}
-              </select>
-            </Campo>
-          )}
-        </div>
-      </section>
-
-      <section className="cartao">
-        <h2>Veículo</h2>
-        <fieldset className="opcoes">
-          <legend className="so-leitor">Tipo do veículo</legend>
-          {Object.entries(TIPOS).map(([id, nome]) => (
-            <label key={id}>
-              <input type="radio" name="tipo" value={id} checked={tipo === id} onChange={() => trocarTipo(id)} />
-              {nome}
-            </label>
-          ))}
-        </fieldset>
-        <div className="grade-campos">
-          <Campo rotulo="Marca">
-            <CampoDeBusca
-              nome="marca"
-              rotulo="Marca"
-              livre
-              required
-              placeholder="Digite e escolha"
-              opcoes={paraBusca(marcas)}
-              valor={marca}
-              aoMudar={trocarMarca}
-            />
-          </Campo>
-          <Campo rotulo="Modelo" classe="dobro">
-            <CampoDeBusca
-              nome="modelo"
-              rotulo="Modelo"
-              livre
-              required
-              placeholder={marca ? "Digite parte do nome: creta 1.6, polo tsi…" : "Escolha a marca primeiro"}
-              opcoes={paraBusca(modelos)}
-              valor={modelo}
-              aoMudar={trocarModelo}
-            />
-          </Campo>
-          {anos.length > 0 ? (
-            <Campo rotulo="Ano do modelo">
-              <select value={anoFipe} onChange={(e) => trocarAnoFipe(e.target.value)}>
-                <option value="">Escolha</option>
-                {anos.map((a) => (
-                  <option key={a.code} value={a.code}>
-                    {nomeDoAno(a)}
-                  </option>
-                ))}
-              </select>
-              <input type="hidden" name="ano_modelo" value={ano} />
-            </Campo>
-          ) : (
-            <Campo rotulo="Ano do modelo">
-              <input
-                name="ano_modelo"
-                inputMode="numeric"
-                maxLength={4}
-                autoComplete="off"
-                placeholder="2018"
-                pattern="(19|20)\d{2}"
-                title="Ano com quatro números, como 2018."
-                value={ano}
-                onChange={(e) => setAno(mascaraAno(e.target.value))}
-              />
-            </Campo>
-          )}
-          <Campo rotulo="Valor FIPE" dica="Vem da busca, e você pode corrigir.">
-            <Dinheiro nome="valor_fipe_centavos" required valor={valor} aoMudar={setValor} />
-          </Campo>
-          <Campo rotulo="Placa (opcional)">
-            <CampoComMascara mascara="placa" name="placa" className="maiusculas" defaultValue={inicial?.placa} />
-          </Campo>
-          <Campo
-            rotulo={umaRegional ? "Estado onde circula (opcional)" : "Estado onde circula"}
-            dica="Define a regional e a tabela de preços."
-          >
-            <CampoDeBusca
-              nome="uf"
-              rotulo="Estado onde circula"
-              required={!umaRegional}
-              placeholder={umaRegional ? "Usar a regional da base" : "Digite o nome ou a sigla"}
-              opcoes={LISTA_DE_ESTADOS}
-              valor={uf}
-              aoMudar={setUf}
-            />
-          </Campo>
-        </div>
-        {aviso && (
-          <p className="recado alerta" role="status">
-            {aviso}
-          </p>
-        )}
-      </section>
+      {/* No celular, um passo por vez. No computador, os dois juntos. */}
+      <PassoAPasso
+        passos={[
+          {
+            titulo: "Cliente",
+            conteudo: (
+              <section className="cartao">
+                <h2 tabIndex={-1}>Cliente</h2>
+                <div className="grade-campos">
+                  <Campo rotulo="Nome" classe="dobro">
+                    <input name="cliente_nome" required minLength={2} maxLength={200} autoComplete="off" autoCapitalize="words" placeholder="Nome e sobrenome" defaultValue={inicial?.cliente_nome} />
+                  </Campo>
+                  <Campo rotulo="Celular com DDD">
+                    <CampoComMascara mascara="celular" name="cliente_celular" required defaultValue={inicial && celular(inicial.cliente_celular)} />
+                  </Campo>
+                  <Campo rotulo="E-mail (opcional)">
+                    <input name="cliente_email" type="email" inputMode="email" autoCapitalize="none" spellCheck={false} maxLength={200} autoComplete="off" placeholder="nome@email.com" defaultValue={inicial?.cliente_email ?? ""} />
+                  </Campo>
+                  {bases.length > 1 && !inicial && (
+                    <Campo rotulo="Base" dica="Só o administrador escolhe. O vendedor cota pela base dele.">
+                      <select name="base_id" value={baseAtual} onChange={(e) => setBaseAtual(e.target.value)}>
+                        {bases.map((b) => (
+                          <option key={b.id} value={b.id}>
+                            {b.nome}
+                          </option>
+                        ))}
+                      </select>
+                    </Campo>
+                  )}
+                </div>
+              </section>
+            ),
+          },
+          {
+            titulo: "Veículo",
+            conteudo: (
+              <section className="cartao">
+                <h2 tabIndex={-1}>Veículo</h2>
+                <fieldset className="opcoes">
+                  <legend className="so-leitor">Tipo do veículo</legend>
+                  {Object.entries(TIPOS).map(([id, nome]) => (
+                    <label key={id}>
+                      <input type="radio" name="tipo" value={id} checked={tipo === id} onChange={() => trocarTipo(id)} />
+                      {nome}
+                    </label>
+                  ))}
+                </fieldset>
+                <div className="grade-campos">
+                  <Campo rotulo="Marca">
+                    <CampoDeBusca
+                      nome="marca"
+                      rotulo="Marca"
+                      livre
+                      required
+                      placeholder="Digite e escolha"
+                      opcoes={paraBusca(marcas)}
+                      valor={marca}
+                      aoMudar={trocarMarca}
+                    />
+                  </Campo>
+                  <Campo rotulo="Modelo" classe="dobro">
+                    <CampoDeBusca
+                      nome="modelo"
+                      rotulo="Modelo"
+                      livre
+                      required
+                      placeholder={marca ? "Digite parte do nome: creta 1.6, polo tsi…" : "Escolha a marca primeiro"}
+                      opcoes={paraBusca(modelos)}
+                      valor={modelo}
+                      aoMudar={trocarModelo}
+                    />
+                  </Campo>
+                  {anos.length > 0 ? (
+                    <Campo rotulo="Ano do modelo">
+                      <select value={anoFipe} onChange={(e) => trocarAnoFipe(e.target.value)}>
+                        <option value="">Escolha</option>
+                        {anos.map((a) => (
+                          <option key={a.code} value={a.code}>
+                            {nomeDoAno(a)}
+                          </option>
+                        ))}
+                      </select>
+                      <input type="hidden" name="ano_modelo" value={ano} />
+                    </Campo>
+                  ) : (
+                    <Campo rotulo="Ano do modelo">
+                      <input
+                        name="ano_modelo"
+                        inputMode="numeric"
+                        maxLength={4}
+                        autoComplete="off"
+                        placeholder="2018"
+                        pattern="(19|20)\d{2}"
+                        title="Ano com quatro números, como 2018."
+                        value={ano}
+                        onChange={(e) => setAno(mascaraAno(e.target.value))}
+                      />
+                    </Campo>
+                  )}
+                  <Campo rotulo="Valor FIPE" dica="Vem da busca, e você pode corrigir.">
+                    <Dinheiro nome="valor_fipe_centavos" required valor={valor} aoMudar={setValor} />
+                  </Campo>
+                  <Campo rotulo="Placa (opcional)">
+                    <CampoComMascara mascara="placa" name="placa" className="maiusculas" defaultValue={inicial?.placa} />
+                  </Campo>
+                  <Campo
+                    rotulo={umaRegional ? "Estado onde circula (opcional)" : "Estado onde circula"}
+                    dica="Define a regional e a tabela de preços."
+                  >
+                    <CampoDeBusca
+                      nome="uf"
+                      rotulo="Estado onde circula"
+                      required={!umaRegional}
+                      placeholder={umaRegional ? "Usar a regional da base" : "Digite o nome ou a sigla"}
+                      opcoes={LISTA_DE_ESTADOS}
+                      valor={uf}
+                      aoMudar={setUf}
+                    />
+                  </Campo>
+                </div>
+                {aviso && (
+                  <p className="recado alerta" role="status">
+                    {aviso}
+                  </p>
+                )}
+              </section>
+            ),
+          },
+        ]}
+      />
     </Formulario>
   );
 }

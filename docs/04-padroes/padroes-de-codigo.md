@@ -48,6 +48,8 @@ atualizado: 2026-12-16
 - **Máscara enquanto se digita** com `CampoComMascara` (celular, placa, ano) e `Dinheiro` (reais). A máscara só ajuda: o servidor confere tudo de novo com zod.
 - **Lista com busca** com `CampoDeBusca`, e não `<datalist>` nem `<select>` comprido: filtra sem acento, cada palavra vale separada, a sigla acha o estado, e funciona com setas, Enter e Esc.
 - **Erro no campo certo:** a ação responde `{ erro, campo }`, com o `name` do campo. O formulário marca o campo, leva o cursor até ele e liga a mensagem ao campo para o leitor de tela.
+- **Formulário comprido vira passos no celular** com `PassoAPasso`: abaixo de 760 px aparece um bloco por vez, e "Continuar" só avança com os campos do passo certos. No computador fica tudo junto.
+- **Lista longa não cresce sem fim:** o funil mostra 10 fichas por coluna (`POR_VEZ`), com "Mostrar mais" e o total à vista, e tem busca. O Histórico é paginado no servidor.
 - **Opcional se escreve no rótulo** ("E-mail (opcional)"). O resto é obrigatório, com `required` na tela e a mesma regra no servidor.
 
 ## Comentários
