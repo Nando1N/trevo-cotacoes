@@ -403,41 +403,8 @@ fieldset.plano-parte legend + * { clear: both; }
 .fila a:not(.botao) { font-weight: var(--weight-semibold); color: var(--foreground); text-decoration: none; }
 .fila a:not(.botao):hover { color: var(--primary-text); text-decoration: underline; }
 .fila .acoes { flex-wrap: nowrap; justify-content: flex-end; }
-.funil-etapas { display: none; }
-.funil-barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
-.busca-funil { position: relative; flex: 0 1 24rem; min-width: 0; }
-.busca-funil .icone { position: absolute; left: var(--space-3); top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
-.busca-funil input { padding-left: 2.5rem; }
-.mostrar-mais { display: grid; justify-items: center; gap: 1px; width: 100%; min-height: 3rem; padding: var(--space-2); border: var(--border-width) dashed var(--border-strong); border-radius: var(--radius-md); background: transparent; color: var(--primary-text); font-weight: var(--weight-semibold); grid-column: 1 / -1; }
-.mostrar-mais:hover { background: var(--surface); border-style: solid; }
-.mostrar-mais small { color: var(--muted); font-weight: var(--weight-regular); }
-@media (max-width: 560px) { .busca-funil { flex: 1 1 100%; } }
-.funil { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); align-items: stretch; }
-.coluna { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-3) var(--space-2); border-radius: var(--radius-lg); background: var(--surface-secondary); min-height: 60vh; min-width: 0; outline: 2px dashed transparent; outline-offset: -2px; }
-.coluna.sobre { outline-color: var(--primary); background: var(--primary-subtle); }
-.coluna h2 { display: flex; justify-content: space-between; align-items: center; font-size: var(--text-body-sm); font-weight: var(--weight-semibold); padding: var(--space-1) var(--space-2) var(--space-2); }
-.coluna h2 span { min-width: 1.5rem; padding: 0 var(--space-2); border-radius: var(--radius-full); background: var(--surface); color: var(--muted); font-size: var(--text-caption); text-align: center; font-variant-numeric: tabular-nums; }
-.coluna-vazia { padding: var(--space-4) var(--space-2); color: var(--muted); font-size: var(--text-body-sm); }
-.ficha-funil { display: grid; gap: var(--space-1); padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface); border: var(--border-width) solid var(--border); box-shadow: var(--shadow-sm); cursor: grab; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; font-size: var(--text-body-sm); }
-.ficha-funil:hover { border-color: var(--border-strong); }
-.ficha-funil.levando { opacity: 0.45; }
-.ficha-funil h3 { font-size: var(--text-body); }
-.ficha-funil h3 a { color: var(--foreground); text-decoration: none; }
-.ficha-funil h3 a:hover { color: var(--primary-text); text-decoration: underline; }
-.ficha-funil .passo { justify-self: start; padding: 1px var(--space-2); border-radius: var(--radius-sm); background: var(--warning-subtle); color: var(--foreground); font-weight: var(--weight-medium); font-size: var(--text-caption); }
-.ficha-funil .mudar-etapa { min-width: 0; margin-top: var(--space-1); }
-.ficha-funil select { min-height: var(--control-sm); font-size: var(--text-body-sm); }
 @media (max-width: 1180px) {
   .so-no-computador, .menu-rodape .so-no-computador { display: none; }
-  .funil { grid-template-columns: minmax(0, 1fr); }
-  .funil-etapas { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .funil-etapas button { min-height: var(--control-md); padding: 0 var(--space-4); border: var(--border-width) solid var(--border-control); border-radius: var(--radius-full); background: var(--surface); font-weight: var(--weight-medium); }
-  .funil-etapas button:hover { border-color: var(--muted); }
-  .funil-etapas button[aria-pressed="true"] { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
-  .coluna { display: none; min-height: 0; background: none; padding: 0; }
-  .coluna.visivel { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: var(--space-3); }
-  .coluna h2, .coluna-vazia { grid-column: 1 / -1; }
-  .ficha-funil { cursor: auto; }
 }
 @media (max-width: 760px) {
   .fila li { grid-template-columns: minmax(0, 1fr); }

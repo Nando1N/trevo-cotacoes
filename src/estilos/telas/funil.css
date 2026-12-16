@@ -1,0 +1,85 @@
+/* Funil de negociações (src/componentes/funil.tsx). Só tokens do Design System.
+   Computador: as cinco etapas lado a lado. Abaixo de 1180 px: uma etapa por vez, escolhida nas abas. */
+
+.funil-barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.busca-funil { position: relative; flex: 0 1 26rem; min-width: 0; }
+.busca-funil .icone { position: absolute; left: var(--space-3); top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
+.busca-funil input { padding-left: 2.5rem; }
+
+/* Cada etapa tem uma cor discreta, só no ponto ao lado do nome. */
+[data-etapa="novo_lead"] { --cor-etapa: var(--info); }
+[data-etapa="cotacao"] { --cor-etapa: var(--accent); }
+[data-etapa="em_negociacao"] { --cor-etapa: var(--warning-solid); }
+[data-etapa="venda"] { --cor-etapa: var(--success); }
+[data-etapa="perdida"] { --cor-etapa: var(--danger); }
+.etapa-ponto, .funil-etapas button i { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cor-etapa); }
+
+.funil-etapas { display: none; }
+.funil { display: grid; grid-template-columns: repeat(5, minmax(13rem, 1fr)); gap: var(--space-3); overflow-x: auto; padding-bottom: var(--space-2); scroll-snap-type: x proximity; }
+.coluna { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; min-height: 60vh; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--surface-secondary); border: var(--border-width) solid transparent; scroll-snap-align: start; }
+.coluna.sobre { border-color: var(--primary); background: color-mix(in srgb, var(--primary-subtle) 55%, var(--surface-secondary)); }
+.coluna h2 { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) 0; font-size: var(--text-body); font-weight: var(--weight-semibold); }
+.coluna h2 span { margin-left: auto; min-width: 1.75rem; padding: 0 var(--space-2); border-radius: var(--radius-full); background: var(--surface); color: var(--muted); font-size: var(--text-caption); font-weight: var(--weight-semibold); text-align: center; font-variant-numeric: tabular-nums; }
+.coluna-cartoes { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+@media (min-width: 1181px) {
+  /* Muitas negociações: a coluna rola por dentro, e o funil continua inteiro na tela. */
+  .coluna-cartoes { max-height: calc(100dvh - 15rem); overflow-y: auto; overscroll-behavior: contain; margin-right: calc(-1 * var(--space-1)); padding-right: var(--space-1); scrollbar-width: thin; }
+}
+.coluna-vazia { padding: var(--space-4) var(--space-2); color: var(--muted); font-size: var(--text-body-sm); }
+.ficha-alvo { display: grid; place-items: center; min-height: 4.5rem; padding: var(--space-3); border: 2px dashed var(--primary); border-radius: var(--radius-md); background: var(--surface); color: var(--primary-text); font-weight: var(--weight-semibold); font-size: var(--text-body-sm); text-align: center; }
+.mostrar-mais { display: grid; justify-items: center; gap: 1px; width: 100%; min-height: 3rem; padding: var(--space-2); border: var(--border-width) dashed var(--border-strong); border-radius: var(--radius-md); background: transparent; color: var(--primary-text); font-weight: var(--weight-semibold); grid-column: 1 / -1; }
+.mostrar-mais:hover { background: var(--surface); border-style: solid; }
+.mostrar-mais small { color: var(--muted); font-weight: var(--weight-regular); }
+
+/* Cartão: a mesma estrutura e a mesma altura em todos. Cada linha tem tamanho fixo. */
+.ficha-funil { container-type: inline-size; position: relative; display: grid; gap: var(--space-2); min-width: 0; padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface); border: var(--border-width) solid var(--border); box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent); cursor: grab; font-size: var(--text-body-sm); line-height: 1.4; }
+.ficha-funil:hover { border-color: var(--border-strong); }
+.ficha-funil.levando { opacity: 0.4; }
+.ficha-funil:has(h3 a:focus-visible) { outline: var(--focus-ring-width, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.ficha-topo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; margin-top: calc(-1 * var(--space-1)); }
+.ficha-topo p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: var(--text-caption); font-weight: var(--weight-medium); }
+/* Nome: até duas linhas, com o espaço das duas sempre reservado, para os cartões ficarem iguais. */
+.ficha-funil h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-height: 2.7em; font-size: var(--text-body); line-height: 1.35; font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
+.ficha-funil h3 a { color: var(--foreground); text-decoration: none; outline: none; }
+/* O link do nome cobre o cartão: o clique em qualquer parte abre a negociação. */
+.ficha-funil h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ficha-funil:hover h3 a { color: var(--primary-text); }
+.ficha-menu, .ficha-funil .mudar-etapa { position: relative; z-index: 1; }
+.ficha-menu .ds-botao { width: 2rem; min-width: 2rem; height: 2rem; min-height: 2rem; padding: 0; border-color: transparent; background: transparent; color: var(--muted); }
+.ficha-menu .ds-botao:hover, .ficha-menu .ds-botao[aria-expanded="true"] { background: var(--surface-hover); color: var(--foreground); }
+.ficha-veiculo { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); }
+.ficha-valor { min-height: 1.6rem; display: flex; align-items: baseline; gap: var(--space-1); color: var(--muted); }
+.ficha-valor b { font-size: var(--text-body-lg); font-weight: var(--weight-bold); color: var(--foreground); }
+.ficha-rodape { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; min-height: 1.5rem; }
+.selo-funil { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 2px var(--space-2); border-radius: var(--radius-full); background: var(--surface-secondary); color: var(--foreground); font-size: var(--text-caption); font-weight: var(--weight-semibold); }
+.selo-funil.acao { background: var(--primary-subtle); color: var(--on-primary-subtle); }
+.selo-funil.urgente { background: var(--warning-subtle); color: var(--foreground); }
+.selo-funil.sucesso { background: var(--success-subtle); color: var(--success); }
+.selo-funil.perigo { background: var(--danger-subtle); color: var(--danger); }
+.ficha-vendedor { flex: none; display: inline-flex; align-items: center; gap: var(--space-1); color: var(--muted); font-size: var(--text-caption); }
+.ficha-vendedor i { display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: var(--surface-secondary); border: var(--border-width) solid var(--border); color: var(--foreground); font-style: normal; font-size: 0.625rem; font-weight: var(--weight-semibold); }
+@container (max-width: 15rem) { .ficha-vendedor-nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+.ficha-funil .mudar-etapa { min-width: 0; padding-top: var(--space-2); border-top: var(--border-width) solid var(--border); }
+.ficha-funil select { min-height: var(--control-sm); font-size: var(--text-body-sm); }
+
+@media (max-width: 1180px) {
+  .funil { grid-template-columns: minmax(0, 1fr); overflow: visible; padding: 0; }
+  .funil-etapas { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .funil-etapas button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-md); padding: 0 var(--space-4); border: var(--border-width) solid var(--border-control); border-radius: var(--radius-full); background: var(--surface); font-weight: var(--weight-medium); }
+  .funil-etapas button b { color: var(--muted); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+  .funil-etapas button:hover { border-color: var(--muted); }
+  .funil-etapas button[aria-pressed="true"] { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
+  .funil-etapas button[aria-pressed="true"] b { color: inherit; }
+  .coluna { display: none; min-height: 0; padding: 0; background: none; border: 0; }
+  .coluna.visivel { display: flex; }
+  .coluna-cartoes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .ficha-funil { cursor: auto; padding: var(--space-4); }
+  .ficha-menu .ds-botao { width: 2.5rem; min-width: 2.5rem; height: 2.5rem; }
+}
+@media (max-width: 560px) {
+  .busca-funil { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ficha-funil { transition: border-color var(--duration-fast), opacity var(--duration-fast); }
+  .coluna { transition: background-color var(--duration-base), border-color var(--duration-base); }
+}

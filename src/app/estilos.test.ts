@@ -8,6 +8,7 @@ const ARQUIVOS = [
   "src/estilos/tokens.css",
   "src/ds/ds.css",
   "src/app/(sistema)/configuracao/design-system/demonstracao.css",
+  "src/estilos/telas/funil.css",
 ];
 const css = Object.fromEntries(ARQUIVOS.map((a) => [a, readFileSync(a, "utf8")]));
 const definicoes = (texto: string) =>
