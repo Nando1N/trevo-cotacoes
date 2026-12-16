@@ -1,0 +1,41 @@
+---
+tags: [padrao, licoes]
+status: vivo
+atualizado: 2026-12-16
+---
+
+
+# Lições aprendidas
+
+> O que custou tempo para descobrir. Antes de repetir um erro, procure aqui. Aprendeu algo novo e caro? Acrescente.
+
+## Produto e regras
+
+- **Reler a regra antes de escrever a tela.** O preço do adicional mudava no cadastro e não fazia efeito, porque a R19 usa o preço do plano. Agora a mudança acompanha os planos ([decisões](../05-projeto/decisoes.md)).
+- **A frase do manual é a frase da tela.** Quem procura a mensagem que viu precisa encontrar a mesma.
+- **Gerar o arquivo de verdade.** O PDF da proposta saía em duas páginas, e isso só apareceu imprimindo.
+
+## Testes
+
+- **Quando um teste falha, suspeite também do teste.** Um teste de permissão falhou porque repetia o celular do cliente em outro campo. O sistema estava certo.
+- **Teste que grava no banco deixa rastro.** Um retrato incompleto quebrou a tela de cotações. Teste grava dado completo, e o banco local se zera antes das fotos.
+- **Fotos e vídeo só com preço inventado.** `scripts/precos-de-exemplo.sql` troca os preços, e `npm run carga` volta.
+
+## Ferramentas
+
+- **ESLint do React 19** reclama de `setState` dentro de efeito. A função que só calcula vai para fora do componente.
+- **`npx tsc`** reclama de `.next/dev/types` depois de rota nova. Use `npm run tipos`.
+- **Desligar o cadastro público** no Supabase local desligou o login por e-mail junto. O `config.jsonc` liga os dois de propósito.
+- **Link no Obsidian e no GitHub:** só o link relativo em markdown funciona nos dois.
+
+## Windows
+
+- O terminal recusa comandos muito longos. Escreva um script num arquivo e rode o arquivo.
+- No Git Bash, um argumento que começa com `/` vira caminho do Windows. Use `MSYS_NO_PATHCONV=1` antes.
+- O Vitest se perde com o caminho em letra minúscula (`c:/`). Entre na pasta com `C:/`.
+
+## Supabase hospedado
+
+- **O limite de dois projetos gratuitos é por pessoa**, somando todas as organizações em que ela é dona ou administradora. Criar outra organização na mesma conta não resolve. Projeto pausado não conta.
+- **A linha de comando percebe quando é uma IA** e recusa abrir o login por ela. A pessoa entra no próprio terminal. Mudança no projeto hospedado pede `--yes`, que só se usa com a autorização explícita do dono.
+- Projeto gratuito pausa depois de uma semana parado.
