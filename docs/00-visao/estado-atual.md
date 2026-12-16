@@ -10,7 +10,7 @@ atualizado: 2026-12-16
 
 ## Em uma frase
 
-O sistema está completo, testado e documentado. **Falta publicar**: o banco de produção ainda não existe, porque a conta do Supabase atingiu o limite de projetos gratuitos.
+O sistema está **publicado em https://trevo-cotacoes.vercel.app**, completo, testado e documentado. Falta o dono do projeto testar, aprovar e enviar a entrega.
 
 ## Pronto
 
@@ -25,6 +25,7 @@ O sistema está completo, testado e documentado. **Falta publicar**: o banco de 
 | Cabeçalhos de segurança | conferidos na resposta do servidor | [#17](https://github.com/Nando1N/trevo-cotacoes/pull/17) |
 | README, manual, vídeo de 43 s e fotos | com preços inventados | [#17](https://github.com/Nando1N/trevo-cotacoes/pull/17) |
 | Cofre, regras para IA, lições e diário | o `CLAUDE.md` carrega as regras | [#19](https://github.com/Nando1N/trevo-cotacoes/pull/19) |
+| Publicação | conferida de fora, sem login, no celular | [#20](https://github.com/Nando1N/trevo-cotacoes/pull/20) |
 
 **Testes:** 108 de regra, 18 de banco e 11 de tela, todos passando. O GitHub roda lint, tipos, testes e build em cada PR, e todos os 9 PRs passaram.
 
@@ -32,22 +33,15 @@ O sistema está completo, testado e documentado. **Falta publicar**: o banco de 
 
 ## Falta
 
-| # | O quê | Quem | Depende de |
-|---|---|---|---|
-| 1 | Definir a conta do Supabase de produção | dono da conta | nada |
-| 2 | Criar o banco, com cadastro público desligado | IA | 1 |
-| 3 | Aplicar as migrações, a carga e a demonstração | IA | 2 |
-| 4 | Publicar na Vercel com as três variáveis | IA | 3 |
-| 5 | Conferir em aba anônima: os dois logins, Conferência 10 de 10, uma venda pelo celular, proposta sem login, rota fechada sem login | IA | 4 |
-| 6 | Pôr o link no README e no GitHub, lançar a versão 1.0.0 e fechar a [issue #16](https://github.com/Nando1N/trevo-cotacoes/issues/16) | IA | 5 |
-| 7 | Testar o app e aprovar | dono do projeto | 5 |
-| 8 | Enviar o formulário de entrega | dono do projeto, com a IA | 7 |
-
-Os passos 2 a 6 levam cerca de 40 minutos depois do passo 1.
+| # | O quê | Quem |
+|---|---|---|
+| 1 | Testar o app no celular, como vendedor e como administrador, e aprovar | dono do projeto |
+| 2 | Enviar o formulário de entrega até 17/12, 19h | dono do projeto, com a IA |
+| 3 | Abrir o app antes da avaliação e da entrevista, para o banco não pausar | IA ou dono do projeto |
 
 ## Riscos
 
-- **Prazo:** a entrega fecha na quinta, 17/12, às 19h. Sem o banco, não há link para entregar, e link que não abre reprova.
+- **Prazo:** a entrega fecha na quinta, 17/12, às 19h.
 - **Pausa do Supabase:** projeto gratuito pausa depois de uma semana parado. Conferir o link antes da avaliação e da entrevista.
 - **Repositório público:** antes de cada push, conferir o que vai. Veja o que nunca entra em [regras para quem programa](../04-padroes/regras-para-ia.md), na parte "O repositório é público".
 
