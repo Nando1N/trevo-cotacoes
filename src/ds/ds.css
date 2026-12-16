@@ -7,8 +7,6 @@
 
 /* ---------- base ---------- */
 
-/* Enquanto as telas não migram, só a página que usa o DS volta a base para 16 px. */
-html:has(.ds) { font-size: 100%; }
 
 .ds {
   font-family: var(--font-sans);

@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Overpass } from "next/font/google";
+import { inter } from "@/ds/fonte";
+import "@/estilos/tokens.css";
+import "@/ds/ds.css";
 import "./globals.css";
-
-// Overpass descende da letra das placas de estrada.
-const overpass = Overpass({ subsets: ["latin"], variable: "--letra" });
 
 export const metadata: Metadata = {
   title: { default: "Trevo Proteção Veicular", template: "%s · Trevo" },
@@ -11,11 +10,18 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#00694B" };
+// A barra do navegador no celular acompanha o fundo da tela em cada tema.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F7F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#101714" },
+  ],
+  viewportFit: "cover",
+};
 
 export default function Raiz({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={overpass.variable}>
+    <html lang="pt-BR" className={inter.variable}>
       <body>{children}</body>
     </html>
   );

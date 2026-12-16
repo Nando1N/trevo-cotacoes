@@ -20,6 +20,7 @@ atualizado: 2026-12-16
 - **Quando um teste falha, suspeite também do teste.** Um teste de permissão falhou porque repetia o celular do cliente em outro campo. O sistema estava certo.
 - **Teste que grava no banco deixa rastro.** Um retrato incompleto quebrou a tela de cotações. Teste grava dado completo, e o banco local se zera antes das fotos.
 - **Fotos e vídeo só com preço inventado.** `scripts/precos-de-exemplo.sql` troca os preços, e `npm run carga` volta.
+- **Transição de cor engana o teste.** O teste de tema mediu o fundo no meio de uma transição do `body` e falhou. Transição só nos componentes, e medida depois de animação usa `expect.poll`.
 
 ## Ferramentas
 

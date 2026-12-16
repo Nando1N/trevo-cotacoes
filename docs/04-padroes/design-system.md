@@ -93,6 +93,18 @@ A `BarraLateral` separa os grupos com títulos: operação em cima, administraç
 - Abaixo de 1024 px, a `MolduraDoApp` troca a barra por um topo com botão de menu. A barra vira gaveta.
 - Com a gaveta aberta, o foco vai para o primeiro link e o conteúdo atrás fica `inert`. Esc fecha e devolve o foco ao botão. Trocar de página também fecha.
 
+### O menu do sistema (`src/componentes/menu.tsx`)
+
+As telas de verdade usam o `Menu`, que segue as mesmas regras e acrescenta:
+
+- **Largura ajustável:** a borda direita arrasta, entre 15rem e 22rem (240 e 352 px com letra de 16 px). Pelo teclado, a alça aceita setas (16 px, ou 48 px com Shift), Home e End. Duplo clique volta ao padrão.
+- **Sem texto cortado:** o mínimo cabe o rótulo mais longo. O que não cabe quebra entre palavras, nunca com reticências.
+- **Modo compacto:** o botão na borda e a tecla `[` recolhem o menu para só ícones. O nome de cada link continua para o leitor de tela e aparece como dica com o mouse ou o foco.
+- **Preferências guardadas:** `menu-largura` e `menu-modo` ficam em cookie, como o `tema`. O layout lê os três antes de mandar a página, então nada pisca.
+- **Celular e tablet:** abaixo de 1024 px vira topo com gaveta, que respeita as áreas seguras do aparelho.
+
+O teste `telas/menu.spec.ts` confere o modo compacto, os limites da alça e a gaveta.
+
 ## Acessibilidade
 
 - **Contraste:** `src/estilos/tokens.test.ts` calcula o contraste de cada par nos dois temas. Texto precisa de 4,5:1 e borda de controle, foco e marca precisam de 3:1 (WCAG AA, 1.4.3 e 1.4.11). O teste também falha se um token aponta para outro que não existe.
@@ -102,7 +114,8 @@ A `BarraLateral` separa os grupos com títulos: operação em cima, administraç
 
 ## Limitações conhecidas
 
-- **Só na demonstração:** o DS ainda vive só na página de demonstração. As telas atuais continuam com `globals.css` até a etapa de redesenho.
-- **Base de 16 px:** a regra `html:has(.ds)` fixa a base em 16 px só onde o DS aparece. Ela sai quando as telas migrarem.
+- **Duas camadas de classe:** as telas mantêm os nomes de `globals.css` (`.botao`, `.cartao`, `.lista`), que os testes usam. Desde o redesenho, essas classes só usam os tokens do DS, e as variáveis antigas (`--placa`, `--papel`) são apelidos deles. Componentes novos usam os do DS (`ds-`).
+- **Letra que cresce:** a letra base vai de 16 px a 19 px conforme a largura da tela, para o monitor grande não ficar miúdo. Tudo em `rem` cresce junto.
+- **Proposta e login claros:** a proposta do cliente e o login ficam sempre claros, porque são papel e primeira impressão. Eles usam os tokens no lado claro.
 - **Data:** o seletor de data é o nativo do navegador, que é acessível mas muda de cara entre navegadores.
 - **Favicon:** o favicon a 16 px fica no limite da leitura. A 32 px fica bom.

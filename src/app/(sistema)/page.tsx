@@ -80,7 +80,7 @@ export default async function Inicio() {
                   </p>
                 </div>
                 <div className="acoes">
-                  <Link className="botao pequeno" href={`/negociacoes/${n.id}${n.passo!.acao.startsWith("Cotar") ? "/cotar" : ""}`}>
+                  <Link className="botao claro pequeno" href={`/negociacoes/${n.id}${n.passo!.acao.startsWith("Cotar") ? "/cotar" : ""}`}>
                     {n.passo!.acao.startsWith("Cotar") ? "Ver os planos" : "Abrir"}
                   </Link>
                   <a
