@@ -39,3 +39,9 @@ atualizado: 2026-12-16
 - **O limite de dois projetos gratuitos é por pessoa**, somando todas as organizações em que ela é dona ou administradora. Criar outra organização na mesma conta não resolve. Projeto pausado não conta.
 - **A linha de comando percebe quando é uma IA** e recusa abrir o login por ela. A pessoa entra no próprio terminal. Mudança no projeto hospedado pede `--yes`, que só se usa com a autorização explícita do dono.
 - Projeto gratuito pausa depois de uma semana parado.
+- **`db push` e `config push` vão para o banco local** se não tiverem `--remote`, mesmo com a pasta ligada a um projeto.
+
+## Vercel
+
+- **`vercel link` mexe em arquivos locais:** acrescenta um token ao `.env.local` e linhas ao `.gitignore`. Confira os dois depois.
+- **Sem `.vercelignore`, a pasta inteira sobe**, inclusive arquivos que o git ignora. O `.vercelignore` deste projeto deixa de fora os preços, os segredos e a documentação.
