@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Tables } from "@/banco/tipos";
+import { Icone, type NomeDoIcone } from "@/ds/icone";
 import { celular, centavosDe, ESTADOS, mascaraAno, TIPOS } from "@/formato";
 import { normalizar } from "@/motor/veiculos";
 import { CampoComMascara } from "./campo-com-mascara";
 import { CampoDeBusca } from "./campo-de-busca";
 import { type Acao, Campo, Dinheiro, Formulario } from "./formulario";
 import { PassoAPasso } from "./passo-a-passo";
+import "@/estilos/telas/formulario-negociacao.css";
 
 type Opcao = { code: string; name: string };
 type Base = { id: string; nome: string; regionais: number };
@@ -48,12 +50,15 @@ export function FormularioNegociacao({
   bases,
   base,
   botao,
+  cancelar,
 }: {
   acao: Acao;
   inicial?: Tables<"negociacoes">;
   bases: Base[];
   base: string;
-  botao: string;
+  botao: ReactNode;
+  /** Para onde o Cancelar leva. */
+  cancelar: string;
 }) {
   const [baseAtual, setBaseAtual] = useState(base);
   const [tipo, setTipo] = useState(inicial?.tipo ?? "carro");
@@ -145,7 +150,7 @@ export function FormularioNegociacao({
   const umaRegional = bases.find((b) => b.id === baseAtual)?.regionais === 1;
 
   return (
-    <Formulario acao={acao} botao={botao} classe="negociacao">
+    <Formulario acao={acao} botao={botao} classe="negociacao" cancelar={cancelar}>
       {/* No celular, um passo por vez. No computador, os dois juntos. */}
       <PassoAPasso
         passos={[
@@ -153,19 +158,30 @@ export function FormularioNegociacao({
             titulo: "Cliente",
             conteudo: (
               <section className="cartao">
-                <h2 tabIndex={-1}>Cliente</h2>
+                <TopoDaSecao icone="pessoa" titulo="Cliente" descricao="Informações de contato do cliente." />
                 <div className="grade-campos">
-                  <Campo rotulo="Nome" classe="dobro">
+                  <Campo rotulo="Nome" classe="dobro" obrigatorio>
                     <input name="cliente_nome" required minLength={2} maxLength={200} autoComplete="off" autoCapitalize="words" placeholder="Nome e sobrenome" defaultValue={inicial?.cliente_nome} />
                   </Campo>
-                  <Campo rotulo="Celular com DDD">
+                  <Campo rotulo="Celular com DDD" obrigatorio icone="telefone">
                     <CampoComMascara mascara="celular" name="cliente_celular" required defaultValue={inicial && celular(inicial.cliente_celular)} />
                   </Campo>
-                  <Campo rotulo="E-mail (opcional)">
+                  <Campo rotulo="E-mail (opcional)" icone="envelope">
                     <input name="cliente_email" type="email" inputMode="email" autoCapitalize="none" spellCheck={false} maxLength={200} autoComplete="off" placeholder="nome@email.com" defaultValue={inicial?.cliente_email ?? ""} />
                   </Campo>
                   {bases.length > 1 && !inicial && (
-                    <Campo rotulo="Base" dica="Só o administrador escolhe. O vendedor cota pela base dele.">
+                    <Campo
+                      rotulo="Base"
+                      classe="dobro"
+                      obrigatorio
+                      icone="camadas"
+                      dica={
+                        <>
+                          <Icone nome="info" tamanho={16} />
+                          Só o administrador escolhe. O vendedor cota pela base dele.
+                        </>
+                      }
+                    >
                       <select name="base_id" value={baseAtual} onChange={(e) => setBaseAtual(e.target.value)}>
                         {bases.map((b) => (
                           <option key={b.id} value={b.id}>
@@ -183,18 +199,19 @@ export function FormularioNegociacao({
             titulo: "Veículo",
             conteudo: (
               <section className="cartao">
-                <h2 tabIndex={-1}>Veículo</h2>
-                <fieldset className="opcoes">
+                <TopoDaSecao icone="carro" titulo="Veículo" descricao="Dados do veículo que será protegido." />
+                <fieldset className="tipos-de-veiculo">
                   <legend className="so-leitor">Tipo do veículo</legend>
                   {Object.entries(TIPOS).map(([id, nome]) => (
                     <label key={id}>
                       <input type="radio" name="tipo" value={id} checked={tipo === id} onChange={() => trocarTipo(id)} />
+                      <Icone nome={id as NomeDoIcone} tamanho={20} />
                       {nome}
                     </label>
                   ))}
                 </fieldset>
                 <div className="grade-campos">
-                  <Campo rotulo="Marca">
+                  <Campo rotulo="Marca" obrigatorio>
                     <CampoDeBusca
                       nome="marca"
                       rotulo="Marca"
@@ -206,7 +223,7 @@ export function FormularioNegociacao({
                       aoMudar={trocarMarca}
                     />
                   </Campo>
-                  <Campo rotulo="Modelo" classe="dobro">
+                  <Campo rotulo="Modelo" classe="dobro" obrigatorio>
                     <CampoDeBusca
                       nome="modelo"
                       rotulo="Modelo"
@@ -219,7 +236,7 @@ export function FormularioNegociacao({
                     />
                   </Campo>
                   {anos.length > 0 ? (
-                    <Campo rotulo="Ano do modelo">
+                    <Campo rotulo="Ano do modelo" obrigatorio icone="calendario">
                       <select value={anoFipe} onChange={(e) => trocarAnoFipe(e.target.value)}>
                         <option value="">Escolha</option>
                         {anos.map((a) => (
@@ -231,7 +248,7 @@ export function FormularioNegociacao({
                       <input type="hidden" name="ano_modelo" value={ano} />
                     </Campo>
                   ) : (
-                    <Campo rotulo="Ano do modelo">
+                    <Campo rotulo="Ano do modelo" obrigatorio icone="calendario">
                       <input
                         name="ano_modelo"
                         inputMode="numeric"
@@ -245,14 +262,17 @@ export function FormularioNegociacao({
                       />
                     </Campo>
                   )}
-                  <Campo rotulo="Valor FIPE" dica="Vem da busca, e você pode corrigir.">
-                    <Dinheiro nome="valor_fipe_centavos" required valor={valor} aoMudar={setValor} />
+                  <Campo rotulo="Valor FIPE" obrigatorio dica="Vem da busca, e você pode corrigir.">
+                    <Dinheiro nome="valor_fipe_centavos" required valor={valor} aoMudar={setValor} placeholder="0,00" />
                   </Campo>
-                  <Campo rotulo="Placa (opcional)">
+                  <Campo rotulo="Placa (opcional)" icone="placa">
                     <CampoComMascara mascara="placa" name="placa" className="maiusculas" defaultValue={inicial?.placa} />
                   </Campo>
                   <Campo
                     rotulo={umaRegional ? "Estado onde circula (opcional)" : "Estado onde circula"}
+                    classe="dobro"
+                    obrigatorio={!umaRegional}
+                    icone="local"
                     dica="Define a regional e a tabela de preços."
                   >
                     <CampoDeBusca
@@ -277,5 +297,20 @@ export function FormularioNegociacao({
         ]}
       />
     </Formulario>
+  );
+}
+
+/** Topo de cada parte do formulário: ícone, título e para que serve. */
+function TopoDaSecao({ icone, titulo, descricao }: { icone: NomeDoIcone; titulo: string; descricao: string }) {
+  return (
+    <header className="topo-da-secao">
+      <span className="icone-da-secao">
+        <Icone nome={icone} tamanho={22} />
+      </span>
+      <div>
+        <h2 tabIndex={-1}>{titulo}</h2>
+        <p>{descricao}</p>
+      </div>
+    </header>
   );
 }

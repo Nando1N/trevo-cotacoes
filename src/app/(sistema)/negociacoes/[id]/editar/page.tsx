@@ -31,6 +31,7 @@ export default async function Editar({ params }: { params: Promise<{ id: string 
         bases={await basesDe(perfil)}
         base={data.base_id}
         botao="Salvar"
+        cancelar={`/negociacoes/${id}`}
       />
     </>
   );

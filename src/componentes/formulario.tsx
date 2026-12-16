@@ -1,6 +1,8 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { Icone, type NomeDoIcone } from "@/ds/icone";
 import { centavosDe, mascaraDinheiro } from "@/formato";
 
 /** O que a ação do servidor responde. `campo` é o name do campo errado: a tela marca e leva o cursor até ele. */
@@ -27,6 +29,7 @@ export function Formulario({
   confirmar,
   aoConcluir,
   variante = "",
+  cancelar,
 }: {
   acao: Acao;
   children?: ReactNode;
@@ -35,6 +38,8 @@ export function Formulario({
   confirmar?: string;
   aoConcluir?: () => void;
   variante?: string;
+  /** Endereço para onde o Cancelar leva. Sem ele, não há Cancelar. */
+  cancelar?: string;
 }) {
   const [retorno, enviar, enviando] = useActionState(acao, null);
   const [pedindo, setPedindo] = useState(false);
@@ -98,7 +103,13 @@ export function Formulario({
         </div>
       ) : (
         <div className="acoes">
-          <button className={`botao ${variante}`} disabled={enviando}>
+          {cancelar && (
+            <Link className="botao claro" href={cancelar}>
+              Cancelar
+            </Link>
+          )}
+          {/* Desligado enquanto envia: dois cliques não criam duas negociações. */}
+          <button className={`botao ${variante}`} disabled={enviando} aria-busy={enviando || undefined}>
             {enviando ? "Um instante…" : botao}
           </button>
         </div>
@@ -112,16 +123,37 @@ export function Campo({
   dica,
   children,
   classe = "",
+  obrigatorio,
+  icone,
 }: {
   rotulo: string;
   dica?: ReactNode;
   children: ReactNode;
   classe?: string;
+  /** Mostra um * discreto. Quem usa leitor de tela ouve o "obrigatório" do próprio campo (required). */
+  obrigatorio?: boolean;
+  /** Ícone dentro do campo, à esquerda. Só enfeita. */
+  icone?: NomeDoIcone;
 }) {
   return (
     <label className={`campo ${classe}`}>
-      <span>{rotulo}</span>
-      {children}
+      <span>
+        {rotulo}
+        {obrigatorio && (
+          <i className="obrigatorio" aria-hidden="true">
+            {" "}
+            *
+          </i>
+        )}
+      </span>
+      {icone ? (
+        <span className="com-icone">
+          <Icone nome={icone} tamanho={18} />
+          {children}
+        </span>
+      ) : (
+        children
+      )}
       {dica && <small>{dica}</small>}
     </label>
   );
