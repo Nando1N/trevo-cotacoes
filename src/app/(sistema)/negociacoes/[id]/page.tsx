@@ -220,7 +220,7 @@ function UltimaCotacao({
       </TopoDoCartao>
       {r.resultado.status === "ok" ? (
         <>
-          <dl className="numeros-da-cotacao">
+          <dl className="numeros-da-cotacao destaque">
             <div>
               <dt>{p ? `${p.nome}, por mês` : "Planos na proposta"}</dt>
               <dd>{p ? reais(p.mensalidade_final_centavos) : r.resultado.planos.map((x) => x.nome).join(" e ")}</dd>

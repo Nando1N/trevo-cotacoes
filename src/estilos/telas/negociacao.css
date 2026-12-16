@@ -12,12 +12,12 @@
 
 /* Última cotação: os quatro números lado a lado, separados por uma linha fina. */
 .ultima-cotacao > .topo-do-cartao { padding-bottom: var(--space-4); border-bottom: var(--border-width) solid var(--border); }
-.numeros-da-cotacao { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border); }
-.numeros-da-cotacao > div { display: grid; gap: var(--space-1); align-content: start; min-width: 0; padding-inline: var(--space-4); border-left: var(--border-width) solid var(--border); }
-.numeros-da-cotacao > div:first-child { padding-left: 0; border-left: 0; }
-.numeros-da-cotacao dt { color: var(--muted); font-size: var(--text-body-sm); }
-.numeros-da-cotacao dd { display: flex; align-items: center; gap: var(--space-2); font-size: 1.1875rem; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.numeros-da-cotacao dd .icone { flex: none; color: var(--muted); }
+dl.numeros-da-cotacao { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border); }
+dl.numeros-da-cotacao > div { display: grid; gap: var(--space-1); align-content: start; min-width: 0; padding-inline: var(--space-4); border-left: var(--border-width) solid var(--border); }
+dl.numeros-da-cotacao > div:first-child { padding-left: 0; border-left: 0; }
+dl.numeros-da-cotacao dt { color: var(--muted); font-size: var(--text-body-sm); }
+dl.numeros-da-cotacao dd { display: flex; align-items: center; gap: var(--space-2); font-size: 1.1875rem; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+dl.numeros-da-cotacao dd .icone { flex: none; color: var(--muted); }
 
 .ja-enviei { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--control-md); padding: var(--space-2) var(--space-4); border: var(--border-width) solid color-mix(in srgb, var(--primary) 20%, transparent); border-radius: var(--radius-md); background: var(--primary-subtle); color: var(--on-primary-subtle); font: inherit; font-weight: var(--weight-semibold); text-align: left; cursor: pointer; }
 .ja-enviei:hover:not(:disabled) { border-color: var(--primary); }
@@ -47,8 +47,8 @@
 /* Cartão estreito: os números em duas colunas. */
 .ultima-cotacao { container-type: inline-size; }
 @container (max-width: 599px) {
-  .numeros-da-cotacao { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-4); }
-  .numeros-da-cotacao > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  dl.numeros-da-cotacao { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-4); }
+  dl.numeros-da-cotacao > div:nth-child(3) { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 759px) {
   .topo-negociacao { align-items: stretch; }
