@@ -12,8 +12,8 @@ const ARQUIVOS = [
 const css = Object.fromEntries(ARQUIVOS.map((a) => [a, readFileSync(a, "utf8")]));
 const definicoes = (texto: string) =>
   [...texto.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, nome, valor]) => ({ nome, valor }));
-// A proposta também usa as variáveis do globals.css. --letra e --font-inter vêm do next/font e --planos, do style das faixas.
-const definidas = new Set([...Object.values(css).flatMap((t) => definicoes(t).map((d) => d.nome)), "--letra", "--font-inter", "--planos"]);
+// A proposta também usa as variáveis do globals.css. --letra e --font-inter vêm do next/font, --planos do style das faixas e --menu-largura do layout.
+const definidas = new Set([...Object.values(css).flatMap((t) => definicoes(t).map((d) => d.nome)), "--letra", "--font-inter", "--planos", "--menu-largura"]);
 
 describe.each(ARQUIVOS)("%s", (arquivo) => {
   it("nenhuma variável aponta para ela mesma", () => {
