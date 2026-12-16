@@ -219,3 +219,27 @@ describe("R25 e datas", () => {
 
 it.each([-1, 10.5, NaN])("valor FIPE de %d não vale", (valor_fipe_centavos) =>
   expect(rodar({ valor_fipe_centavos })).toMatchObject({ codigo: "entrada_invalida" }));
+
+describe("entrada malformada vira entrada_invalida, sem derrubar o motor", () => {
+  // Pela tela isso não chega, mas a Conferência aceita casos colados em JSON.
+  it.each([
+    ["sem marca", { marca: undefined }],
+    ["marca nula", { marca: null }],
+    ["marca em número", { marca: 123 }],
+    ["sem modelo", { modelo: undefined }],
+    ["modelo em lista", { modelo: ["Uno"] }],
+    ["estado em número", { uf: 35 }],
+    ["adicionais que não são lista", { adicionais: { basico: 5 } }],
+    ["adicionais em texto", { adicionais: "reserva_15" }],
+  ])("%s", (_, muda) =>
+    expect(rodar(muda as unknown as Partial<EntradaDaCotacao>)).toMatchObject({
+      status: "erro",
+      codigo: "entrada_invalida",
+    }));
+  it("caminhão também precisa de marca e modelo em texto", () =>
+    expect(rodar({ tipo: "caminhao", marca: undefined } as unknown as Partial<EntradaDaCotacao>)).toMatchObject({
+      codigo: "entrada_invalida",
+    }));
+  it("marca vazia continua sendo veículo não coberto", () =>
+    expect(rodar({ marca: "" })).toMatchObject({ status: "fora_da_tabela", motivo: "nao_coberto" }));
+});

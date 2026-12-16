@@ -139,9 +139,18 @@ export function cotar(entrada: EntradaDaCotacao, dados: DadosDoMotor): Resultado
   };
 }
 
+const texto = (v: unknown): v is string => typeof v === "string";
+
 function conferirEntrada(entrada: EntradaDaCotacao): ResultadoErro | null {
-  if (!dataValida(entrada.data)) return erro("entrada_invalida", "Informe uma data válida.");
+  if (!texto(entrada.data) || !dataValida(entrada.data)) return erro("entrada_invalida", "Informe uma data válida.");
   if (!TIPOS.includes(entrada.tipo)) return erro("entrada_invalida", "Escolha carro, moto ou caminhão.");
+  // A entrada pode vir de um caso colado na Conferência: o formato também é conferido aqui.
+  if (!texto(entrada.marca) || !texto(entrada.modelo)) return erro("entrada_invalida", "Informe a marca e o modelo.");
+  if (entrada.uf != null && !texto(entrada.uf)) return erro("entrada_invalida", "Escolha o estado de circulação.");
+  const adicionais = entrada.adicionais ?? {};
+  if (typeof adicionais !== "object" || Object.values(adicionais).some((l) => !Array.isArray(l))) {
+    return erro("entrada_invalida", "Os adicionais vêm numa lista por plano.");
+  }
   if (!inteiroDeZeroPraCima(entrada.valor_fipe_centavos)) {
     return erro("entrada_invalida", "Informe o valor FIPE do veículo.");
   }
