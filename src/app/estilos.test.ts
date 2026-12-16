@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 // Guarda contra erro de CSS que nenhum teste de tela vê: o navegador descarta o valor em silêncio.
@@ -8,6 +8,10 @@ const ARQUIVOS = [
   "src/estilos/tokens.css",
   "src/ds/ds.css",
   "src/app/(sistema)/configuracao/design-system/demonstracao.css",
+  // O CSS de cada tela, que a própria tela importa.
+  ...readdirSync("src/estilos/telas")
+    .filter((a) => a.endsWith(".css"))
+    .map((a) => `src/estilos/telas/${a}`),
 ];
 const css = Object.fromEntries(ARQUIVOS.map((a) => [a, readFileSync(a, "utf8")]));
 const definicoes = (texto: string) =>

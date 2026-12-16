@@ -32,6 +32,7 @@ const EXTRAS = {
       <path d="m4 7 8 6 8-6" />
     </>
   ),
+  editar: <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4" />,
   placa: (
     <>
       <rect x="2.5" y="6.5" width="19" height="11" rx="2" />
