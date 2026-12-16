@@ -28,6 +28,8 @@ Clique em **Nova negociação**.
 
 > **A busca FIPE não respondeu?** Digite ano e valor à mão. O preço sai do mesmo jeito.
 
+> **Saiu sem salvar?** Se você mudou um campo e clica em outro lugar do menu, o sistema pergunta antes de sair. **Cancelar** desfaz o que você mudou.
+
 ## 3. Compare os planos
 
 Os planos aparecem lado a lado. Em negrito, o que muda de um para outro.
@@ -61,6 +63,12 @@ No **Funil**, arraste o cartão ou troque a etapa nele. Se a venda não saiu, ma
 
 ![Funil](../imagens/telas/funil.webp)
 
+Em **Histórico e propostas** ficam todas as cotações, com busca por cliente ou número e a situação de cada link.
+
+![Cotações com a situação de cada proposta](../imagens/telas/cotacoes.webp)
+
+O ícone de sol, lua e meio círculo, no pé do menu, troca entre tema claro, escuro e o do aparelho.
+
 ## Quando não aparece preço
 
 | O que a tela diz | O que fazer |
@@ -84,11 +92,17 @@ A tabela atual vale até a véspera. As cotações antigas ficam como estão.
 
 ### Mudar o que um plano inclui
 
-**Configuração > Planos > Editar**. Os serviços e adicionais são marcados por regional.
+**Configuração > Planos**, clique no plano. Os serviços e adicionais são marcados por regional.
 
 ### Criar um acesso
 
-**Configuração > Usuários**. Bloquear tira a pessoa do sistema na hora.
+**Configuração > Usuários > Novo usuário**. Para tirar alguém do sistema, escolha a pessoa na lista e mude **Acesso** para **Sem acesso**. Vale na hora, e as negociações dela continuam.
+
+### Regionais, bases, serviços e adicionais
+
+Todos seguem o mesmo jeito: a lista à esquerda e o cadastro escolhido à direita. No celular, um de cada vez.
+
+![Regionais com os estados de cada uma](../imagens/telas/regionais.webp)
 
 ### Conferir se os preços estão certos
 

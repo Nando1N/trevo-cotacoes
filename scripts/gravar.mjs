@@ -1,6 +1,6 @@
 // Grava o vídeo e as fotos do README e do manual, com preços inventados, no banco local:
 //   npx supabase db reset --local && npm run carga && node --env-file=.env.local scripts/gravar.mjs conferencia
-//   (aplicar scripts/precos-de-exemplo.sql) && npm run demonstracao && node --env-file=.env.local scripts/gravar.mjs
+//   docker exec -i supabase_db_trevo-cotacoes psql -U postgres < scripts/precos-de-exemplo.sql && npm run demonstracao && node --env-file=.env.local scripts/gravar.mjs
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
@@ -27,7 +27,7 @@ function enfeites() {
     seta.style.cssText = `position:fixed;z-index:99999;pointer-events:none;left:${sessionStorage.gx ?? 700}px;top:${sessionStorage.gy ?? 400}px;transition:transform .12s`;
     const legenda = document.createElement("div");
     legenda.id = "g-legenda";
-    legenda.style.cssText = "position:fixed;z-index:99998;left:50%;bottom:28px;transform:translateX(-50%);background:#00694b;color:#fff;border:2px solid #fff;outline:5px solid #00694b;border-radius:12px;padding:12px 26px;font:700 25px/1.25 Overpass,var(--letra),sans-serif;white-space:nowrap;pointer-events:none";
+    legenda.style.cssText = "position:fixed;z-index:99998;left:50%;bottom:28px;transform:translateX(-50%);background:#065f46;color:#fff;border-radius:14px;padding:14px 28px;box-shadow:0 8px 24px rgb(0 0 0 / .18);font:600 24px/1.25 var(--font-sans),sans-serif;white-space:nowrap;pointer-events:none";
     legenda.textContent = sessionStorage.gl ?? "";
     legenda.hidden = !sessionStorage.gl;
     document.documentElement.append(legenda, seta);
@@ -42,8 +42,9 @@ function enfeites() {
   else addEventListener("DOMContentLoaded", montar);
 }
 
-async function abrir(tamanho, escala, comSeta) {
+async function abrir(tamanho, escala, comSeta, tema = "claro") {
   const contexto = await navegador.newContext({ viewport: tamanho, deviceScaleFactor: escala, locale: "pt-BR", isMobile: !comSeta, hasTouch: !comSeta });
+  await contexto.addCookies([{ name: "tema", value: tema, url: base }]);
   if (comSeta) await contexto.addInitScript(enfeites);
   return contexto.newPage();
 }
@@ -132,17 +133,23 @@ await p.waitForLoadState("networkidle");
 await legenda("Cliente e veículo na mesma tela");
 await digitar(p.locator("[name=cliente_nome]"), "Lívia Arantes");
 await digitar(p.locator("[name=cliente_celular]"), "11987654321", 30);
-await digitar(p.locator("[name=marca]"), "Toyota");
-await p.waitForFunction(() => document.querySelectorAll("#modelos option").length > 20);
-const versao = await p.evaluate(() => [...document.querySelectorAll("#modelos option")].map((o) => o.value).find((v) => /^corolla xei 2\.0/i.test(v)));
-await digitar(p.locator("[name=modelo]"), versao, 22);
+// Marca, modelo e estado são caixas de busca: digita, a lista abre, escolhe a opção.
+const escolher = async (rotulo, texto, opcao) => {
+  await digitar(p.getByRole("combobox", { name: rotulo }), texto, 40);
+  const item = p.getByRole("option", { name: opcao }).first();
+  await item.waitFor({ timeout: 30000 });
+  await espera(400);
+  await clicar(item);
+};
+await escolher("Marca", "Toyota", /^Toyota$/i);
+await escolher("Modelo", "corolla xei 2.0", /^corolla xei 2\.0/i);
 await legenda("A FIPE preenche o valor");
-const ano = p.locator("select").filter({ hasText: "2020" }).first();
-await ano.waitFor();
+const ano = p.getByLabel("Ano do modelo");
+await p.waitForFunction(() => [...document.querySelectorAll("select option")].some((o) => o.text.startsWith("2020")), null, { timeout: 30000 });
 await ir(ano);
 await ano.selectOption(await ano.evaluate((s) => [...s.options].find((o) => o.text.startsWith("2020")).value));
-await p.waitForFunction(() => /\d/.test([...document.querySelectorAll("label")].find((l) => /Valor FIPE/.test(l.textContent))?.querySelector("input")?.value ?? ""));
-await p.locator("[name=uf]").selectOption("SP");
+await p.waitForFunction(() => /\d/.test(document.querySelector("[name=valor_fipe_centavos]")?.value ?? ""), null, { timeout: 30000 });
+await escolher("Estado onde circula", "São Paulo", /São Paulo/);
 await espera(900);
 await foto(p, "nova-negociacao", true);
 await clicar(p.getByRole("button", { name: "Salvar e ver os planos" }));
@@ -202,31 +209,37 @@ await pararFim();
 
 const a = await abrir(MESA, 1.5, false);
 await entrar(a, "ADMIN");
-for (const [nome, caminho] of [["planos-configuracao", "/configuracao/planos"], ["tabelas", "/configuracao/tabelas"]]) {
+for (const [nome, caminho] of [["planos-configuracao", "/configuracao/planos"], ["tabelas", "/configuracao/tabelas"], ["cotacoes", "/cotacoes"]]) {
   await a.goto(base + caminho, { waitUntil: "networkidle" });
   await foto(a, nome);
 }
+await a.goto(`${base}/configuracao/regionais`, { waitUntil: "networkidle" });
+await a.locator(".lista-lateral a").first().click();
+await a.waitForLoadState("networkidle");
+await foto(a, "regionais");
+const e = await abrir(MESA, 1.5, false, "escuro");
+await entrar(e, "VENDEDOR");
+await e.goto(`${base}/negociacoes`, { waitUntil: "networkidle" });
+await foto(e, "funil-escuro");
 
-// Cartões do vídeo e imagem de compartilhamento, desenhados com a letra e o símbolo do sistema.
-const simbolo = readFileSync("src/app/icon.svg", "utf8").match(/ d="([^"]+)"/)[1];
-const cartao = async (nome, largura, alturaDoCartao, miolo) => {
-  const t = await abrir({ width: largura, height: alturaDoCartao }, 1, false);
+// Cartões do vídeo, com a marca oficial (docs/imagens/marca) no mesmo fundo da imagem de compartilhamento.
+const logo = readFileSync("docs/imagens/marca/svg/horizontal/trevo-horizontal-fundo-claro.svg", "utf8").replace(/<\?xml[^>]*>/, "");
+const icone = readFileSync("docs/imagens/marca/svg/icone/trevo-icone-mono-verde.svg", "utf8").replace(/<\?xml[^>]*>/, "");
+const cartao = async (nome, miolo) => {
+  const t = await abrir(MESA, 1, false);
   await t.goto(`${base}/entrar`, { waitUntil: "networkidle" });
   await t.evaluate(
-    ([miolo, simbolo]) => {
-      const trevo = (px, cor) => `<svg width="${px}" height="${px}" viewBox="8 8 48 48" fill="none" stroke="${cor}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="${simbolo}"/></svg>`;
-      document.body.innerHTML = `<div style="position:fixed;inset:0;background:#00694b;color:#fff;overflow:hidden"><div style="position:absolute;right:-90px;top:-60px;opacity:.12">${trevo(760, "#fff")}</div><div style="position:absolute;inset:22px;border:4px solid #fff;border-radius:22px"></div>${miolo.replace("TREVO", trevo(120, "#fff"))}</div>`;
+    ([miolo, icone]) => {
+      document.body.innerHTML = `<div style="position:fixed;inset:0;background:#f5f5f3;color:#1a2220;overflow:hidden"><div class="marca-dagua" style="position:absolute;right:-150px;bottom:-170px;width:720px;opacity:.07">${icone}</div>${miolo}</div>`;
+      document.querySelectorAll("svg").forEach((s) => { s.removeAttribute("height"); s.style.width = "100%"; s.style.height = "auto"; });
+      document.querySelector(".marca-dagua svg").style.width = "100%";
     },
-    [miolo, simbolo],
+    [miolo, icone],
   );
   await t.screenshot({ path: `${TMP}/${nome}.png` });
 };
-const assinatura = (frase) =>
-  `<div style="position:absolute;left:90px;top:50%;transform:translateY(-50%);max-width:900px"><div style="display:flex;gap:30px;align-items:center">TREVO<div><div style="font:800 104px/1 var(--letra)">Trevo</div><div style="font:600 36px/1.2 var(--letra)">Proteção Veicular</div></div></div><p style="font:700 44px/1.25 var(--letra);margin-top:44px">${frase}</p></div>`;
-await cartao("abertura", 1360, 850, assinatura("Do cliente à proposta, sem fazer conta."));
-await cartao("fundo-celular", 1360, 850, `<div style="position:absolute;left:90px;top:50%;transform:translateY(-50%);max-width:620px"><p style="font:800 66px/1.12 var(--letra);letter-spacing:-.015em">O cliente abre no celular, sem login</p><p style="font:400 32px/1.35 var(--letra);margin-top:26px">Planos, serviços, o que ele paga e até quando vale.</p></div>`);
-await cartao("og", 1200, 630, assinatura("Cotação e proposta de proteção veicular"));
-execFileSync("magick", [`${TMP}/og.png`, "-strip", "src/app/opengraph-image.png"]);
+await cartao("abertura", `<div style="position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:56px"><div style="width:640px">${logo}</div><p style="font:500 38px/1.3 var(--font-sans);color:#4b5652">Do cliente à proposta, sem fazer conta.</p></div>`);
+await cartao("fundo-celular", `<div style="position:absolute;left:96px;top:50%;transform:translateY(-50%);max-width:600px"><div style="width:260px;margin-bottom:56px">${logo}</div><p style="font:700 62px/1.1 var(--font-sans);letter-spacing:-.02em">O cliente abre no celular, sem login</p><p style="font:400 30px/1.4 var(--font-sans);margin-top:24px;color:#4b5652">Planos, serviços, o que ele paga e até quando vale.</p></div>`);
 await navegador.close();
 
 const ff = (...a) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...a], { cwd: TMP });
