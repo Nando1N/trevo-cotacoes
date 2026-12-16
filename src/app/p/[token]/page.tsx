@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { bancoPublico } from "@/banco/servidor";
 import { AbrirAoImprimir, AoAbrir, SalvarPdf } from "@/componentes/acoes-da-proposta";
-import { Icone, type NomeDoIcone } from "@/componentes/icones";
+import { Icone, iconeDoServico, type NomeDoIcone } from "@/componentes/icones";
 import { Marca, MarcaCompleta, Simbolo } from "@/componentes/marca";
 import { LogoDaMontadora, nomeDaMarca } from "@/componentes/montadora";
 import type { Retrato } from "@/cotacao/retrato";
@@ -168,63 +168,6 @@ export default async function PaginaDaProposta({ params }: { params: Promise<{ t
           </div>
         </section>
 
-        <section className="folha-parte" aria-labelledby="titulo-servicos" id="servicos">
-          <div className="parte-cabeca">
-            <h2 id="titulo-servicos" className="parte-titulo">
-              Serviços e coberturas
-            </h2>
-            <p>
-              {varios
-                ? "Tudo o que cada plano inclui, com os limites de cada serviço."
-                : "Tudo o que o plano inclui, com os limites de cada serviço."}
-            </p>
-          </div>
-
-          {diferentes.length > 0 && (
-            <div className="comparativo">
-              <h3>O que muda entre os planos</h3>
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Serviço</th>
-                    {planos.map((x) => (
-                      <th scope="col" key={x.id} className={x.selecionado ? "escolhido" : ""}>
-                        {x.nome}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {diferentes.map((l) => (
-                    <tr key={l.nome}>
-                      <th scope="row">{l.nome}</th>
-                      {l.porPlano.map((c, i) => (
-                        <td key={planos[i].id} data-plano={planos[i].nome} className={planos[i].selecionado ? "escolhido" : ""}>
-                          <Celula valor={c} />
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          {comuns.length > 0 && (
-            <div className="comuns">
-              <h3>{varios ? `Em todos os planos (${comuns.length})` : `${comuns.length} serviços incluídos`}</h3>
-              <ul>
-                {comuns.map((l) => (
-                  <li key={l.nome}>
-                    <Icone nome="check" tamanho={16} />
-                    <span>{l.texto}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
-
         <section className="folha-parte" aria-labelledby="titulo-valores">
           <h2 id="titulo-valores" className="parte-titulo">
             Valores e condições
@@ -264,6 +207,68 @@ export default async function PaginaDaProposta({ params }: { params: Promise<{ t
               que circulam em {circula}.
             </li>
           </ul>
+        </section>
+
+        <section className="folha-parte" aria-labelledby="titulo-servicos" id="servicos">
+          <div className="parte-cabeca">
+            <h2 id="titulo-servicos" className="parte-titulo">
+              Serviços e coberturas
+            </h2>
+            <p>
+              {varios
+                ? "Tudo o que cada plano inclui, com os limites de cada serviço."
+                : "Tudo o que o plano inclui, com os limites de cada serviço."}
+            </p>
+          </div>
+
+          {diferentes.length > 0 && (
+            <div className="comparativo">
+              <h3>O que muda entre os planos</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Serviço</th>
+                    {planos.map((x) => (
+                      <th scope="col" key={x.id} className={x.selecionado ? "escolhido" : ""}>
+                        {x.nome}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {diferentes.map((l) => (
+                    <tr key={l.nome}>
+                      <th scope="row">
+                        <span className="servico-nome">
+                          <span className="servico-icone"><Icone nome={iconeDoServico(l.nome)} tamanho={16} /></span>
+                          {l.nome}
+                        </span>
+                      </th>
+                      {l.porPlano.map((c, i) => (
+                        <td key={planos[i].id} data-plano={planos[i].nome} className={planos[i].selecionado ? "escolhido" : ""}>
+                          <Celula valor={c} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {comuns.length > 0 && (
+            <div className="comuns">
+              <h3>{varios ? `Em todos os planos (${comuns.length})` : `${comuns.length} serviços incluídos`}</h3>
+              <ul>
+                {comuns.map((l) => (
+                  <li key={l.nome}>
+                    <span className="servico-icone"><Icone nome={iconeDoServico(l.nome)} tamanho={16} /></span>
+                    <span>{l.texto}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
         <section className="folha-parte contato" aria-labelledby="titulo-contato">

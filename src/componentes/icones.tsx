@@ -146,6 +146,30 @@ const TRACOS = {
       <path d="M3 19.5a6 6 0 0 1 12 0M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14a6 6 0 0 1 3.5 5.5" />
     </>
   ),
+  folha: <path d="M5 19c0-8 5-13.5 14.5-14.5C19 14 13.5 19 5.5 19M5 19l7-7" />,
+  gota: <path d="M12 3.8c3 3.6 5.8 7 5.8 10.2a5.8 5.8 0 0 1-11.6 0C6.2 10.8 9 7.4 12 3.8Z" />,
+  raio: <path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12l1-7Z" />,
+  chama: <path d="M12 20.5a6 6 0 0 0 6-6c0-3.6-2.6-5.6-4-9-1.6 2-2 3.6-2 5.3-1-.6-1.7-1.6-2-2.8C8.3 9.6 6 11.6 6 14.5a6 6 0 0 0 6 6Z" />,
+  chave: (
+    <>
+      <circle cx="8" cy="15.5" r="4" />
+      <path d="m11 12.5 8.5-8.5M16.5 7l2.5 2.5M14 9.5l2 2" />
+    </>
+  ),
+  pneu: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="3.5" />
+      <path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5" />
+    </>
+  ),
+  cama: <path d="M3.5 18.5v-12M3.5 15h17v3.5M20.5 15v-3a2.5 2.5 0 0 0-2.5-2.5h-7.5V15M7 12.2h.01" />,
+  vidro: (
+    <>
+      <path d="M4 17.5 6 7.5a1.5 1.5 0 0 1 1.5-1.2h9a1.5 1.5 0 0 1 1.5 1.2l2 10Z" />
+      <path d="m9.5 9.5-2 3M13 9.5l-3.5 5" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type NomeDoIcone = keyof typeof TRACOS;
@@ -173,3 +197,31 @@ export function Icone({ nome, tamanho = 20, className = "" }: { nome: NomeDoIcon
 /** O ícone do tipo de veículo, como a negociação guarda. */
 export const iconeDoVeiculo = (tipo: string): NomeDoIcone =>
   tipo === "moto" ? "moto" : tipo === "caminhao" ? "caminhao" : "carro";
+
+/** Um ícone para cada serviço da proposta, achado pelo nome. É só desenho: o nome continua escrito ao lado. */
+const POR_SERVICO: [RegExp, NomeDoIcone][] = [
+  [/^assistencia/, "relogio"],
+  [/roubo|furto/, "escudo"],
+  [/incendio/, "chama"],
+  [/colis/, "alerta"],
+  [/terceir/, "grupo"],
+  [/natureza|arvore/, "folha"],
+  [/enchente|alag/, "gota"],
+  [/raio|eletric|bateria/, "raio"],
+  [/pane seca|combust/, "gota"],
+  [/guincho|reboque/, "caminhao"],
+  [/carro reserva/, "carro"],
+  [/vidro|para-brisa|farol|lanterna|retrovisor/, "vidro"],
+  [/borracheir|pneu/, "pneu"],
+  [/chaveir/, "chave"],
+  [/hospedagem/, "cama"],
+  [/transporte|taxi|retorno/, "local"],
+  [/condutor/, "pessoa"],
+  [/clube|desconto/, "estrela"],
+  [/rastre/, "radar"],
+];
+
+export function iconeDoServico(nome: string): NomeDoIcone {
+  const n = nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return POR_SERVICO.find(([re]) => re.test(n))?.[1] ?? "check";
+}

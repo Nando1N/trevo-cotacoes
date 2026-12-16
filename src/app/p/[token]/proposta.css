@@ -93,10 +93,11 @@
 .comparativo td { font-weight: var(--weight-semibold); }
 .comparativo .inclui { display: inline-flex; gap: var(--space-1); align-items: center; color: var(--primary-text); }
 .comparativo .nao-inclui { color: var(--subtle); font-weight: var(--weight-regular); }
-.comuns ul { columns: 2 18rem; column-gap: var(--space-10); }
-.comuns li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: var(--space-3); align-items: start; padding: var(--space-2) 0; break-inside: avoid; line-height: 1.45; }
+.servico-icone { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: var(--radius-md); background: var(--primary-subtle); color: var(--primary-text); }
+.servico-nome { display: flex; gap: var(--space-3); align-items: center; }
+.comuns ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); column-gap: var(--space-8); }
+.comuns li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--border); break-inside: avoid; line-height: 1.4; }
 .comuns li::before { content: none; }
-.comuns li .icone { margin-top: 0.2em; color: var(--primary-text); }
 
 /* Valores: três números com explicação, separados por linhas finas. */
 .custos { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
@@ -156,11 +157,15 @@
 }
 
 @media print {
-  @page { size: A4; margin: 12mm 11mm; }
+  /* Margem zero tira o endereço e a data que o navegador escreve no topo e no pé; a folha repõe a margem em cada página. */
+  @page { size: A4; margin: 0; }
   html { font-size: 10.5px; }
   body, .proposta { background: #fff; }
   .proposta { padding: 0; min-height: 0; --respiro: 22px; }
-  .folha { width: 100%; border: 0; border-radius: 0; overflow: visible; }
+  .folha { width: 100%; border: 0; border-radius: 0; overflow: visible; padding: 12mm 11mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* Página 1: capa, veículo, planos e valores. Página 2 em diante: serviços e contato. */
+  #servicos { break-before: page; }
+  .servico-icone { print-color-adjust: exact; -webkit-print-color-adjust: exact; width: 1.9rem; height: 1.9rem; }
   .capa, .oferta-faixa, .oferta.escolhida, .avatar, .contato, .selo-prazo, .oferta-desconto, .vencida, .comparativo .escolhido { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .capa { border-radius: 10px; gap: 26px; padding: 20px 22px 28px; }
   .capa-topo dl { width: auto; padding-top: 0; border: 0; }
@@ -177,7 +182,8 @@
   .oferta { padding: 14px 16px; }
   .contato { grid-template-columns: 1fr auto; border-radius: 10px; }
   .custos > div + div { padding-left: 16px; border-left: 1px solid var(--border); }
-  .comuns ul { columns: 2; }
+  .comuns ul { display: block; columns: 2; column-gap: 24px; }
+  .comuns li { padding: 6px 0; }
   .comparativo th, .comparativo td, .oferta, .custos, .contato, .veiculo, .comuns li, .condicoes { break-inside: avoid; }
   .parte-cabeca, .parte-titulo, .comparativo h3, .comuns h3 { break-after: avoid; }
   .folha-rodape { padding: 12px 22px 0; }
