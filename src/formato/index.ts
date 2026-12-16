@@ -24,6 +24,84 @@ export function celular(digitos: string) {
   return m ? `(${m[1]}) ${m[2]}-${m[3]}` : digitos;
 }
 
+/** Formata enquanto se digita: "11987654321" → "(11) 98765-4321". Aceita o +55 colado e o fixo de 8 dígitos. */
+export function mascaraCelular(texto: string) {
+  let d = soDigitos(texto);
+  if (d.length > 11 && d.startsWith("55")) d = d.slice(2);
+  d = d.slice(0, 11);
+  if (!d) return "";
+  if (d.length <= 2) return `(${d}`;
+  const corte = d.length === 11 ? 7 : 6;
+  const [ddd, meio, fim] = [d.slice(0, 2), d.slice(2, corte), d.slice(corte)];
+  return fim ? `(${ddd}) ${meio}-${fim}` : `(${ddd}) ${meio}`;
+}
+
+/** Placa antiga (ABC-1234) ou Mercosul (ABC-1D23): letra onde é letra, número onde é número. */
+export function mascaraPlaca(texto: string) {
+  const regra = [/[A-Z]/, /[A-Z]/, /[A-Z]/, /\d/, /[A-Z0-9]/, /\d/, /\d/];
+  let placa = "";
+  for (const c of texto.toUpperCase().replace(/[^A-Z0-9]/g, "")) {
+    if (placa.length === regra.length) break;
+    if (regra[placa.length].test(c)) placa += c;
+  }
+  return placa.length > 3 ? `${placa.slice(0, 3)}-${placa.slice(3)}` : placa;
+}
+
+/** Ano com quatro números, sem letra. */
+export const mascaraAno = (texto: string) => soDigitos(texto).slice(0, 4);
+
+/** Só o que um valor em reais pode ter: números, ponto e vírgula. */
+export const mascaraDinheiro = (texto: string) => texto.replace(/[^\d.,]/g, "");
+
+const semAcento = (texto: string) =>
+  texto
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** Texto sem acento, minúsculo, letra por letra: a posição de cada letra é a mesma do original. */
+const plano = (texto: string) => [...texto].map((c) => semAcento(c) || c).join("").toLowerCase();
+const palavrasDa = (busca: string) => semAcento(busca).split(" ").filter(Boolean);
+
+/**
+ * As opções que batem com o que foi digitado, sem olhar acento nem maiúscula.
+ * Cada palavra vale separada e em qualquer ordem: "creta att 1.6" acha "Creta Attitude 1.6 16V".
+ * Primeiro a sigla ou o nome exato, depois o que começa com a busca, depois palavra por palavra.
+ */
+export function filtrarOpcoes<T extends { valor: string; rotulo: string }>(opcoes: T[], digitado: string) {
+  const palavras = palavrasDa(digitado);
+  if (!palavras.length) return opcoes;
+  const q = palavras.join(" ");
+  const nota = (o: T) => {
+    const r = plano(o.rotulo);
+    if (semAcento(o.valor) === q || r === q) return 0;
+    if (!palavras.every((p) => r.includes(p))) return 9;
+    if (r.startsWith(q)) return 1;
+    const inicios = r.split(/[\s/().-]+/);
+    if (palavras.every((p) => inicios.some((w) => w.startsWith(p)))) return r.startsWith(palavras[0]) ? 2 : 3;
+    return 4;
+  };
+  return opcoes
+    .map((o, i) => ({ o, i, n: nota(o) }))
+    .filter((x) => x.n < 9)
+    .sort((a, b) => a.n - b.n || a.i - b.i)
+    .map((x) => x.o);
+}
+
+/** Os pedaços do texto que batem com cada palavra da busca, para o negrito: [[início, fim], …] em ordem. */
+export function trechosQueBatem(texto: string, busca: string): [number, number][] {
+  const r = plano(texto);
+  const trechos: [number, number][] = [];
+  for (const p of palavrasDa(busca).sort((a, b) => b.length - a.length)) {
+    let i = r.indexOf(p);
+    while (i >= 0 && trechos.some(([a, b]) => i < b && i + p.length > a)) i = r.indexOf(p, i + 1);
+    if (i >= 0) trechos.push([i, i + p.length]);
+  }
+  return trechos.sort((a, b) => a[0] - b[0]);
+}
+
 export const numeroDaCotacao = (n: number) => String(n).padStart(6, "0");
 
 export const percentual = (bps: number) => `${(bps / 100).toLocaleString("pt-BR")}%`;

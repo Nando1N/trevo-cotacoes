@@ -1,9 +1,21 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
-import { centavosDe } from "@/formato";
+import { startTransition, useActionState, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { centavosDe, mascaraDinheiro } from "@/formato";
 
-export type Retorno = { erro?: string; ok?: string } | null;
+/** O que a ação do servidor responde. `campo` é o name do campo errado: a tela marca e leva o cursor até ele. */
+export type Retorno = { erro?: string; ok?: string; campo?: string } | null;
+
+/** O campo que a pessoa vê: o próprio, ou o visível ao lado quando o name está num campo escondido. */
+function campoVisivel(form: HTMLFormElement, nome: string) {
+  const achado = form.elements.namedItem(nome);
+  const el = achado instanceof RadioNodeList ? (achado[0] as Element) : achado;
+  if (!(el instanceof HTMLElement)) return null;
+  if (el instanceof HTMLInputElement && el.type === "hidden") {
+    return el.closest(".campo, .busca, .dinheiro")?.querySelector<HTMLElement>("input:not([type=hidden]), select, textarea") ?? null;
+  }
+  return el;
+}
 export type Acao = (anterior: Retorno, dados: FormData) => Promise<Retorno>;
 
 /** Formulário ligado a uma ação do servidor, com o resultado dito na tela. */
@@ -26,6 +38,17 @@ export function Formulario({
 }) {
   const [retorno, enviar, enviando] = useActionState(acao, null);
   const [pedindo, setPedindo] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  const idDoErro = useId();
+  useEffect(() => {
+    if (!retorno?.campo || !form.current) return;
+    const el = campoVisivel(form.current, retorno.campo);
+    if (!el) return;
+    el.setAttribute("aria-invalid", "true");
+    el.setAttribute("aria-describedby", idDoErro);
+    el.focus();
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [retorno, idDoErro]);
   const concluir = useRef(aoConcluir);
   useEffect(() => {
     concluir.current = aoConcluir;
@@ -36,6 +59,12 @@ export function Formulario({
 
   return (
     <form
+      ref={form}
+      // Mexeu no campo marcado, a marca de erro sai.
+      onInput={(e) => {
+        const alvo = e.target as HTMLElement;
+        alvo.closest(".campo")?.querySelectorAll("[aria-invalid]").forEach((x) => x.removeAttribute("aria-invalid"));
+      }}
       // onSubmit em vez de action: o React limparia os campos depois de um erro.
       onSubmit={(e) => {
         e.preventDefault();
@@ -48,7 +77,7 @@ export function Formulario({
     >
       {children}
       {retorno?.erro && (
-        <p className="recado erro" role="alert">
+        <p className="recado erro" role="alert" id={idDoErro}>
           {retorno.erro}
         </p>
       )}
@@ -133,8 +162,9 @@ export function Dinheiro({
         autoComplete="off"
         value={texto}
         onChange={(e) => {
-          setTexto(e.target.value);
-          const novo = e.target.value.trim() ? centavosDe(e.target.value) : null;
+          const limpo = mascaraDinheiro(e.target.value);
+          setTexto(limpo);
+          const novo = limpo.trim() ? centavosDe(limpo) : null;
           setCentavos(novo);
           aoMudar?.(novo);
         }}

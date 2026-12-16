@@ -36,6 +36,13 @@ atualizado: 2026-12-16
 - Erro aparece perto do campo, com o que fazer.
 - Teste de tela para todo fluxo novo, em `telas/`.
 
+## Formulários
+
+- **Máscara enquanto se digita** com `CampoComMascara` (celular, placa, ano) e `Dinheiro` (reais). A máscara só ajuda: o servidor confere tudo de novo com zod.
+- **Lista com busca** com `CampoDeBusca`, e não `<datalist>` nem `<select>` comprido: filtra sem acento, cada palavra vale separada, a sigla acha o estado, e funciona com setas, Enter e Esc.
+- **Erro no campo certo:** a ação responde `{ erro, campo }`, com o `name` do campo. O formulário marca o campo, leva o cursor até ele e liga a mensagem ao campo para o leitor de tela.
+- **Opcional se escreve no rótulo** ("E-mail (opcional)"). O resto é obrigatório, com `required` na tela e a mesma regra no servidor.
+
 ## Comentários
 
 Só para o que o código não deixa claro: a regra de negócio por trás (`// R15`), uma armadilha, um porquê. Nunca histórico ("antes era assim") nem explicação de aparência.
