@@ -27,8 +27,13 @@ O sistema está **publicado em https://trevo-cotacoes.vercel.app**, completo, te
 | Cofre, regras para IA, lições e diário | o `CLAUDE.md` carrega as regras | [#19](https://github.com/Nando1N/trevo-cotacoes/pull/19) |
 | Publicação | conferida de fora, sem login, no celular | [#20](https://github.com/Nando1N/trevo-cotacoes/pull/20) |
 | Auditoria de QA | motor, banco, cotação repetida e acessibilidade, com as migrations no banco publicado | [#22](https://github.com/Nando1N/trevo-cotacoes/pull/22) |
+| Servidor em São Paulo | telas em média 62% mais rápidas | [#25](https://github.com/Nando1N/trevo-cotacoes/pull/25) |
+| Máscaras e busca nos formulários | celular, placa, ano, dinheiro, estado, marca e modelo | [#26](https://github.com/Nando1N/trevo-cotacoes/pull/26) |
+| Proposta nova | prazo, veículo, plano escolhido, barra no celular e PDF | [#28](https://github.com/Nando1N/trevo-cotacoes/pull/28) |
+| Tema claro e escuro, ícones e atalhos | o login e a proposta ficam sempre claros | [#30](https://github.com/Nando1N/trevo-cotacoes/pull/30) |
+| Funil 10 por vez, com busca, e passos no celular | conferido de 320 a 2560 px | [#33](https://github.com/Nando1N/trevo-cotacoes/pull/33) |
 
-**Testes:** 118 de regra, 28 de banco e 11 de tela, todos passando. O GitHub roda lint, tipos, testes e build em cada PR, e todos os 10 PRs passaram.
+**Testes:** 140 de regra, 28 de banco e 18 de tela, todos passando. O GitHub roda lint, tipos, testes e build em cada PR, e todos os PRs passaram.
 
 **Telas:** fotografadas de 320 px a 3440 px de largura, sem rolagem lateral.
 
