@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { celular, centavosDe, dia, ESTADOS, filtrarOpcoes, mascaraAno, mascaraCelular, mascaraDinheiro, mascaraPlaca, trechosQueBatem } from ".";
+import { celular, centavosDe, dia, diasEntre, ESTADOS, iniciais, filtrarOpcoes, mascaraAno, mascaraCelular, mascaraDinheiro, mascaraPlaca, trechosQueBatem } from ".";
 
 it.each([
   ["77.829,00", 7_782_900],
@@ -68,4 +68,13 @@ it("diz onde cada palavra aparece, para o negrito cair no lugar certo", () => {
   expect(trechosQueBatem("Creta Attitude 1.6 16V", "1.6 creta att")).toEqual([[0, 5], [6, 9], [15, 18]]);
   expect(trechosQueBatem("Bahia", "xyz")).toEqual([]);
   expect(trechosQueBatem("Bahia", "")).toEqual([]);
+});
+
+it("conta dias entre datas e tira as iniciais do nome", () => {
+  expect(diasEntre("2026-12-16", "2026-12-23")).toBe(7);
+  expect(diasEntre("2026-12-31", "2027-01-01")).toBe(1);
+  expect(diasEntre("2026-12-23", "2026-12-16")).toBe(-7);
+  expect(iniciais("Rafael Nogueira")).toBe("RN");
+  expect(iniciais("Ana Maria da Silva")).toBe("AS");
+  expect(iniciais("helena")).toBe("H");
 });
