@@ -126,18 +126,21 @@
   .folha { width: 100%; box-shadow: none; border-radius: 0; overflow: visible; }
   .folha-topo, .contato, .vencida, .oferta-faixa, .cartao-veiculo, .cartao-veiculo-icone, .avatar, .custos > div, .selo-prazo, .oferta-desconto { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .folha-topo { padding: 12px 20px; }
-  .folha-parte { padding: 11px 18px; gap: 8px; }
+  .folha-parte { padding: 9px 18px; gap: 6px; }
   .abertura { grid-template-columns: 1.1fr 1fr; }
   .abertura h1 { max-width: none; font-size: 1.9rem; }
   .ficha { gap: 8px 20px; }
   .custos { grid-template-columns: repeat(3, 1fr); }
-  .oferta .servicos { gap: 3px; line-height: 1.28; }
+  .oferta .servicos { gap: 1px; line-height: 1.22; }
   .servicos-mais summary { display: none; }
   .folha-rodape { padding: 8px 18px 0; }
   .ofertas { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .oferta { padding: 11px 14px; gap: 5px; box-shadow: none; }
   .oferta.escolhida { padding-top: 0; }
   .oferta h4 { padding-top: 7px; }
-  .oferta, .custos, .contato, .ficha { break-inside: avoid; }
+  .ficha { grid-template-columns: repeat(2, 1fr); }
+  .custos, .contato, .ficha, .oferta header, .servicos li { break-inside: avoid; }
+  .parte-titulo, .oferta-faixa, .oferta h4 { break-after: avoid; }
+  .oferta { break-inside: auto; }
   .nao-imprime, .barra-contato { display: none !important; }
 }
