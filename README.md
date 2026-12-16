@@ -1,7 +1,9 @@
-<p align="center">
-  <img src="docs/imagens/simbolo.svg" width="96" alt="Símbolo da Trevo: um trevo de quatro pétalas">
-</p>
-<h1 align="center">Trevo Proteção Veicular</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/marca/svg/horizontal/trevo-horizontal-fundo-escuro.svg">
+    <img src="docs/imagens/marca/svg/horizontal/trevo-horizontal-fundo-claro.svg" width="360" alt="Trevo Proteção Veicular">
+  </picture>
+</h1>
 <p align="center"><b>Do cliente à proposta, sem fazer conta.</b></p>
 <p align="center">
   <a href="https://github.com/Nando1N/trevo-cotacoes/actions/workflows/testes.yml"><img src="https://github.com/Nando1N/trevo-cotacoes/actions/workflows/testes.yml/badge.svg" alt="Testes"></a>
@@ -19,8 +21,11 @@ O vendedor cadastra o cliente e o veículo, compara os planos com o preço da ta
 
 | | |
 |---|---|
-| ![Início](docs/imagens/telas/inicio.webp)<br>**Início.** Quem chamar agora, e por quê | ![Planos](docs/imagens/telas/cotacao.webp)<br>**Cotador.** Planos lado a lado, com o que muda em negrito |
-| ![Funil](docs/imagens/telas/funil.webp)<br>**Funil.** Anda sozinho quando a cotação sai e a proposta vai | ![Conferência](docs/imagens/telas/conferencia.webp)<br>**Conferência.** Os dez casos oficiais contra as tabelas do banco |
+| ![Início](docs/imagens/telas/inicio.webp)<br>**Início.** Quem chamar agora, e por quê | ![Nova negociação](docs/imagens/telas/nova-negociacao.webp)<br>**Nova negociação.** Cliente e veículo, com a FIPE preenchendo o valor |
+| ![Planos](docs/imagens/telas/cotacao.webp)<br>**Cotador.** Planos lado a lado, cupom, adicionais e adesão | ![Negociação](docs/imagens/telas/enviar.webp)<br>**Negociação.** A cotação gravada, o envio e o histórico |
+| ![Funil](docs/imagens/telas/funil.webp)<br>**Funil.** Anda sozinho quando a cotação sai e a proposta vai | ![Cotações](docs/imagens/telas/cotacoes.webp)<br>**Cotações.** Cada proposta com a situação do link |
+| ![Regionais](docs/imagens/telas/regionais.webp)<br>**Configuração.** Lista à esquerda, cadastro à direita | ![Conferência](docs/imagens/telas/conferencia.webp)<br>**Conferência.** Os dez casos oficiais contra as tabelas do banco |
+| ![Funil no tema escuro](docs/imagens/telas/funil-escuro.webp)<br>**Tema escuro.** Claro, escuro ou o do aparelho | ![Planos na configuração](docs/imagens/telas/planos-configuracao.webp)<br>**Planos.** O que cada um inclui, por regional |
 
 <p align="center"><img src="docs/imagens/telas/proposta.webp" width="620" alt="Proposta com os dois planos, serviços, participação e contato do vendedor"></p>
 
@@ -33,6 +38,9 @@ O vendedor cadastra o cliente e o veículo, compara os planos com o preço da ta
 - Funil com histórico, motivo de perda e próximo passo de cada negociação
 - Configuração de regionais, bases, serviços, adicionais, planos, tabelas e usuários
 - Reajuste por tabela nova, com data para começar
+- Design system próprio, com tema claro e escuro, atalhos de teclado e telas de 320 px a monitor ultrawide
+- Aviso antes de sair de um formulário com alterações não salvas
+- Acessibilidade conferida pelo axe nas 22 telas, nos dois temas, no celular e no computador
 
 ## Como o preço não erra
 
