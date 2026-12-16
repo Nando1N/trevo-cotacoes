@@ -1,3 +1,9 @@
+---
+tags: [projeto, decisao]
+status: vivo
+atualizado: 2026-12-16
+---
+
 # Decisões
 
 Cada uma com o motivo e o que se perde.

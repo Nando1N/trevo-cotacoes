@@ -1,16 +1,6 @@
-# Trevo: regras para quem programa aqui, gente ou IA
+# Trevo: instruções para agentes
 
-Leia antes [docs/arquitetura.md](docs/arquitetura.md) e [docs/regras.md](docs/regras.md).
-
-- **Preço só sai de `src/motor`.** Nenhuma tela soma, desconta ou arredonda.
-- **Dinheiro é inteiro, em centavos.** Data é `AAAA-MM-DD`, e "hoje" é o de São Paulo.
-- **Cotação gravada não muda.** Nada de contornar o gatilho do banco.
-- **Toda ação do servidor confere quem pede**, e a regra de acesso existe também no banco.
-- **A chave de serviço fica no servidor.** `dados.json`, `.env.local` e senha nunca entram em commit.
-- **Esquema muda por migração nova.** Depois, gere os tipos de novo.
-- **Nomes do negócio em português**, como em [docs/negocio.md](docs/negocio.md).
-- **Tela nova funciona em 320 px, com teclado e sem rolagem lateral.**
-- Regra mudou? Teste e documentação mudam no mesmo PR.
+Antes de qualquer mudança, leia [as regras para quem programa](docs/04-padroes/regras-para-ia.md), o [estado atual](docs/00-visao/estado-atual.md) e a nota mais recente do [diário](docs/06-diario/diario.md). Tudo o que se sabe do projeto está no cofre, a partir do [mapa](docs/000-inicio.md).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

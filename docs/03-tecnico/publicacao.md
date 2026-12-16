@@ -1,3 +1,9 @@
+---
+tags: [tecnico, publicacao]
+status: vivo
+atualizado: 2026-12-16
+---
+
 # Publicação
 
 O app roda na Vercel e o banco no Supabase.

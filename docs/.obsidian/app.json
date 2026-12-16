@@ -2,5 +2,7 @@
   "useMarkdownLinks": true,
   "newLinkFormat": "relative",
   "attachmentFolderPath": "imagens",
-  "showFrontmatter": false
+  "defaultViewMode": "preview",
+  "readableLineLength": true,
+  "alwaysUpdateLinks": true
 }

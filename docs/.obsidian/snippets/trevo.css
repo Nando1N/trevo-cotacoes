@@ -1,0 +1,5 @@
+/* Verde de placa nos títulos e na linha das tabelas. */
+.theme-light { --h1-color: #00694b; --h2-color: #00694b; }
+.theme-dark { --h1-color: #3ecf9f; --h2-color: #3ecf9f; }
+.markdown-rendered th { border-bottom: 2px solid #00694b; }
+.markdown-rendered img { border-radius: 8px; }

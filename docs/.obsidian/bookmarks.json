@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "ctime": 1,
+      "path": "000-inicio.md",
+      "title": "Início"
+    },
+    {
+      "type": "file",
+      "ctime": 2,
+      "path": "00-visao/estado-atual.md",
+      "title": "Estado atual"
+    },
+    {
+      "type": "file",
+      "ctime": 3,
+      "path": "06-diario/diario.md",
+      "title": "Diário"
+    },
+    {
+      "type": "file",
+      "ctime": 4,
+      "path": "04-padroes/regras-para-ia.md",
+      "title": "Regras para quem programa"
+    },
+    {
+      "type": "file",
+      "ctime": 5,
+      "path": "99-canvas/mapa.canvas",
+      "title": "Mapa"
+    },
+    {
+      "type": "file",
+      "ctime": 6,
+      "path": "01-produto/manual.md",
+      "title": "Manual"
+    },
+    {
+      "type": "file",
+      "ctime": 7,
+      "path": "privado/painel.md",
+      "title": "Painel (privado)"
+    }
+  ]
+}
