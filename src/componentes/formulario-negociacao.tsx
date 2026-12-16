@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Tables } from "@/banco/tipos";
-import { celular, centavosDe, ESTADOS, TIPOS } from "@/formato";
+import { celular, centavosDe, ESTADOS, mascaraAno, TIPOS } from "@/formato";
 import { normalizar } from "@/motor/veiculos";
+import { CampoComMascara } from "./campo-com-mascara";
+import { CampoDeBusca } from "./campo-de-busca";
 import { type Acao, Campo, Dinheiro, Formulario } from "./formulario";
 
 type Opcao = { code: string; name: string };
@@ -36,6 +38,9 @@ const SEM_FIPE = "A busca FIPE não respondeu agora. Continue à mão: o preço 
 const ZERO_KM = 32000;
 const nomeDoAno = (o: Opcao) => o.name.replace(String(ZERO_KM), "Zero km");
 
+const LISTA_DE_ESTADOS = Object.entries(ESTADOS).map(([valor, nome]) => ({ valor, rotulo: `${nome} (${valor})` }));
+const paraBusca = (opcoes: Opcao[]) => opcoes.map((o) => ({ valor: o.name, rotulo: o.name }));
+
 export function FormularioNegociacao({
   acao,
   inicial,
@@ -56,6 +61,7 @@ export function FormularioNegociacao({
   const [ano, setAno] = useState(inicial?.ano_modelo ? String(inicial.ano_modelo) : "");
   const [anoFipe, setAnoFipe] = useState("");
   const [valor, setValor] = useState<number | null>(inicial?.valor_fipe_centavos ?? null);
+  const [uf, setUf] = useState(inicial?.uf ?? "");
 
   const [marcas, setMarcas] = useState<Opcao[]>([]);
   const [modelos, setModelos] = useState<Opcao[]>([]);
@@ -143,20 +149,13 @@ export function FormularioNegociacao({
         <h2>Cliente</h2>
         <div className="grade-campos">
           <Campo rotulo="Nome" classe="dobro">
-            <input name="cliente_nome" required autoComplete="off" defaultValue={inicial?.cliente_nome} />
+            <input name="cliente_nome" required minLength={2} maxLength={200} autoComplete="off" autoCapitalize="words" placeholder="Nome e sobrenome" defaultValue={inicial?.cliente_nome} />
           </Campo>
           <Campo rotulo="Celular com DDD">
-            <input
-              name="cliente_celular"
-              required
-              inputMode="tel"
-              autoComplete="off"
-              placeholder="(11) 98765-4321"
-              defaultValue={inicial && celular(inicial.cliente_celular)}
-            />
+            <CampoComMascara mascara="celular" name="cliente_celular" required defaultValue={inicial && celular(inicial.cliente_celular)} />
           </Campo>
           <Campo rotulo="E-mail (opcional)">
-            <input name="cliente_email" type="email" autoComplete="off" defaultValue={inicial?.cliente_email ?? ""} />
+            <input name="cliente_email" type="email" inputMode="email" autoCapitalize="none" spellCheck={false} maxLength={200} autoComplete="off" placeholder="nome@email.com" defaultValue={inicial?.cliente_email ?? ""} />
           </Campo>
           {bases.length > 1 && !inicial && (
             <Campo rotulo="Base" dica="Só o administrador escolhe. O vendedor cota pela base dele.">
@@ -185,36 +184,28 @@ export function FormularioNegociacao({
         </fieldset>
         <div className="grade-campos">
           <Campo rotulo="Marca">
-            <input
-              name="marca"
+            <CampoDeBusca
+              nome="marca"
+              rotulo="Marca"
+              livre
               required
-              list="marcas"
-              autoComplete="off"
               placeholder="Digite e escolha"
-              value={marca}
-              onChange={(e) => trocarMarca(e.target.value)}
+              opcoes={paraBusca(marcas)}
+              valor={marca}
+              aoMudar={trocarMarca}
             />
-            <datalist id="marcas">
-              {marcas.map((m) => (
-                <option key={m.name} value={m.name} />
-              ))}
-            </datalist>
           </Campo>
           <Campo rotulo="Modelo" classe="dobro">
-            <input
-              name="modelo"
+            <CampoDeBusca
+              nome="modelo"
+              rotulo="Modelo"
+              livre
               required
-              list="modelos"
-              autoComplete="off"
-              placeholder={marca ? "Digite e escolha a versão" : "Escolha a marca primeiro"}
-              value={modelo}
-              onChange={(e) => trocarModelo(e.target.value)}
+              placeholder={marca ? "Digite parte do nome: creta 1.6, polo tsi…" : "Escolha a marca primeiro"}
+              opcoes={paraBusca(modelos)}
+              valor={modelo}
+              aoMudar={trocarModelo}
             />
-            <datalist id="modelos">
-              {modelos.map((m) => (
-                <option key={m.name} value={m.name} />
-              ))}
-            </datalist>
           </Campo>
           {anos.length > 0 ? (
             <Campo rotulo="Ano do modelo">
@@ -235,8 +226,11 @@ export function FormularioNegociacao({
                 inputMode="numeric"
                 maxLength={4}
                 autoComplete="off"
+                placeholder="2018"
+                pattern="(19|20)\d{2}"
+                title="Ano com quatro números, como 2018."
                 value={ano}
-                onChange={(e) => setAno(e.target.value)}
+                onChange={(e) => setAno(mascaraAno(e.target.value))}
               />
             </Campo>
           )}
@@ -244,20 +238,21 @@ export function FormularioNegociacao({
             <Dinheiro nome="valor_fipe_centavos" required valor={valor} aoMudar={setValor} />
           </Campo>
           <Campo rotulo="Placa (opcional)">
-            <input name="placa" maxLength={8} autoComplete="off" className="maiusculas" defaultValue={inicial?.placa ?? ""} />
+            <CampoComMascara mascara="placa" name="placa" className="maiusculas" defaultValue={inicial?.placa} />
           </Campo>
           <Campo
             rotulo={umaRegional ? "Estado onde circula (opcional)" : "Estado onde circula"}
             dica="Define a regional e a tabela de preços."
           >
-            <select name="uf" required={!umaRegional} defaultValue={inicial?.uf ?? ""}>
-              <option value="">{umaRegional ? "Usar a regional da base" : "Escolha"}</option>
-              {Object.entries(ESTADOS).map(([uf, nome]) => (
-                <option key={uf} value={uf}>
-                  {nome}
-                </option>
-              ))}
-            </select>
+            <CampoDeBusca
+              nome="uf"
+              rotulo="Estado onde circula"
+              required={!umaRegional}
+              placeholder={umaRegional ? "Usar a regional da base" : "Digite o nome ou a sigla"}
+              opcoes={LISTA_DE_ESTADOS}
+              valor={uf}
+              aoMudar={setUf}
+            />
           </Campo>
         </div>
         {aviso && (

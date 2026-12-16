@@ -66,6 +66,23 @@ textarea.codigo { font: 0.86rem/1.5 ui-monospace, Consolas, monospace; }
 .dinheiro { position: relative; display: block; }
 .dinheiro i { position: absolute; left: 12px; top: 50%; translate: 0 -50%; font-style: normal; color: var(--cinza); pointer-events: none; }
 .dinheiro input:not([type="hidden"]) { padding-left: 40px; font-variant-numeric: tabular-nums; }
+
+/* Campo com erro apontado pelo servidor: borda e fundo de erro no próprio campo. */
+[aria-invalid="true"], .dinheiro:has([aria-invalid="true"]) input { border-color: var(--erro) !important; background-color: var(--erro-clara) !important; }
+.campo:has([aria-invalid="true"]) > span:first-child { color: var(--erro); }
+
+/* Campo de busca: a lista abre colada embaixo do campo, com a cara do app, e não a do navegador. */
+.busca { position: relative; display: block; }
+.busca > input[role="combobox"] { padding-right: 38px; background-image: linear-gradient(45deg, transparent 50%, var(--cinza) 50%), linear-gradient(135deg, var(--cinza) 50%, transparent 50%); background-position: calc(100% - 19px) 52%, calc(100% - 14px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+.busca > input[aria-expanded="true"] { border-color: var(--placa); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.busca-lista { position: absolute; z-index: 30; top: calc(100% - 1.5px); left: 0; min-width: 100%; width: max-content; max-width: min(92vw, 560px); display: grid; background: var(--papel); border: 1.5px solid var(--placa); border-radius: 0 8px 8px 8px; box-shadow: 0 14px 32px rgb(0 0 0 / 0.16); overflow: hidden; }
+.busca-lista[hidden] { display: none; }
+.busca [role="listbox"] { max-height: min(300px, 45vh); overflow-y: auto; overscroll-behavior: contain; padding: 6px; }
+.busca [role="option"], .busca .busca-vazia { padding: 9px 12px; border-radius: 6px; line-height: 1.3; cursor: pointer; overflow-wrap: anywhere; }
+.busca [role="option"] b { font-weight: 800; color: var(--placa); }
+.busca [role="option"][aria-selected="true"] { background: var(--placa-clara); box-shadow: inset 3px 0 0 var(--placa); }
+.busca .busca-vazia { color: var(--cinza); cursor: default; }
+.busca-conta { padding: 6px 14px; border-top: 1px solid var(--linha); color: var(--cinza); background: var(--fundo); }
 .grade-campos { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
 .grade-campos .largo { grid-column: 1 / -1; }
 .marcar { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; cursor: pointer; }

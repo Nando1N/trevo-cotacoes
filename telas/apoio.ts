@@ -30,7 +30,11 @@ export async function novaNegociacao(pagina: Page, cliente: string, c: CasoDeCon
   const ano = pagina.locator("input[name=ano_modelo]:not([type=hidden])");
   await ano.fill(String(v.ano_modelo ?? ""));
   await pagina.getByLabel("Valor FIPE").fill((v.valor_fipe_centavos / 100).toFixed(2).replace(".", ","));
-  await pagina.locator("[name=uf]").selectOption(v.uf ?? "");
+  if (v.uf) {
+    // O estado é um campo de busca: digita a sigla e escolhe na lista.
+    await pagina.getByRole("combobox", { name: "Estado onde circula" }).fill(v.uf);
+    await pagina.getByRole("option").filter({ hasText: `(${v.uf})` }).click();
+  }
   await pagina.getByRole("button", { name: "Salvar e ver os planos" }).click();
   await pagina.waitForURL(/\/cotar$/);
 }

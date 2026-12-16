@@ -2,6 +2,7 @@ import { bancoDoUsuario } from "@/banco/servidor";
 import { exigirAdministrador } from "@/banco/sessao";
 import type { Tables } from "@/banco/tipos";
 import { Cadastro, TopoDaConfiguracao } from "@/componentes/cadastro";
+import { CampoComMascara } from "@/componentes/campo-com-mascara";
 import { Campo, Formulario } from "@/componentes/formulario";
 import { celular } from "@/formato";
 import { criarUsuario, salvarUsuario } from "../acoes";
@@ -11,10 +12,10 @@ export const metadata = { title: "Usuários" };
 const Campos = ({ perfil: p, bases }: { perfil?: Tables<"perfis">; bases: { id: string; nome: string }[] }) => (
   <>
     <Campo rotulo="Nome">
-      <input name="nome" required autoComplete="off" defaultValue={p?.nome} />
+      <input name="nome" required minLength={2} maxLength={120} autoComplete="off" autoCapitalize="words" placeholder="Nome e sobrenome" defaultValue={p?.nome} />
     </Campo>
     <Campo rotulo="WhatsApp" dica="O cliente fala com este número pela proposta.">
-      <input name="whatsapp" required inputMode="tel" autoComplete="off" defaultValue={p && celular(p.whatsapp)} />
+      <CampoComMascara mascara="celular" name="whatsapp" required defaultValue={p && celular(p.whatsapp)} />
     </Campo>
     <Campo rotulo="Perfil">
       <select name="papel" defaultValue={p?.papel ?? "vendedor"}>
@@ -68,7 +69,7 @@ export default async function Usuarios() {
                     <option value="nao">Sem acesso</option>
                   </select>
                 </Campo>
-                <Campo rotulo="Senha nova (opcional)" dica="Deixe em branco para manter a atual.">
+                <Campo rotulo="Senha nova (opcional)" dica="Pelo menos 10 caracteres. Em branco, fica a atual.">
                   <input name="senha" type="password" minLength={10} autoComplete="new-password" />
                 </Campo>
               </div>
@@ -80,7 +81,7 @@ export default async function Usuarios() {
             <div className="grade-campos">
               <Campos bases={bases ?? []} />
               <Campo rotulo="E-mail">
-                <input name="email" type="email" required autoComplete="off" />
+                <input name="email" type="email" required inputMode="email" autoCapitalize="none" spellCheck={false} maxLength={200} autoComplete="off" placeholder="nome@empresa.com" />
               </Campo>
               <Campo rotulo="Senha" dica="Pelo menos 10 caracteres.">
                 <input name="senha" type="password" required minLength={10} autoComplete="new-password" />

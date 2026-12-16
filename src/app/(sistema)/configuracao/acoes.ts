@@ -62,11 +62,11 @@ export async function salvarRegional(id: string | null, _: Retorno, dados: FormD
   await exigirAdministrador();
   const nome = campo(dados, "nome");
   const ufs = lista(dados, "ufs").filter((uf) => uf in ESTADOS);
-  if (!nome || !idDoNome(nome)) return { erro: "Dê um nome para a regional." };
-  if (!ufs.length) return { erro: "Marque pelo menos um estado." };
+  if (!nome || !idDoNome(nome)) return { erro: "Dê um nome para a regional.", campo: "nome" };
+  if (!ufs.length) return { erro: "Marque pelo menos um estado.", campo: "ufs" };
   const banco = await bancoDoUsuario();
   if (!id && (await banco.from("regionais").select("id").eq("id", idDoNome(nome)).maybeSingle()).data) {
-    return { erro: "Já existe uma regional com esse nome." };
+    return { erro: "Já existe uma regional com esse nome.", campo: "nome" };
   }
   const { error } = await banco.rpc("salvar_regional", { p_id: id ?? idDoNome(nome), p_nome: nome, p_ufs: ufs });
   return concluir(error, "Regional salva.");
@@ -77,11 +77,11 @@ export async function salvarBase(id: string | null, _: Retorno, dados: FormData)
   const nome = campo(dados, "nome");
   const regionais = lista(dados, "regionais");
   const publico = campo(dados, "publico") === "externo" ? "externo" : "interno";
-  if (!nome || !idDoNome(nome)) return { erro: "Dê um nome para a base." };
-  if (!regionais.length) return { erro: "Marque pelo menos uma regional. Sem ela, a base não cota." };
+  if (!nome || !idDoNome(nome)) return { erro: "Dê um nome para a base.", campo: "nome" };
+  if (!regionais.length) return { erro: "Marque pelo menos uma regional. Sem ela, a base não cota.", campo: "regionais" };
   const banco = await bancoDoUsuario();
   if (!id && (await banco.from("bases").select("id").eq("id", idDoNome(nome)).maybeSingle()).data) {
-    return { erro: "Já existe uma base com esse nome." };
+    return { erro: "Já existe uma base com esse nome.", campo: "nome" };
   }
   const { error } = await banco.rpc("salvar_base", {
     p_id: id ?? idDoNome(nome),
@@ -97,7 +97,7 @@ export async function salvarBase(id: string | null, _: Retorno, dados: FormData)
 export async function salvarServico(id: string | null, _: Retorno, dados: FormData): Promise<Retorno> {
   await exigirAdministrador();
   const nome = campo(dados, "nome");
-  if (!nome || !idDoNome(nome)) return { erro: "Dê um nome para o serviço." };
+  if (!nome || !idDoNome(nome)) return { erro: "Dê um nome para o serviço.", campo: "nome" };
   const servico = {
     nome,
     tipo: campo(dados, "tipo") === "assistencia" ? "assistencia" : "beneficio",
@@ -114,11 +114,11 @@ export async function salvarAdicional(id: string | null, _: Retorno, dados: Form
   await exigirAdministrador();
   const nome = campo(dados, "nome");
   const preco = centavos(dados, "preco_centavos");
-  if (!nome || !idDoNome(nome)) return { erro: "Dê um nome para o adicional." };
-  if (preco === null) return { erro: "Informe o preço. Use 0,00 se não tiver custo." };
+  if (!nome || !idDoNome(nome)) return { erro: "Dê um nome para o adicional.", campo: "nome" };
+  if (preco === null) return { erro: "Informe o preço. Use 0,00 se não tiver custo.", campo: "preco_centavos" };
   const banco = await bancoDoUsuario();
   if (!id && (await banco.from("adicionais").select("id").eq("id", idDoNome(nome)).maybeSingle()).data) {
-    return { erro: "Já existe um adicional com esse nome." };
+    return { erro: "Já existe um adicional com esse nome.", campo: "nome" };
   }
   const { data, error } = await banco.rpc("salvar_adicional", {
     p_id: id ?? idDoNome(nome),
@@ -140,7 +140,7 @@ export async function salvarPlano(id: string | null, _: Retorno, dados: FormData
   await exigirAdministrador();
   const nome = campo(dados, "nome");
   const tipo_veiculo = campo(dados, "tipo_veiculo");
-  if (!nome || !idDoNome(nome)) return { erro: "Dê um nome para o plano." };
+  if (!nome || !idDoNome(nome)) return { erro: "Dê um nome para o plano.", campo: "nome" };
   const plano = { nome, tipo_veiculo, descricao: campo(dados, "descricao") || null, ordem: Number(campo(dados, "ordem")) || 0 };
   const banco = await bancoDoUsuario();
   if (id) return concluir((await banco.from("planos").update(plano).eq("id", id)).error, "Plano salvo.");
@@ -177,12 +177,12 @@ export async function salvarComposicao(
 
 // Tabelas de preços
 
-function lerVigencia(dados: FormData): { erro: string } | { vigente_de: string; vigente_ate: string | null } {
+function lerVigencia(dados: FormData): { erro: string; campo: string } | { vigente_de: string; vigente_ate: string | null } {
   const vigente_de = campo(dados, "vigente_de");
   const vigente_ate = campo(dados, "vigente_ate") || null;
-  if (!dataValida(vigente_de)) return { erro: "Informe o primeiro dia de vigência." };
+  if (!dataValida(vigente_de)) return { erro: "Informe o primeiro dia de vigência.", campo: "vigente_de" };
   if (vigente_ate && (!dataValida(vigente_ate) || vigente_ate < vigente_de)) {
-    return { erro: "O fim da vigência não pode ser antes do começo." };
+    return { erro: "O fim da vigência não pode ser antes do começo.", campo: "vigente_ate" };
   }
   return { vigente_de, vigente_ate };
 }
@@ -193,15 +193,15 @@ export async function criarTabela(_: Retorno, dados: FormData): Promise<Retorno>
   const regional_id = campo(dados, "regional_id");
   const adesao = centavos(dados, "adesao_padrao_centavos");
   const vigencia = lerVigencia(dados);
-  if (!nome) return { erro: "Dê um nome para a tabela." };
+  if (!nome) return { erro: "Dê um nome para a tabela.", campo: "nome" };
   if ("erro" in vigencia) return vigencia;
-  if (adesao === null) return { erro: "Informe a adesão padrão." };
+  if (adesao === null) return { erro: "Informe a adesão padrão.", campo: "adesao_padrao_centavos" };
   const id = `${regional_id}-${vigencia.vigente_de}`;
   const banco = await bancoDoUsuario();
   const { error } = await banco
     .from("tabelas")
     .insert({ id, nome, regional_id, ...vigencia, adesao_padrao_centavos: adesao, lista_id: campo(dados, "lista_id") });
-  if (error?.code === "23505") return { erro: "Já existe uma tabela desta regional começando nesse dia. Escolha outra data." };
+  if (error?.code === "23505") return { erro: "Já existe uma tabela desta regional começando nesse dia. Escolha outra data.", campo: "vigente_de" };
   if (error) return concluir(error, "");
   revalidatePath("/", "layout");
   redirect(`/configuracao/tabelas/${id}`);
@@ -212,9 +212,9 @@ export async function salvarTabela(id: string, _: Retorno, dados: FormData): Pro
   const nome = campo(dados, "nome");
   const adesao = centavos(dados, "adesao_padrao_centavos");
   const vigencia = lerVigencia(dados);
-  if (!nome) return { erro: "Dê um nome para a tabela." };
+  if (!nome) return { erro: "Dê um nome para a tabela.", campo: "nome" };
   if ("erro" in vigencia) return vigencia;
-  if (adesao === null) return { erro: "Informe a adesão padrão." };
+  if (adesao === null) return { erro: "Informe a adesão padrão.", campo: "adesao_padrao_centavos" };
   const banco = await bancoDoUsuario();
   const { error } = await banco
     .from("tabelas")
@@ -227,12 +227,12 @@ export async function duplicarTabela(origem: string, regional: string, _: Retorn
   await exigirAdministrador();
   const nome = campo(dados, "nome");
   const vigente_de = campo(dados, "vigente_de");
-  if (!nome) return { erro: "Dê um nome para a tabela nova." };
-  if (!dataValida(vigente_de)) return { erro: "Informe quando a tabela nova começa a valer." };
+  if (!nome) return { erro: "Dê um nome para a tabela nova.", campo: "nome" };
+  if (!dataValida(vigente_de)) return { erro: "Informe quando a tabela nova começa a valer.", campo: "vigente_de" };
   const id = `${regional}-${vigente_de}`;
   const banco = await bancoDoUsuario();
   const { error } = await banco.rpc("duplicar_tabela", { p_origem: origem, p_id: id, p_nome: nome, p_vigente_de: vigente_de });
-  if (error?.code === "23505") return { erro: "Já existe uma tabela desta regional começando nesse dia. Escolha outra data." };
+  if (error?.code === "23505") return { erro: "Já existe uma tabela desta regional começando nesse dia. Escolha outra data.", campo: "vigente_de" };
   if (error) return concluir(error, "");
   revalidatePath("/", "layout");
   redirect(`/configuracao/tabelas/${id}`);
@@ -311,11 +311,11 @@ const Senha = z.string().min(10, "A senha precisa de pelo menos 10 caracteres.")
 export async function criarUsuario(_: Retorno, dados: FormData): Promise<Retorno> {
   await exigirAdministrador();
   const lido = Usuario.extend({ email: z.email("Confira o e-mail."), senha: Senha }).safeParse(Object.fromEntries(dados));
-  if (!lido.success) return { erro: lido.error.issues[0].message };
+  if (!lido.success) return { erro: lido.error.issues[0].message, campo: String(lido.error.issues[0].path[0] ?? "") };
   const { senha, email, ...perfil } = lido.data;
   const servidor = bancoDoServidor();
   const { data, error } = await servidor.auth.admin.createUser({ email, password: senha, email_confirm: true });
-  if (error) return { erro: error.code === "email_exists" ? "Já existe um acesso com esse e-mail." : "O acesso não foi criado. Tente de novo." };
+  if (error) return error.code === "email_exists" ? { erro: "Já existe um acesso com esse e-mail.", campo: "email" } : { erro: "O acesso não foi criado. Tente de novo." };
   const gravado = await servidor.from("perfis").insert({ id: data.user.id, email, ...perfil });
   if (gravado.error) {
     // Sem perfil, o acesso não serve para nada. Desfaz para poder tentar de novo.
@@ -328,7 +328,7 @@ export async function criarUsuario(_: Retorno, dados: FormData): Promise<Retorno
 export async function salvarUsuario(id: string, _: Retorno, dados: FormData): Promise<Retorno> {
   const eu = await exigirAdministrador();
   const lido = Usuario.safeParse(Object.fromEntries(dados));
-  if (!lido.success) return { erro: lido.error.issues[0].message };
+  if (!lido.success) return { erro: lido.error.issues[0].message, campo: String(lido.error.issues[0].path[0] ?? "") };
   const ativo = dados.get("ativo") === "sim";
   if (id === eu.id && (!ativo || lido.data.papel !== "administrador")) {
     return { erro: "Você não pode tirar o seu próprio acesso de administrador. Peça a outro administrador." };
@@ -336,7 +336,7 @@ export async function salvarUsuario(id: string, _: Retorno, dados: FormData): Pr
   const senha = campo(dados, "senha");
   if (senha) {
     const nova = Senha.safeParse(senha);
-    if (!nova.success) return { erro: nova.error.issues[0].message };
+    if (!nova.success) return { erro: nova.error.issues[0].message, campo: "senha" };
   }
   const servidor = bancoDoServidor();
   const { error } = await servidor.from("perfis").update({ ...lido.data, ativo }).eq("id", id);

@@ -21,7 +21,7 @@ export default async function Entrar() {
         <h1>Entrar</h1>
         <Formulario acao={entrar} botao="Entrar">
           <Campo rotulo="E-mail">
-            <input name="email" type="email" autoComplete="username" required autoFocus />
+            <input name="email" type="email" inputMode="email" autoCapitalize="none" spellCheck={false} autoComplete="username" required autoFocus />
           </Campo>
           <Campo rotulo="Senha">
             <input name="senha" type="password" autoComplete="current-password" required />

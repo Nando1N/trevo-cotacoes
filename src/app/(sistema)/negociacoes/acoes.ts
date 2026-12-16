@@ -49,7 +49,7 @@ const lerNegociacao = (dados: FormData) =>
 export async function criarNegociacao(_: Retorno, dados: FormData): Promise<Retorno> {
   const perfil = await exigirPerfil();
   const lida = lerNegociacao(dados);
-  if (!lida.success) return { erro: lida.error.issues[0].message };
+  if (!lida.success) return { erro: lida.error.issues[0].message, campo: String(lida.error.issues[0].path[0] ?? "") };
   const banco = await bancoDoUsuario();
   const base_id = perfil.papel === "administrador" ? String(dados.get("base_id") || perfil.base_id) : perfil.base_id;
   const { data, error } = await banco
@@ -64,7 +64,7 @@ export async function criarNegociacao(_: Retorno, dados: FormData): Promise<Reto
 export async function editarNegociacao(id: string, _: Retorno, dados: FormData): Promise<Retorno> {
   await exigirPerfil();
   const lida = lerNegociacao(dados);
-  if (!lida.success) return { erro: lida.error.issues[0].message };
+  if (!lida.success) return { erro: lida.error.issues[0].message, campo: String(lida.error.issues[0].path[0] ?? "") };
   const banco = await bancoDoUsuario();
   const { data, error } = await banco.from("negociacoes").update(lida.data).eq("id", id).select("id");
   if (error || !data.length) return { erro: "Não foi possível salvar a negociação. Tente de novo." };
