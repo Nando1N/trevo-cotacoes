@@ -36,8 +36,9 @@ export function Menu({ nome, papel, base }: { nome: string; papel: string; base:
   return (
     <header className={`menu ${aberto ? "aberto" : ""}`}>
       <div className="menu-topo">
-        <Link href="/" aria-label="Trevo, ir para o início" onClick={() => setAberto(false)}>
+        <Link href="/" onClick={() => setAberto(false)}>
           <Marca tamanho={34} />
+          <span className="so-leitor">, ir para o início</span>
         </Link>
         <button
           type="button"

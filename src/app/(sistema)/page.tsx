@@ -48,7 +48,9 @@ export default async function Inicio() {
         <div>
           <dt>Propostas enviadas hoje</dt>
           <dd>{enviadasHoje.count ?? 0}</dd>
-          <small>{enviadas.count ?? 0} neste mês</small>
+          <dd className="detalhe">
+            <small>{enviadas.count ?? 0} neste mês</small>
+          </dd>
         </div>
         <div>
           <dt>Vendas neste mês</dt>

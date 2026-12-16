@@ -126,24 +126,24 @@ export default async function PaginaDaProposta({ params }: { params: Promise<{ t
                   ? r.planos.map((x) => `${x.nome}: ${reais(x.adesao_final_centavos)}`).join(", ")
                   : reais(escolhido?.adesao_final_centavos ?? planos[0].adesao_final_centavos)}
               </dd>
-              <p>Uma vez só, na entrada.</p>
+              <dd className="explica">Uma vez só, na entrada.</dd>
             </div>
             <div>
               <dt>Participação em evento</dt>
               <dd>{reais(r.participacao.valor_centavos)}</dd>
-              <p>
+              <dd className="explica">
                 Só se você acionar a proteção, como em batida ou roubo.
                 {r.participacao.bps !== null && ` Equivale a ${percentual(r.participacao.bps)} da FIPE.`}
-              </p>
+              </dd>
             </div>
             <div>
               <dt>Rastreador</dt>
               <dd>{r.cobra_rastreador ? "Obrigatório" : "Não é exigido"}</dd>
-              <p>
+              <dd className="explica">
                 {r.cobra_rastreador
                   ? "Combine a instalação com quem atende você."
                   : "Para este valor de veículo, a proteção vale sem ele."}
-              </p>
+              </dd>
             </div>
           </dl>
         </section>

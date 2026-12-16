@@ -36,6 +36,10 @@ atualizado: 2026-12-16
 
 ## Supabase hospedado
 
+- **Função nova nasce executável por todo mundo.** O Postgres dá `EXECUTE` a `PUBLIC`, e `alter default privileges ... in schema public revoke` não desfaz esse padrão global. Toda função se fecha com `revoke ... from public, anon, authenticated` e abre com `grant` só para quem usa, e o teste de banco chama cada uma sem login.
+- **`supabase link` grava a versão da nuvem em `supabase/.temp`.** Se o `start` local pedir uma imagem que não existe (`postgrest:v17.1`), tire o `rest-version` do caminho só durante o `start`.
+- **O Windows reserva faixas de porta** que mudam a cada reinício (`netsh int ipv4 show excludedportrange protocol=tcp`). Se o banco local não subir por porta, use outra só na sua máquina e não faça commit dela.
+
 - **O limite de dois projetos gratuitos é por pessoa**, somando todas as organizações em que ela é dona ou administradora. Criar outra organização na mesma conta não resolve. Projeto pausado não conta.
 - **A linha de comando percebe quando é uma IA** e recusa abrir o login por ela. A pessoa entra no próprio terminal. Mudança no projeto hospedado pede `--yes`, que só se usa com a autorização explícita do dono.
 - Projeto gratuito pausa depois de uma semana parado.
