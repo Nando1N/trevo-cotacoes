@@ -162,6 +162,23 @@ describe("retrato e proposta", () => {
     const numeros = (await Promise.all([1, 2, 3, 4, 5].map(novaCotacao))).map((c) => c.numero);
     expect(new Set(numeros).size).toBe(5);
   });
+  it("o mesmo pedido repetido na hora, até ao mesmo tempo, grava uma cotação só", async () => {
+    const { negociacao, numero } = await novaCotacao();
+    const pedido = {
+      p_negociacao: negociacao,
+      p_autor: idVendedor,
+      p_status: "ok",
+      p_data: "2026-12-14",
+      p_valida_ate: "2026-12-21",
+      p_retrato: retrato,
+    };
+    const repetidos = await Promise.all([1, 2, 3].map(() => servidor.rpc("gravar_cotacao", pedido)));
+    expect(repetidos.map((r) => r.data?.[0].numero)).toEqual([numero, numero, numero]);
+    const outro = await servidor.rpc("gravar_cotacao", { ...pedido, p_data: "2026-12-15", p_valida_ate: "2026-12-22" });
+    expect(outro.data?.[0].numero).not.toBe(numero);
+    const { count } = await vendedor.from("cotacoes").select("*", { count: "exact", head: true }).eq("negociacao_id", negociacao);
+    expect(count).toBe(2);
+  });
   it("o link abre sem login e não entrega o contato do cliente", async () => {
     const c = await novaCotacao();
     const { data } = await anonimo.rpc("ver_proposta", { p_token: c.token });
