@@ -4,29 +4,41 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { sair } from "@/app/entrar/acoes";
+import { ABRIR_ATALHOS } from "./atalhos";
+import { EscolherTema } from "./escolher-tema";
+import { Icone, type NomeDoIcone } from "./icones";
 import { Marca } from "./marca";
+import type { Tema } from "./tema";
 
-const GRUPOS = [
-  { itens: [["/", "Início"]] },
-  { titulo: "Negociações", itens: [["/negociacoes", "Funil"], ["/negociacoes/nova", "Nova negociação"]] },
-  { titulo: "Cotações", itens: [["/cotacoes", "Histórico e propostas"]] },
+type Item = [href: string, rotulo: string, icone: NomeDoIcone];
+
+const GRUPOS: { titulo?: string; admin?: boolean; itens: Item[] }[] = [
+  { itens: [["/", "Início", "inicio"]] },
+  {
+    titulo: "Negociações",
+    itens: [
+      ["/negociacoes", "Funil", "funil"],
+      ["/negociacoes/nova", "Nova negociação", "mais"],
+    ],
+  },
+  { titulo: "Cotações", itens: [["/cotacoes", "Histórico e propostas", "documento"]] },
   {
     titulo: "Configuração",
     admin: true,
     itens: [
-      ["/configuracao/regionais", "Regionais"],
-      ["/configuracao/bases", "Bases"],
-      ["/configuracao/servicos", "Serviços"],
-      ["/configuracao/adicionais", "Adicionais"],
-      ["/configuracao/planos", "Planos"],
-      ["/configuracao/tabelas", "Tabelas de preços"],
-      ["/configuracao/usuarios", "Usuários"],
-      ["/configuracao/conferencia", "Conferência"],
+      ["/configuracao/regionais", "Regionais", "local"],
+      ["/configuracao/bases", "Bases", "predio"],
+      ["/configuracao/servicos", "Serviços", "escudo"],
+      ["/configuracao/adicionais", "Adicionais", "estrela"],
+      ["/configuracao/planos", "Planos", "camadas"],
+      ["/configuracao/tabelas", "Tabelas de preços", "tabela"],
+      ["/configuracao/usuarios", "Usuários", "grupo"],
+      ["/configuracao/conferencia", "Conferência", "check"],
     ],
   },
 ];
 
-export function Menu({ nome, papel, base }: { nome: string; papel: string; base: string }) {
+export function Menu({ nome, papel, base, tema }: { nome: string; papel: string; base: string; tema: Tema }) {
   const caminho = usePathname();
   const [aberto, setAberto] = useState(false);
   const atual = GRUPOS.flatMap((g) => g.itens.map(([href]) => href))
@@ -55,13 +67,14 @@ export function Menu({ nome, papel, base }: { nome: string; papel: string; base:
           {GRUPOS.filter((g) => !g.admin || papel === "administrador").map((g) => (
             <div key={g.titulo ?? "inicio"}>
               {g.titulo && <h2>{g.titulo}</h2>}
-              {g.itens.map(([href, rotulo]) => (
+              {g.itens.map(([href, rotulo, icone]) => (
                 <Link
                   key={href}
                   href={href}
                   aria-current={href === atual ? "page" : undefined}
                   onClick={() => setAberto(false)}
                 >
+                  <Icone nome={icone} tamanho={18} />
                   {rotulo}
                 </Link>
               ))}
@@ -69,13 +82,30 @@ export function Menu({ nome, papel, base }: { nome: string; papel: string; base:
           ))}
         </nav>
         <div className="menu-pessoa">
-          <b>{nome}</b>
-          <small>
-            {papel === "administrador" ? "Administrador" : "Vendedor"}, {base}
-          </small>
-          <form action={sair}>
-            <button>Sair</button>
-          </form>
+          <EscolherTema inicial={tema} />
+          <div className="menu-quem">
+            <span className="avatar-menu" aria-hidden="true">
+              <Icone nome="pessoa" tamanho={18} />
+            </span>
+            <span>
+              <b>{nome}</b>
+              <small>
+                {papel === "administrador" ? "Administrador" : "Vendedor"}, {base}
+              </small>
+            </span>
+          </div>
+          <div className="menu-rodape">
+            <button type="button" className="so-no-computador" onClick={() => window.dispatchEvent(new Event(ABRIR_ATALHOS))}>
+              <Icone nome="teclado" tamanho={16} />
+              Atalhos <kbd>?</kbd>
+            </button>
+            <form action={sair}>
+              <button>
+                <Icone nome="sair" tamanho={16} />
+                Sair
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </header>

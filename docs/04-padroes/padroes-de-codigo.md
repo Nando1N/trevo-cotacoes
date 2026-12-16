@@ -36,6 +36,13 @@ atualizado: 2026-12-16
 - Erro aparece perto do campo, com o que fazer.
 - Teste de tela para todo fluxo novo, em `telas/`.
 
+## Cores, tema e atalhos
+
+- **Nenhuma cor solta nas telas.** Toda cor é uma variável de `globals.css`, escrita com `light-dark(claro, escuro)`. Cor nova vira variável antes de ser usada.
+- **Verde como fundo ou como letra:** `--placa` é o verde cheio (botão, menu). `--placa-texto` é o verde de link e destaque, mais claro no tema escuro para ter contraste. A letra sobre o verde cheio é `--sobre-placa`.
+- **O tema** (claro, escuro ou automático) fica no cookie `tema`. O layout da área logada lê o cookie e põe `data-tema`, e o CSS troca o `color-scheme`. Por isso a tela abre na cor certa, sem piscar. O login e a proposta do cliente não têm `data-tema` e ficam sempre claros.
+- **Atalhos** moram em `componentes/atalhos.tsx`, e a lista abre com `?`. As letras não valem dentro de um campo. Ctrl+Enter só envia o formulário que tem um único botão de enviar, para nunca apertar "Excluir" por engano.
+
 ## Formulários
 
 - **Máscara enquanto se digita** com `CampoComMascara` (celular, placa, ano) e `Dinheiro` (reais). A máscara só ajuda: o servidor confere tudo de novo com zod.
