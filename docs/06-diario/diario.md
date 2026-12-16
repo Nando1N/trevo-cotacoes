@@ -11,7 +11,7 @@ atualizado: 2026-12-16
 
 ## Onde estamos
 
-Sistema completo e testado. A publicação espera o banco de produção. Detalhe no [estado atual](../00-visao/estado-atual.md).
+Sistema completo, testado e documentado, tudo na `main`. A publicação espera a conta do Supabase de produção. Detalhe no [estado atual](../00-visao/estado-atual.md).
 
 ## Dias
 
