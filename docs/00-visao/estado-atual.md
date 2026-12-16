@@ -44,7 +44,7 @@ O sistema está **publicado em https://trevo-cotacoes.vercel.app**, completo, te
 | 1 | Testar o app no celular, como vendedor e como administrador, e aprovar | dono do projeto |
 | 2 | Enviar o formulário de entrega até 17/12, 19h | dono do projeto, com a IA |
 | 3 | Abrir o app antes da avaliação e da entrevista, para o banco não pausar | IA ou dono do projeto |
-| 4 | Olhar o [Design System 1.0](../04-padroes/design-system.md) em `/configuracao/design-system` e aprovar, antes do redesenho das telas | dono do projeto |
+| 4 | Olhar o redesenho de todas as telas (branch `36-redesenho`, [auditoria](../01-produto/auditoria-ux.md)) e decidir se entra antes da entrega. O Design System 1.0 já foi aprovado | dono do projeto |
 
 ## Riscos
 
