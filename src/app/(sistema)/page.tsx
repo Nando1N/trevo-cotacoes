@@ -3,7 +3,10 @@ import { listarNegociacoes } from "@/banco/negociacoes";
 import { bancoDoUsuario } from "@/banco/servidor";
 import { exigirPerfil } from "@/banco/sessao";
 import { linkDoWhatsapp } from "@/formato";
-import { Icone } from "@/componentes/icones";
+import { TopoDoCartao } from "@/componentes/topo-do-cartao";
+import { CabecalhoDaPagina } from "@/ds/estrutura";
+import { Icone, type NomeDoIcone } from "@/ds/icone";
+import "@/estilos/telas/inicio.css";
 import { hojeNoBrasil } from "@/motor/datas";
 
 const NA_TELA = 12;
@@ -32,67 +35,83 @@ export default async function Inicio() {
 
   return (
     <>
-      <div className="cabecalho">
-        <div>
-          <h1>Olá, {perfil.nome.split(" ")[0]}</h1>
-          <p>{daEquipe ? "O dia da equipe inteira." : "O seu dia, na ordem de quem está mais perto de fechar."}</p>
-        </div>
-        <Link className="botao" href="/negociacoes/nova" aria-keyshortcuts="N">
-          <Icone nome="mais" />
-          Nova negociação
-        </Link>
-      </div>
-      <dl className="cartao numeros-do-dia">
-        <div>
-          <dt>Negociações abertas</dt>
-          <dd>{abertas.count ?? 0}</dd>
-        </div>
-        <div>
-          <dt>Propostas enviadas hoje</dt>
-          <dd>{enviadasHoje.count ?? 0}</dd>
-          <dd className="detalhe">
-            <small>{enviadas.count ?? 0} neste mês</small>
-          </dd>
-        </div>
-        <div>
-          <dt>Vendas neste mês</dt>
-          <dd>{vendidas}</dd>
-        </div>
-      </dl>
+      <CabecalhoDaPagina
+        titulo={`Olá, ${perfil.nome.split(" ")[0]}`}
+        descricao={daEquipe ? "O dia da equipe inteira." : "O seu dia, na ordem de quem está mais perto de fechar."}
+        acoes={
+          <Link className="botao" href="/negociacoes/nova" aria-keyshortcuts="N">
+            <Icone nome="mais" tamanho={18} />
+            Nova negociação
+          </Link>
+        }
+      />
+      <ul className="numeros-do-inicio">
+        <li className="cartao">
+          <span className="icone-do-cartao">
+            <Icone nome="funil" tamanho={20} />
+          </span>
+          <p className="rotulo">Negociações abertas</p>
+          <p className="valor">{abertas.count ?? 0}</p>
+        </li>
+        <li className="cartao">
+          <span className="icone-do-cartao">
+            <Icone nome="seta" tamanho={20} />
+          </span>
+          <p className="rotulo">Propostas enviadas hoje</p>
+          <p className="valor">{enviadasHoje.count ?? 0}</p>
+          <p className="detalhe">{enviadas.count ?? 0} neste mês</p>
+        </li>
+        <li className="cartao">
+          <span className="icone-do-cartao">
+            <Icone nome="check" tamanho={20} />
+          </span>
+          <p className="rotulo">Vendas neste mês</p>
+          <p className="valor">{vendidas}</p>
+        </li>
+      </ul>
       <section className="cartao">
-        <div className="titulo-acao">
-          <h2>Para fazer agora</h2>
-          <Link href="/negociacoes">Ver o funil</Link>
-        </div>
+        <TopoDoCartao icone="relogio" titulo="Para fazer agora" apoio="Do que está mais perto de fechar para o resto.">
+          <Link className="texto-botao" href="/negociacoes">
+            Ver o funil
+          </Link>
+        </TopoDoCartao>
         {fila.length ? (
           <ul className="fila">
-            {fila.slice(0, NA_TELA).map((n) => (
-              <li key={n.id}>
-                <div>
-                  <h3>{n.passo!.acao}</h3>
-                  <p className="suave">{n.passo!.porque}</p>
-                </div>
-                <div>
-                  <Link href={`/negociacoes/${n.id}`}>{n.cliente_nome}</Link>
-                  <p className="suave">
-                    {n.marca} {n.modelo}
-                    {daEquipe && `, com ${n.vendedor}`}
-                  </p>
-                </div>
-                <div className="acoes">
-                  <Link className="botao claro pequeno" href={`/negociacoes/${n.id}${n.passo!.acao.startsWith("Cotar") ? "/cotar" : ""}`}>
-                    {n.passo!.acao.startsWith("Cotar") ? "Ver os planos" : "Abrir"}
-                  </Link>
-                  <a
-                    className="botao claro pequeno"
-                    target="_blank"
-                    href={linkDoWhatsapp(n.cliente_celular, `Oi, ${n.cliente_nome.split(" ")[0]}. Aqui é ${perfil.nome}, da Trevo.`)}
-                  >
-                    WhatsApp
-                  </a>
-                </div>
-              </li>
-            ))}
+            {fila.slice(0, NA_TELA).map((n) => {
+              const cotar = n.passo!.acao.startsWith("Cotar");
+              return (
+                <li key={n.id} data-urgente={n.passo!.ordem === 1 || undefined}>
+                  <span className="icone-do-passo">
+                    <Icone nome={ICONE_DO_PASSO[n.passo!.ordem] ?? "relogio"} tamanho={20} />
+                  </span>
+                  <div>
+                    <h3>{n.passo!.acao}</h3>
+                    <p className="suave">{n.passo!.porque}</p>
+                  </div>
+                  <div>
+                    <Link href={`/negociacoes/${n.id}`}>{n.cliente_nome}</Link>
+                    <p className="suave">
+                      {n.marca} {n.modelo}
+                      {daEquipe && `, com ${n.vendedor}`}
+                    </p>
+                  </div>
+                  <div className="acoes">
+                    <Link className="botao claro pequeno" href={`/negociacoes/${n.id}${cotar ? "/cotar" : ""}`}>
+                      {cotar ? "Ver os planos" : "Abrir"}
+                      <span className="so-leitor"> {n.cliente_nome}</span>
+                    </Link>
+                    <a
+                      className="botao claro pequeno"
+                      target="_blank"
+                      href={linkDoWhatsapp(n.cliente_celular, `Oi, ${n.cliente_nome.split(" ")[0]}. Aqui é ${perfil.nome}, da Trevo.`)}
+                    >
+                      <Icone nome="conversa" tamanho={16} />
+                      WhatsApp<span className="so-leitor"> {n.cliente_nome}</span>
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         ) : (
           <div className="vazio">
@@ -112,3 +131,14 @@ export default async function Inicio() {
     </>
   );
 }
+
+/** O ícone de cada próximo passo (a ordem vem de cotacao/proximo-passo.ts). */
+const ICONE_DO_PASSO: Record<number, NomeDoIcone> = {
+  1: "dinheiro",
+  2: "conversa",
+  3: "seta",
+  4: "alerta",
+  5: "relogio",
+  6: "documento",
+  7: "conversa",
+};
