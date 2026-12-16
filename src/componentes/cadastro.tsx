@@ -47,15 +47,22 @@ export function Marcar({
   rotulo,
   opcoes,
   marcadas = [],
+  descricao,
+  emGrade,
 }: {
   nome: string;
   rotulo: string;
+  /** Frase de apoio embaixo do título do grupo. */
+  descricao?: string;
+  /** Opções em grade, cada uma num quadro que fica verde ao marcar. */
+  emGrade?: boolean;
   opcoes: { id: string; nome: string; detalhe?: string }[];
   marcadas?: string[];
 }) {
   return (
-    <fieldset className="caixas">
+    <fieldset className={emGrade ? "caixas em-grade" : "caixas"}>
       <legend>{rotulo}</legend>
+      {descricao && <p className="suave">{descricao}</p>}
       {opcoes.map((o) => (
         <label className="marcar" key={o.id}>
           <input type="checkbox" name={nome} value={o.id} defaultChecked={marcadas.includes(o.id)} />

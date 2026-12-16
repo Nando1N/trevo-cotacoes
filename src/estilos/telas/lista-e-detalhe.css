@@ -1,0 +1,69 @@
+/* Cadastro em duas colunas (Regionais, Bases): a lista à esquerda e o item escolhido à direita. */
+
+.lista-e-detalhe { display: grid; gap: var(--space-6); grid-template-columns: minmax(17rem, 2fr) minmax(0, 3fr); align-items: start; }
+.lista-lateral { padding: var(--space-3); gap: var(--space-3); }
+.lista-lateral ul { display: grid; gap: var(--space-2); }
+.lista-vazia { padding: var(--space-5) var(--space-3); text-align: center; }
+
+.item-da-lista { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border: var(--border-width) solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--foreground); text-decoration: none; }
+.item-da-lista:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+.item-da-lista[aria-current="page"] { border-color: var(--primary); background: var(--primary-subtle); box-shadow: inset 0 0 0 1px var(--primary); }
+.item-da-lista > .icone { flex: none; color: var(--muted); }
+.texto-do-item { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.texto-do-item > span { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.texto-do-item b { font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
+.texto-do-item small { color: var(--muted); font-size: var(--text-body-sm); overflow-wrap: anywhere; }
+.icone-do-item { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-md); background: var(--primary-subtle); color: var(--on-primary-subtle); }
+.icone-do-item.grande { width: 3rem; height: 3rem; }
+.item-da-lista[aria-current="page"] .icone-do-item { background: var(--surface); }
+
+/* Busca e filtro do topo da lista. */
+.filtros-da-lista { display: grid; gap: var(--space-3); }
+.filtro-publico { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.filtro-publico a { display: inline-flex; align-items: center; min-height: var(--control-sm); padding: 0 var(--space-4); border: var(--border-width) solid var(--border-control); border-radius: var(--radius-md); color: var(--foreground); text-decoration: none; font-weight: var(--weight-medium); font-size: var(--text-body-sm); }
+.filtro-publico a:hover { background: var(--surface-hover); }
+.filtro-publico a[aria-current="page"] { border-color: var(--primary); background: var(--primary-subtle); color: var(--on-primary-subtle); font-weight: var(--weight-semibold); }
+
+/* O item escolhido. */
+.detalhe { display: grid; gap: var(--space-3); min-width: 0; }
+.detalhe > .cartao { position: relative; gap: var(--space-6); }
+.topo-do-detalhe { display: flex; align-items: center; gap: var(--space-4); }
+.topo-do-detalhe h2 { font-size: var(--text-h2); line-height: var(--text-h2-lh); overflow-wrap: anywhere; }
+.topo-do-detalhe p { color: var(--muted); }
+
+.formulario.no-detalhe .caixas legend { font-size: var(--text-h3); font-weight: var(--weight-semibold); padding-bottom: var(--space-1); }
+.formulario.no-detalhe .caixas > p { grid-column: 1 / -1; margin-bottom: var(--space-3); }
+@media (min-width: 760px) { .formulario.no-detalhe .grade-campos { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.formulario.no-detalhe > .acoes { justify-content: flex-end; padding-top: var(--space-5); border-top: var(--border-width) solid var(--border); }
+
+/* Opções em grade: cada uma num quadro que fica verde ao marcar. */
+.caixas.em-grade { gap: var(--space-2) var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); }
+.caixas.em-grade .marcar { align-items: center; padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.caixas.em-grade .marcar:hover { border-color: var(--border-strong); }
+.caixas.em-grade .marcar:has(:checked) { border-color: color-mix(in srgb, var(--primary) 35%, transparent); background: var(--primary-subtle); font-weight: var(--weight-semibold); }
+.caixas.em-grade .marcar input { margin: 0; }
+.caixas.em-grade .marcar small { display: block; font-weight: var(--weight-regular); }
+
+/* Excluir à esquerda, na mesma linha do Cancelar e do Salvar. Ao pedir confirmação, desce para a linha de baixo. */
+.detalhe > .cartao > .excluir { position: absolute; left: var(--space-6); bottom: var(--space-6); }
+.detalhe > .cartao > .excluir .acoes { min-height: var(--control-md); }
+.detalhe > .cartao > .excluir:has(.confirmacao) { position: static; }
+
+.sobre { display: flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-secondary); border: var(--border-width) solid var(--border); }
+.sobre > .icone { flex: none; color: var(--primary-text); margin-top: 2px; }
+.sobre p { color: var(--muted); font-size: var(--text-body-sm); }
+
+.so-no-celular { display: none; }
+.voltar .virar { rotate: 180deg; }
+
+/* Tela média e celular: uma coisa de cada vez. Sem escolha, a lista; com escolha, o item e o caminho de volta. */
+@media (max-width: 1023px) {
+  .lista-e-detalhe { grid-template-columns: minmax(0, 1fr); }
+  .lista-e-detalhe:not([data-escolheu]) > .detalhe, .lista-e-detalhe[data-escolheu] > .lista-lateral { display: none; }
+  .so-no-celular { display: inline-flex; }
+}
+@media (max-width: 759px) {
+  .detalhe > .cartao { padding: var(--space-4); }
+  .detalhe > .cartao > .excluir { position: static; }
+  .formulario.no-detalhe > .acoes > * { flex: 1; }
+}

@@ -39,7 +39,7 @@ export function Formulario({
   confirmar?: string;
   aoConcluir?: () => void;
   variante?: string;
-  /** Endereço para onde o Cancelar leva. Sem ele, não há Cancelar. */
+  /** Endereço para onde o Cancelar leva, ou "desfazer" para voltar os campos ao que estava salvo. Sem ele, não há Cancelar. */
   cancelar?: string;
 }) {
   const [retorno, enviar, enviando] = useActionState(acao, null);
@@ -104,10 +104,16 @@ export function Formulario({
         </div>
       ) : (
         <div className="acoes">
-          {cancelar && (
-            <Link className="botao claro" href={cancelar}>
+          {cancelar === "desfazer" ? (
+            <button type="reset" className="botao claro">
               Cancelar
-            </Link>
+            </button>
+          ) : (
+            cancelar && (
+              <Link className="botao claro" href={cancelar}>
+                Cancelar
+              </Link>
+            )
           )}
           {/* Desligado enquanto envia: dois cliques não criam duas negociações. */}
           <button className={`botao ${variante}`} disabled={enviando} aria-busy={enviando || undefined}>
