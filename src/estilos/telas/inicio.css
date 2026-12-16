@@ -1,0 +1,28 @@
+/* Início. */
+
+/* Os três números do dia, cada um num cartão com ícone. */
+.numeros-do-inicio { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.numeros-do-inicio > .cartao { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-1) var(--space-4); padding: var(--space-5); }
+.numeros-do-inicio .icone-do-cartao { grid-row: span 3; align-self: start; width: 3rem; height: 3rem; }
+.numeros-do-inicio .rotulo { color: var(--muted); font-size: var(--text-body-sm); }
+.numeros-do-inicio .valor { font-size: var(--text-numeric-lg); line-height: var(--text-numeric-lg-lh); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); font-variant-numeric: tabular-nums; }
+.numeros-do-inicio .detalhe { font-size: var(--text-body-sm); line-height: var(--text-body-sm-lh); font-weight: var(--weight-regular); letter-spacing: 0; color: var(--muted); }
+
+/* Para fazer agora: o ícone do passo na frente. Fechar a venda fica em âmbar. */
+.fila li { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.4fr) minmax(min-content, 14rem); gap: var(--space-2) var(--space-4); }
+.fila h3 { font-size: var(--text-body); font-weight: var(--weight-semibold); }
+.icone-do-passo { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-full); background: var(--surface-secondary); color: var(--muted); }
+.fila li[data-urgente] .icone-do-passo { background: var(--warning-subtle); color: var(--warning); }
+.fila .acoes .botao .icone { flex: none; }
+
+@media (max-width: 759px) {
+  .numeros-do-inicio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+  .numeros-do-inicio > .cartao { grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--space-3); }
+  .numeros-do-inicio .icone-do-cartao { display: none; }
+  .numeros-do-inicio .rotulo, .numeros-do-inicio .detalhe { font-size: var(--text-caption); }
+  .numeros-do-inicio .valor { font-size: 1.5rem; }
+  .fila li { grid-template-columns: auto minmax(0, 1fr); }
+  .fila li > :not(.icone-do-passo) { grid-column: 2; }
+  .fila li > .icone-do-passo { grid-row: span 3; align-self: start; }
+  .fila .acoes { justify-content: flex-start; }
+}

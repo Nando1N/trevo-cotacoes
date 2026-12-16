@@ -5,6 +5,10 @@ import { CamposDoPlano } from "@/componentes/campos-do-plano";
 import { Composicao } from "@/componentes/composicao";
 import { Excluir } from "@/componentes/excluir";
 import { Formulario } from "@/componentes/formulario";
+import { TopoDoCartao } from "@/componentes/topo-do-cartao";
+import { CabecalhoDaPagina, Trilha } from "@/ds/estrutura";
+import { TIPOS } from "@/formato";
+import "@/estilos/telas/configuracao.css";
 import { salvarPlano } from "../../acoes";
 
 export const metadata = { title: "Plano" };
@@ -40,17 +44,11 @@ export default async function Plano({
 
   return (
     <>
-      <div className="cabecalho">
-        <div>
-          <Link className="voltar" href="/configuracao/planos">
-            Planos
-          </Link>
-          <h1>{plano.nome}</h1>
-        </div>
-      </div>
+      <Trilha passos={[{ rotulo: "Planos", href: "/configuracao/planos" }, { rotulo: plano.nome }]} />
+      <CabecalhoDaPagina titulo={plano.nome} descricao={`Plano de ${TIPOS[plano.tipo_veiculo]?.toLowerCase()}. Escolha o que ele inclui em cada regional.`} />
       {atual && (
         <section className="cartao">
-          <h2>O que inclui em cada regional</h2>
+          <TopoDoCartao icone="local" titulo="O que inclui em cada regional" apoio="Serviços e adicionais podem mudar de uma regional para outra." />
           <nav className="abas" aria-label="Regional">
             {regionais?.map((r) => (
               <Link
@@ -78,11 +76,11 @@ export default async function Plano({
         </section>
       )}
       <section className="cartao">
-        <h2>Nome e apresentação</h2>
-        <Formulario acao={salvarPlano.bind(null, id)}>
+        <TopoDoCartao icone="documento" titulo="Nome e apresentação" apoio="Como o plano aparece na proposta." />
+        <Formulario acao={salvarPlano.bind(null, id)} botao="Salvar alterações" cancelar="desfazer" classe="no-detalhe">
           <CamposDoPlano plano={plano} ordem={plano.ordem} />
         </Formulario>
-        <Excluir tipo="planos" id={id} nome={plano.nome} />
+        <Excluir tipo="planos" id={id} nome={plano.nome} rotulo="Excluir plano" />
       </section>
     </>
   );

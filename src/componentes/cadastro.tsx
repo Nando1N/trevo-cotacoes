@@ -30,32 +30,28 @@ export function Cadastro({
   );
 }
 
-export function TopoDaConfiguracao({ titulo, children }: { titulo: string; children: ReactNode }) {
-  return (
-    <div className="cabecalho">
-      <div>
-        <h1>{titulo}</h1>
-        <p>{children}</p>
-      </div>
-    </div>
-  );
-}
-
 /** Caixas de marcar com o mesmo nome de campo. */
 export function Marcar({
   nome,
   rotulo,
   opcoes,
   marcadas = [],
+  descricao,
+  emGrade,
 }: {
   nome: string;
   rotulo: string;
+  /** Frase de apoio embaixo do título do grupo. */
+  descricao?: string;
+  /** Opções em grade, cada uma num quadro que fica verde ao marcar. */
+  emGrade?: boolean;
   opcoes: { id: string; nome: string; detalhe?: string }[];
   marcadas?: string[];
 }) {
   return (
-    <fieldset className="caixas">
+    <fieldset className={emGrade ? "caixas em-grade" : "caixas"}>
       <legend>{rotulo}</legend>
+      {descricao && <p className="suave">{descricao}</p>}
       {opcoes.map((o) => (
         <label className="marcar" key={o.id}>
           <input type="checkbox" name={nome} value={o.id} defaultChecked={marcadas.includes(o.id)} />

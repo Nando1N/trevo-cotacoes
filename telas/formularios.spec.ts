@@ -44,8 +44,9 @@ test("os campos formatam enquanto se digita e o estado se acha pelo nome", async
 test("o erro do servidor marca o campo certo e leva o cursor até ele", async ({ page }) => {
   await entrar(page, "ADMIN");
   await page.goto("/configuracao/usuarios");
-  await page.getByText("Novo usuário").click();
-  const novo = page.locator(".cadastro.novo");
+  await page.getByRole("link", { name: "Novo usuário" }).click();
+  const novo = page.locator(".detalhe");
+  await expect(novo.getByRole("heading", { name: "Novo usuário" })).toBeVisible();
   await novo.locator("[name=nome]").fill("Pessoa Repetida");
   await novo.locator("[name=whatsapp]").fill("11900000098");
   await novo.locator("[name=base_id]").selectOption({ index: 1 });
@@ -60,4 +61,40 @@ test("o erro do servidor marca o campo certo e leva o cursor até ele", async ({
   await expect(email).toBeFocused();
   await email.pressSequentially("x");
   await expect(email).not.toHaveAttribute("aria-invalid");
+});
+
+test("quem mudou um campo e não salvou é avisado antes de sair", async ({ page }) => {
+  await entrar(page, "ADMIN");
+  await page.goto("/configuracao/regionais");
+  await page.locator(".lista-lateral a").first().click();
+  const detalhe = page.locator(".detalhe");
+  await detalhe.locator("[name=nome]").fill("Nome que não foi salvo");
+
+  // Cada pergunta é contada; a resposta é a da vez.
+  let perguntas = 0;
+  let resposta: "sair" | "ficar" = "ficar";
+  page.on("dialog", (d) => {
+    perguntas++;
+    return resposta === "sair" ? d.accept() : d.dismiss();
+  });
+
+  // Desistiu: continua na mesma tela, com o que digitou.
+  await page.getByRole("link", { name: "Bases" }).first().click();
+  await expect.poll(() => perguntas).toBe(1);
+  await expect(page).toHaveURL(/\/configuracao\/regionais/);
+  await expect(detalhe.locator("[name=nome]")).toHaveValue("Nome que não foi salvo");
+
+  // O Cancelar volta os campos ao salvo, e aí sai sem perguntar.
+  await detalhe.getByRole("button", { name: "Cancelar" }).click();
+  await page.getByRole("link", { name: "Bases" }).first().click();
+  await expect(page).toHaveURL(/\/configuracao\/bases/);
+  expect(perguntas).toBe(1);
+
+  // Mudou de novo e confirmou a saída: sai sem salvar.
+  await page.locator(".lista-lateral a").first().click();
+  await page.locator(".detalhe [name=nome]").fill("Outro nome");
+  resposta = "sair";
+  await page.getByRole("link", { name: "Regionais" }).first().click();
+  await expect(page).toHaveURL(/\/configuracao\/regionais/);
+  expect(perguntas).toBe(2);
 });

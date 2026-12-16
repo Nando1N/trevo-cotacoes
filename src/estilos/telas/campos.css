@@ -1,0 +1,11 @@
+/* Campo do sistema (componentes/formulario.tsx): obrigatório e ícone dentro do campo. */
+
+/* Campo obrigatório: um * discreto ao lado do rótulo. */
+.campo .obrigatorio { font-style: normal; color: var(--danger); font-weight: var(--weight-medium); }
+.campo > small:has(.icone) { display: flex; align-items: flex-start; gap: var(--space-1); }
+.campo > small .icone { flex: none; margin-top: 0.1em; }
+
+/* Ícone dentro do campo, à esquerda. Fica no meio da altura do campo, mesmo com a lista aberta. */
+.com-icone { position: relative; display: block; }
+.com-icone > .icone { position: absolute; z-index: 1; left: var(--space-3); top: calc(var(--control-md) / 2); translate: 0 -50%; color: var(--muted); pointer-events: none; }
+.com-icone input:not([type="hidden"], [type="checkbox"], [type="radio"]), .com-icone select { padding-left: 2.5rem; }

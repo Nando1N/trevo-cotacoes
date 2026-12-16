@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { bancoDoUsuario } from "@/banco/servidor";
 import { exigirPerfil } from "@/banco/sessao";
 import { Cotador } from "@/componentes/cotador";
+import { CabecalhoDaPagina, Trilha } from "@/ds/estrutura";
+import { Icone } from "@/ds/icone";
 import type { Escolhas } from "@/cotacao/retrato";
 import { ESTADOS, reais } from "@/formato";
 import { hojeNoBrasil } from "@/motor/datas";
@@ -19,24 +21,23 @@ export default async function Cotar({ params }: { params: Promise<{ id: string }
   const escolhas: Escolhas = { data: hojeNoBrasil(), plano: null, adicionais: {}, adesoes: {}, cupom_pct: null };
   return (
     <>
-      <div className="cabecalho">
-        <div>
-          <Link className="voltar" href={`/negociacoes/${id}`}>
-            Negociação de {n.cliente_nome}
+      <Trilha
+        passos={[
+          { rotulo: "Funil", href: "/negociacoes" },
+          { rotulo: n.cliente_nome, href: `/negociacoes/${id}` },
+          { rotulo: "Planos" },
+        ]}
+      />
+      <CabecalhoDaPagina
+        titulo={`${n.marca} ${n.modelo}`}
+        descricao={[n.ano_modelo, `FIPE ${reais(n.valor_fipe_centavos)}`, n.uf && `circula em ${ESTADOS[n.uf]}`].filter(Boolean).join(" · ")}
+        acoes={
+          <Link className="botao claro" href={`/negociacoes/${id}/editar`}>
+            <Icone nome="editar" tamanho={18} />
+            Corrigir veículo
           </Link>
-          <h1>
-            {n.marca} {n.modelo}
-          </h1>
-          <p>
-            {[n.ano_modelo, `FIPE ${reais(n.valor_fipe_centavos)}`, n.uf && `circula em ${ESTADOS[n.uf]}`]
-              .filter(Boolean)
-              .join(", ")}
-          </p>
-        </div>
-        <Link className="botao claro pequeno" href={`/negociacoes/${id}/editar`}>
-          Corrigir veículo
-        </Link>
-      </div>
+        }
+      />
       <Cotador id={id} iniciais={escolhas} primeira={await verPrevia(id, escolhas)} />
     </>
   );

@@ -1,10 +1,15 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import "@/estilos/telas/negociacao.css";
 import { notFound } from "next/navigation";
 import { bancoDoUsuario } from "@/banco/servidor";
 import { exigirPerfil } from "@/banco/sessao";
 import type { Tables } from "@/banco/tipos";
 import { EnviarProposta } from "@/componentes/enviar-proposta";
 import { MudarEtapa } from "@/componentes/mudar-etapa";
+import { TopoDoCartao } from "@/componentes/topo-do-cartao";
+import { Trilha } from "@/ds/estrutura";
+import { Icone, type NomeDoIcone } from "@/ds/icone";
 import { planoEscolhido, type Retrato } from "@/cotacao/retrato";
 import { situacaoDaProposta } from "@/cotacao/situacao";
 import { celular, dia, diaEHora, ESTADOS, linkDoWhatsapp, nomeDaEtapa, numeroDaCotacao, reais, TIPOS } from "@/formato";
@@ -51,17 +56,15 @@ export default async function Negociacao({ params }: { params: Promise<{ id: str
   if (!n) notFound();
   const [ultima, ...antigas] = cotacoes ?? [];
 
+  const veiculo = [n.marca, n.modelo, n.ano_modelo].filter(Boolean).join(" · ");
+
   return (
     <>
-      <div className="cabecalho">
+      <div className="topo-negociacao">
         <div>
-          <Link className="voltar" href="/negociacoes">
-            Funil
-          </Link>
-          <h1>{n.cliente_nome}</h1>
-          <p>
-            {n.marca} {n.modelo}
-          </p>
+          <Trilha passos={[{ rotulo: "Funil", href: "/negociacoes" }, { rotulo: nomeDaEtapa(n.etapa) }]} />
+          <h1 className="ds-h1">{n.cliente_nome}</h1>
+          <p className="suave">{veiculo}</p>
         </div>
         <div className="cabecalho-etapa">
           <MudarEtapa id={n.id} etapa={n.etapa} nome={n.cliente_nome} />
@@ -84,7 +87,7 @@ export default async function Negociacao({ params }: { params: Promise<{ id: str
           )}
           {antigas.length > 0 && (
             <section className="cartao">
-              <h2>Cotações anteriores</h2>
+              <TopoDoCartao icone="documento" titulo="Cotações anteriores" />
               <ul className="linhas">
                 {antigas.map((c) => (
                   <Anterior key={c.id} cotacao={c} />
@@ -96,54 +99,48 @@ export default async function Negociacao({ params }: { params: Promise<{ id: str
 
         <div className="pilha">
           <section className="cartao">
-            <div className="titulo-acao">
-              <h2>Cliente e veículo</h2>
-              <Link href={`/negociacoes/${id}/editar`}>Editar</Link>
-            </div>
-            <dl className="dados">
-              <div>
-                <dt>Celular</dt>
-                <dd>
-                  <a href={linkDoWhatsapp(n.cliente_celular, `Oi, ${n.cliente_nome.split(" ")[0]}.`)} target="_blank">
-                    {celular(n.cliente_celular)}
-                  </a>
-                </dd>
-              </div>
+            <TopoDoCartao icone="pessoa" titulo="Cliente e veículo">
+              <Link className="texto-botao" href={`/negociacoes/${id}/editar`}>
+                <Icone nome="editar" tamanho={16} />
+                Editar
+              </Link>
+            </TopoDoCartao>
+            <dl className="dados com-icones">
+              <Dado icone="telefone" rotulo="Celular">
+                <a href={linkDoWhatsapp(n.cliente_celular, `Oi, ${n.cliente_nome.split(" ")[0]}.`)} target="_blank">
+                  {celular(n.cliente_celular)}
+                </a>
+              </Dado>
               {n.cliente_email && (
-                <div>
-                  <dt>E-mail</dt>
-                  <dd>{n.cliente_email}</dd>
-                </div>
+                <Dado icone="envelope" rotulo="E-mail">
+                  {n.cliente_email}
+                </Dado>
               )}
-              <div>
-                <dt>{TIPOS[n.tipo]}</dt>
-                <dd>
-                  {n.ano_modelo ?? "Ano não informado"}
-                  {n.placa && `, placa ${n.placa}`}
-                </dd>
-              </div>
-              <div>
-                <dt>Valor FIPE</dt>
-                <dd>{reais(n.valor_fipe_centavos)}</dd>
-              </div>
+              <Dado icone={n.tipo as NomeDoIcone} rotulo={`Ano do ${TIPOS[n.tipo]?.toLowerCase() ?? "veículo"}`}>
+                {n.ano_modelo ?? "Não informado"}
+              </Dado>
+              {n.placa && (
+                <Dado icone="placa" rotulo="Placa">
+                  {n.placa}
+                </Dado>
+              )}
+              <Dado icone="dinheiro" rotulo="Valor FIPE">
+                {reais(n.valor_fipe_centavos)}
+              </Dado>
               {n.uf && (
-                <div>
-                  <dt>Circula em</dt>
-                  <dd>{ESTADOS[n.uf]}</dd>
-                </div>
+                <Dado icone="local" rotulo="Circula em">
+                  {ESTADOS[n.uf]}
+                </Dado>
               )}
               {perfil.papel === "administrador" && (
-                <div>
-                  <dt>Vendedor</dt>
-                  <dd>
-                    {n.perfis.nome}, {n.bases.nome}
-                  </dd>
-                </div>
+                <Dado icone="pessoa" rotulo="Vendedor">
+                  {n.perfis.nome}, {n.bases.nome}
+                </Dado>
               )}
             </dl>
           </section>
           <section className="cartao">
-            <h2>Histórico</h2>
+            <TopoDoCartao icone="relogio" titulo="Histórico" />
             <ol className="historico">
               {historico?.map((h) => (
                 <li key={h.id}>
@@ -156,6 +153,16 @@ export default async function Negociacao({ params }: { params: Promise<{ id: str
         </div>
       </div>
     </>
+  );
+}
+
+function Dado({ icone, rotulo, children }: { icone: NomeDoIcone; rotulo: string; children: ReactNode }) {
+  return (
+    <div>
+      <Icone nome={icone} tamanho={20} />
+      <dt>{rotulo}</dt>
+      <dd>{children}</dd>
+    </div>
   );
 }
 
@@ -195,14 +202,13 @@ function UltimaCotacao({
   const p = planoEscolhido(r);
   const situacao = situacaoDaProposta(c.status, c.valida_ate, c.proposta_situacao);
   return (
-    <section className="cartao">
-      <div className="titulo-acao">
-        <h2>Cotação {numeroDaCotacao(c.numero)}</h2>
+    <section className="cartao ultima-cotacao">
+      <TopoDoCartao icone="documento" titulo={`Cotação ${numeroDaCotacao(c.numero)}`}>
         <span className={`etiqueta ${situacao.cor}`}>{situacao.nome}</span>
-      </div>
+      </TopoDoCartao>
       {r.resultado.status === "ok" ? (
         <>
-          <dl className="dados destaque">
+          <dl className="numeros-da-cotacao destaque">
             <div>
               <dt>{p ? `${p.nome}, por mês` : "Planos na proposta"}</dt>
               <dd>{p ? reais(p.mensalidade_final_centavos) : r.resultado.planos.map((x) => x.nome).join(" e ")}</dd>
@@ -217,7 +223,10 @@ function UltimaCotacao({
             </div>
             <div>
               <dt>Válida até</dt>
-              <dd>{dia(r.resultado.valida_ate)}</dd>
+              <dd>
+                <Icone nome="calendario" tamanho={20} />
+                {dia(r.resultado.valida_ate)}
+              </dd>
             </div>
           </dl>
           {situacao.detalhe && <p className="suave">{situacao.detalhe}</p>}
@@ -232,12 +241,12 @@ function UltimaCotacao({
       ) : (
         <p>{r.resultado.mensagem}</p>
       )}
-      <p className="suave">
-        <small>
-          Gerada por {r.cotado_por} em {diaEHora(c.criada_em)}, com a {r.resultado.tabela.nome}.
-        </small>
+      <p className="gerada-por">
+        <Icone nome="pessoa" tamanho={18} />
+        Gerada por {r.cotado_por} em {diaEHora(c.criada_em)}, com a {r.resultado.tabela.nome}.
       </p>
-      <Link className="voltar" href={`/negociacoes/${c.negociacao_id}/cotar`}>
+      <Link className="nova-cotacao" href={`/negociacoes/${c.negociacao_id}/cotar`}>
+        <Icone nome="mais" tamanho={18} />
         Fazer nova cotação
       </Link>
     </section>

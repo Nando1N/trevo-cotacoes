@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { marcarEnviada } from "@/app/(sistema)/negociacoes/acoes";
+import { Icone } from "@/ds/icone";
 import { linkDoWhatsapp } from "@/formato";
 
 export function EnviarProposta({
@@ -47,17 +48,21 @@ export function EnviarProposta({
             if (!enviada) marcar();
           }}
         >
+          <Icone nome="conversa" tamanho={18} />
           {enviada ? "Enviar de novo no WhatsApp" : "Enviar no WhatsApp"}
         </button>
         <a className="botao claro" href={`/p/${token}`} target="_blank">
+          <Icone nome="documento" tamanho={18} />
           Ver proposta
         </a>
         <button type="button" className="botao claro" onClick={copiar}>
+          <Icone nome="copiar" tamanho={18} />
           Copiar link
         </button>
       </div>
       {!enviada && (
-        <button type="button" className="texto-botao" disabled={ocupado} onClick={marcar}>
+        <button type="button" className="ja-enviei" disabled={ocupado} onClick={marcar}>
+          <Icone nome="check" tamanho={18} />
           Já enviei de outro jeito
         </button>
       )}

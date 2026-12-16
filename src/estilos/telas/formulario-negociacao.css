@@ -1,0 +1,46 @@
+/* Formulário da negociação (nova e editar). Só vale dentro de .formulario.negociacao. */
+
+.formulario.negociacao > .passo-a-passo > .bloco-do-passo > .cartao { gap: var(--space-6); }
+
+/* Topo de cada parte: ícone num quadrado verde-claro, título e para que serve. */
+.topo-da-secao { display: flex; align-items: center; gap: var(--space-4); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border); }
+.topo-da-secao h2 { font-size: var(--text-h2); line-height: var(--text-h2-lh); }
+.topo-da-secao p { color: var(--muted); }
+.icone-da-secao { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--primary-subtle); color: var(--on-primary-subtle); }
+
+/* Tipo do veículo: três botões lado a lado; o escolhido fica com borda e fundo verdes. */
+.tipos-de-veiculo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); max-width: 34rem; border: 0; padding: 0; margin: 0; }
+.tipos-de-veiculo label { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-md); padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--border-control); border-radius: var(--radius-md); background: var(--surface); color: var(--foreground); font-weight: var(--weight-medium); cursor: pointer; }
+.tipos-de-veiculo label:hover { border-color: var(--muted); }
+.tipos-de-veiculo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tipos-de-veiculo label:has(:checked) { border-color: var(--primary); background: var(--primary-subtle); color: var(--on-primary-subtle); font-weight: var(--weight-semibold); box-shadow: inset 0 0 0 1px var(--primary); }
+.tipos-de-veiculo label:has(:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 2px; }
+
+/* Computador: quatro colunas. Nome, modelo, base e estado ocupam duas. */
+@media (min-width: 1024px) {
+  .formulario.negociacao .grade-campos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+  .formulario.negociacao .grade-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Ações: Cancelar discreto e o botão principal à direita, depois de uma linha. */
+.formulario.negociacao > .acoes { justify-content: flex-end; padding-top: var(--space-5); border-top: var(--border-width) solid var(--border); }
+.formulario.negociacao > .acoes > button .icone { margin-left: var(--space-1); }
+
+/* Celular: uma coluna e a barra de ações presa embaixo, longe da barra do aparelho. */
+@media (max-width: 759px) {
+  .formulario.negociacao .cartao { padding: var(--space-4); }
+  .topo-da-secao { gap: var(--space-3); padding-bottom: var(--space-4); }
+  .icone-da-secao { width: 2.5rem; height: 2.5rem; }
+  .tipos-de-veiculo { max-width: none; }
+  .tipos-de-veiculo label { flex-direction: column; gap: var(--space-1); min-height: 3.5rem; font-size: var(--text-body-sm); }
+  .formulario.negociacao > .acoes,
+  .formulario.negociacao .passos-botoes {
+    position: sticky; bottom: 0; z-index: 2;
+    margin-inline: calc(var(--space-4) * -1); padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: var(--border-width) solid var(--border);
+  }
+  .formulario.negociacao > .acoes { flex-wrap: nowrap; }
+  .formulario.negociacao > .acoes > * { flex: 1; }
+}

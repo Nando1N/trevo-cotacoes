@@ -25,6 +25,20 @@ const EXTRAS = {
   ),
   "sobe": <path d="m7 14 5-5 5 5" />,
   "desce": <path d="m7 10 5 5 5-5" />,
+  telefone: <path d="M8.2 4.5H5.6A1.6 1.6 0 0 0 4 6.2C4.4 13.6 10.4 19.6 17.8 20a1.6 1.6 0 0 0 1.7-1.6v-2.6l-3.6-1.5-1.8 1.8a11 11 0 0 1-4.7-4.7l1.8-1.8z" />,
+  envelope: (
+    <>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  ),
+  editar: <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4" />,
+  placa: (
+    <>
+      <rect x="2.5" y="6.5" width="19" height="11" rx="2" />
+      <path d="M6.5 10.5h4M6.5 13.5h7M16.5 10.5h1" />
+    </>
+  ),
 };
 
 export type NomeDoIcone = NomeBase | keyof typeof EXTRAS;

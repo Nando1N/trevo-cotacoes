@@ -1,0 +1,66 @@
+/* Tela de Cotações. */
+
+/* Busca larga à esquerda, a ação principal à direita. */
+.barra-cotacoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-4); }
+.busca-cotacoes { display: flex; gap: var(--space-2); flex: 1 1 22rem; max-width: 40rem; }
+.busca-cotacoes > .com-icone { flex: 1; min-width: 0; }
+
+.lista-de-cotacoes { padding: 0; overflow: hidden; }
+.lista-de-cotacoes .lista th { padding: var(--space-4) var(--space-3); background: var(--surface-secondary); text-transform: none; letter-spacing: 0; font-size: var(--text-body-sm); color: var(--muted); vertical-align: middle; }
+.lista-de-cotacoes .lista td { padding: var(--space-4) var(--space-3); }
+.lista-de-cotacoes .lista th, .lista-de-cotacoes .sem-quebra { white-space: nowrap; }
+.lista-de-cotacoes .ds-selo { height: 1.75rem; padding-inline: var(--space-3); font-size: var(--text-body-sm); }
+.lista-de-cotacoes .lista :is(th, td):first-child { padding-left: var(--space-5); }
+.lista-de-cotacoes .lista :is(th, td):last-child { padding-right: var(--space-5); }
+.lista-de-cotacoes .lista td.numeros > span { display: grid; gap: 2px; }
+.lista-de-cotacoes .lista td.numeros small { font-size: var(--text-caption); }
+
+/* Cliente e veículo: ícone do tipo do veículo, nome em destaque e o veículo embaixo. */
+.lista-de-cotacoes .lista td:has(> .cliente-e-veiculo) { min-width: 15rem; }
+.cliente-e-veiculo, .cliente-e-veiculo > span:last-child { display: flex; }
+.cliente-e-veiculo { align-items: center; gap: var(--space-3); }
+.cliente-e-veiculo > span:last-child { flex-direction: column; gap: 2px; min-width: 0; }
+.cliente-e-veiculo a { font-weight: var(--weight-semibold); color: var(--foreground); text-decoration: none; }
+.cliente-e-veiculo a:hover { color: var(--primary-text); text-decoration: underline; }
+.cliente-e-veiculo small { color: var(--muted); font-size: var(--text-body-sm); }
+.icone-do-veiculo { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-full); background: var(--surface-secondary); color: var(--muted); }
+
+.acoes-da-linha { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-2); white-space: nowrap; }
+.botao-icone { display: inline-grid; place-items: center; width: var(--control-sm); height: var(--control-sm); border-radius: var(--radius-sm); color: var(--muted); }
+.botao-icone:hover { background: var(--surface-hover); color: var(--foreground); }
+
+/* Rodapé: quantas aparecem e as páginas numeradas. */
+.rodape-cotacoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.paginas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.paginas > a, .paginas > span { display: inline-grid; place-items: center; min-width: var(--control-md); height: var(--control-md); padding: 0 var(--space-2); border-radius: var(--radius-md); color: var(--foreground); text-decoration: none; font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+.paginas > a:hover { background: var(--surface-hover); }
+.paginas > a:first-child, .paginas > a:last-child, .paginas > .desligada { border: var(--border-width) solid var(--border); background: var(--surface); }
+.paginas > .desligada { color: var(--subtle); }
+.paginas > .atual { background: var(--primary); color: var(--on-primary); }
+.paginas > .reticencias { min-width: auto; color: var(--muted); }
+.paginas .virar { rotate: 180deg; }
+
+/* Celular: a busca ocupa a linha toda. */
+@media (max-width: 759px) {
+  .busca-cotacoes { max-width: none; flex-basis: 100%; }
+  .barra-cotacoes > .botao { flex: 1; }
+  .rodape-cotacoes { justify-content: center; text-align: center; }
+}
+
+/* Lista estreita (celular, tablet, menu aberto em tela média): cada cotação vira uma ficha. */
+.lista-de-cotacoes { container-type: inline-size; }
+@container (max-width: 879px) {
+  .lista-de-cotacoes .lista thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lista-de-cotacoes .lista, .lista-de-cotacoes .lista tbody { display: block; }
+  .lista-de-cotacoes .lista tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-3) var(--space-4); padding: var(--space-4); border-top: var(--border-width) solid var(--border); }
+  .lista-de-cotacoes .lista tbody tr:first-child { border-top: 0; }
+  .lista-de-cotacoes .lista tbody tr:hover td { background: none; }
+  .lista-de-cotacoes .lista td, .lista-de-cotacoes .lista :is(th, td):is(:first-child, :last-child) { display: grid; align-content: start; gap: 2px; padding: 0; border: 0; text-align: left; white-space: normal; }
+  .lista-de-cotacoes .lista td[data-rotulo]::before { content: attr(data-rotulo); color: var(--muted); font-size: var(--text-caption); font-weight: var(--weight-medium); }
+  .lista-de-cotacoes .lista td:has(> .cliente-e-veiculo) { order: -1; grid-column: 1 / -1; min-width: 0; }
+  .lista-de-cotacoes .lista td:last-child { grid-column: 1 / -1; }
+  .lista-de-cotacoes .lista td.numeros > span { display: flex; gap: var(--space-2); align-items: baseline; }
+  .lista-de-cotacoes .ds-selo { justify-self: start; }
+  .acoes-da-linha { justify-content: flex-start; }
+  .acoes-da-linha > span.botao-icone { display: none; }
+}

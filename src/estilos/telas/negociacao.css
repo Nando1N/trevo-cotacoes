@@ -1,0 +1,50 @@
+/* Tela da negociação. */
+
+.topo-negociacao { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4) var(--space-6); }
+.topo-negociacao > div:first-child { display: grid; gap: var(--space-2); min-width: 0; }
+.topo-negociacao h1 { overflow-wrap: anywhere; }
+
+
+/* Última cotação: os quatro números lado a lado, separados por uma linha fina. */
+.ultima-cotacao > .topo-do-cartao { padding-bottom: var(--space-4); border-bottom: var(--border-width) solid var(--border); }
+dl.numeros-da-cotacao { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border); }
+dl.numeros-da-cotacao > div { display: grid; gap: var(--space-1); align-content: start; min-width: 0; padding-inline: var(--space-4); border-left: var(--border-width) solid var(--border); }
+dl.numeros-da-cotacao > div:first-child { padding-left: 0; border-left: 0; }
+dl.numeros-da-cotacao dt { color: var(--muted); font-size: var(--text-body-sm); }
+dl.numeros-da-cotacao dd { display: flex; align-items: center; gap: var(--space-2); font-size: 1.1875rem; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+dl.numeros-da-cotacao dd .icone { flex: none; color: var(--muted); }
+
+.ja-enviei { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--control-md); padding: var(--space-2) var(--space-4); border: var(--border-width) solid color-mix(in srgb, var(--primary) 20%, transparent); border-radius: var(--radius-md); background: var(--primary-subtle); color: var(--on-primary-subtle); font: inherit; font-weight: var(--weight-semibold); text-align: left; cursor: pointer; }
+.ja-enviei:hover:not(:disabled) { border-color: var(--primary); }
+.ja-enviei:disabled { opacity: 0.6; cursor: progress; }
+.ultima-cotacao .enviar { justify-items: stretch; }
+
+.gerada-por { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--muted); font-size: var(--text-body-sm); }
+.gerada-por .icone { flex: none; margin-top: 0.1em; }
+.nova-cotacao { display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; padding-top: var(--space-4); border-top: var(--border-width) solid var(--border); width: 100%; color: var(--primary-text); font-weight: var(--weight-semibold); text-decoration: none; }
+.nova-cotacao:hover { text-decoration: underline; }
+
+/* Cliente e veículo: cada dado com o seu ícone, em duas colunas. */
+.dados.com-icones { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.dados.com-icones > div { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); }
+.dados.com-icones > div > .icone { grid-row: span 2; margin-top: 2px; color: var(--muted); }
+.dados.com-icones dd { font-weight: var(--weight-semibold); }
+.dados.com-icones dd a { color: var(--primary-text); }
+
+/* Histórico: linha do tempo; o fato mais recente com o ponto cheio. */
+.historico { border-left: 0; padding-left: 0; margin-left: 0; gap: var(--space-5); }
+.historico li { padding-left: var(--space-8); font-weight: var(--weight-semibold); }
+.historico li small { font-weight: var(--weight-regular); }
+.historico li::before { left: 0.25rem; top: 0.3em; width: 0.875rem; height: 0.875rem; border-color: var(--muted); }
+.historico li:first-child::before { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-subtle); }
+.historico li:not(:last-child)::after { content: ""; position: absolute; left: calc(0.25rem + 0.4375rem - 1px); top: calc(0.3em + 0.875rem + 2px); bottom: calc(-1 * var(--space-5) + 2px); width: 2px; background: var(--border); }
+
+/* Cartão estreito: os números em duas colunas. */
+.ultima-cotacao { container-type: inline-size; }
+@container (max-width: 599px) {
+  dl.numeros-da-cotacao { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-4); }
+  dl.numeros-da-cotacao > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 759px) {
+  .topo-negociacao { align-items: stretch; }
+}
