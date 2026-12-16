@@ -514,3 +514,8 @@ fieldset.plano-parte legend + * { clear: both; }
   .botao, .menu nav a, .ficha-funil, .opcoes label, .abas a, .cadastro summary { transition: background-color var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast); }
   .cartao, .plano, .coluna, input, select, textarea { transition: background-color var(--duration-base) var(--ease-in-out), border-color var(--duration-base) var(--ease-in-out), color var(--duration-base) var(--ease-in-out); }
 }
+
+/* Logo da montadora (src/componentes/montadora.tsx): um círculo neutro, o logo na cor do texto. */
+.logo-montadora { --tamanho: 40px; flex: none; display: inline-grid; place-items: center; width: var(--tamanho); height: var(--tamanho); border-radius: 50%; background: var(--surface); border: var(--border-width) solid var(--border); color: var(--foreground); }
+.logo-montadora svg { width: 56%; height: 56%; }
+.logo-montadora.sem-logo span { font-size: calc(var(--tamanho) * 0.32); font-weight: var(--weight-semibold); letter-spacing: 0.02em; color: var(--muted); }
