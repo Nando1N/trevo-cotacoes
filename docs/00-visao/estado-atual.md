@@ -26,8 +26,9 @@ O sistema está **publicado em https://trevo-cotacoes.vercel.app**, completo, te
 | README, manual, vídeo de 43 s e fotos | com preços inventados | [#17](https://github.com/Nando1N/trevo-cotacoes/pull/17) |
 | Cofre, regras para IA, lições e diário | o `CLAUDE.md` carrega as regras | [#19](https://github.com/Nando1N/trevo-cotacoes/pull/19) |
 | Publicação | conferida de fora, sem login, no celular | [#20](https://github.com/Nando1N/trevo-cotacoes/pull/20) |
+| Auditoria de QA | motor, banco, cotação repetida e acessibilidade, com as migrations no banco publicado | [#22](https://github.com/Nando1N/trevo-cotacoes/pull/22) |
 
-**Testes:** 118 de regra, 28 de banco e 11 de tela, todos passando. O GitHub roda lint, tipos, testes e build em cada PR, e todos os 9 PRs passaram.
+**Testes:** 118 de regra, 28 de banco e 11 de tela, todos passando. O GitHub roda lint, tipos, testes e build em cada PR, e todos os 10 PRs passaram.
 
 **Telas:** fotografadas de 320 px a 3440 px de largura, sem rolagem lateral.
 
@@ -35,7 +36,6 @@ O sistema está **publicado em https://trevo-cotacoes.vercel.app**, completo, te
 
 | # | O quê | Quem |
 |---|---|---|
-| 0 | Levar a auditoria de 16/12 para produção: PR do branch `21-auditoria-qa`, `npx supabase db push --remote` com as duas migrations novas e merge | dono do projeto autoriza e roda o `db push` |
 | 1 | Testar o app no celular, como vendedor e como administrador, e aprovar | dono do projeto |
 | 2 | Enviar o formulário de entrega até 17/12, 19h | dono do projeto, com a IA |
 | 3 | Abrir o app antes da avaliação e da entrevista, para o banco não pausar | IA ou dono do projeto |
