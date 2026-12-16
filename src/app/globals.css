@@ -236,6 +236,7 @@ fieldset.plano-parte legend + * { clear: both; }
 .numeros-do-dia > div:first-child { border: 0; padding-left: 0; }
 .numeros-do-dia dt, .numeros-do-dia small { color: var(--cinza); line-height: 1.3; }
 .numeros-do-dia dd { font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.numeros-do-dia dd.detalhe { font-size: 1rem; font-weight: 400; letter-spacing: 0; }
 .fila li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(min-content, 225px); gap: 8px 24px; align-items: center; padding: 15px 0; border-top: 1px solid var(--linha); }
 .fila li:last-child { padding-bottom: 0; }
 .fila a:not(.botao) { font-weight: 600; }
@@ -271,8 +272,8 @@ fieldset.plano-parte legend + * { clear: both; }
 @media (max-width: 480px) {
   .numeros-do-dia { grid-template-columns: 1fr; gap: 12px; }
   .numeros-do-dia > div { grid-template-columns: 1fr auto; align-items: center; border: 0; padding: 0; }
-  .numeros-do-dia dd { font-size: 1.6rem; }
-  .numeros-do-dia small { grid-column: 1; }
+  .numeros-do-dia dd:not(.detalhe) { font-size: 1.6rem; }
+  .numeros-do-dia .detalhe { grid-column: 1; }
 }
 
 /* configuração */
