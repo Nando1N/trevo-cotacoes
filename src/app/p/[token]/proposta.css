@@ -1,45 +1,121 @@
-/* A proposta é um documento: uma folha, com a placa no topo. */
-.proposta { min-height: 100dvh; padding: clamp(0px, 3vw, 56px) clamp(0px, 3vw, 40px); background: #dfe6e3; }
-.folha { width: min(100%, 1020px); margin: 0 auto; background: var(--papel); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px #0d2a2126, 0 18px 50px -20px #0d2a2159; }
-.folha-topo { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; margin: 10px; padding: clamp(18px, 3vw, 34px); border: 2px solid #fff; outline: 10px solid var(--placa); border-radius: 8px; background: var(--placa); color: #fff; }
+/* A proposta é um documento: uma folha, com a placa no topo. Fica sempre clara, como papel. */
+.proposta {
+  color-scheme: light;
+  --placa: #00694b; --placa-escura: #004d38; --placa-clara: #e3f1ec; --asfalto: #1a2220; --cinza: #56635f;
+  --linha: #dce3e0; --fundo: #f2f5f4; --papel: #fff; --alerta: #ffcf33; --alerta-clara: #fff5d1;
+  min-height: 100dvh; padding: clamp(0px, 3vw, 56px) clamp(0px, 3vw, 40px) calc(clamp(0px, 3vw, 56px) + 20px);
+  background: radial-gradient(1200px 500px at 50% -10%, #cfe3dc 0%, transparent 70%), #e4ebe8; color: var(--asfalto);
+}
+.folha { width: min(100%, 1060px); margin: 0 auto; background: var(--papel); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px #0d2a2126, 0 24px 60px -24px #0d2a2166; }
+
+/* Topo: a placa verde com o filete branco. */
+.folha-topo { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; margin: 10px; padding: clamp(18px, 3vw, 34px); border: 2px solid #fff; outline: 10px solid var(--placa); border-radius: 8px; background: linear-gradient(120deg, var(--placa) 0%, #007a57 60%, var(--placa) 100%); color: #fff; }
 .folha-topo dl { position: relative; z-index: 1; display: flex; gap: 28px; }
-.folha-topo dt { font-size: 0.85rem; color: #c4e2d7; }
-.folha-topo dd { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.folha-topo dt { font-size: 0.82rem; color: #c4e2d7; text-transform: uppercase; letter-spacing: 0.06em; }
+.folha-topo dd { font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .folha-simbolo { position: absolute; left: 44%; top: 50%; translate: 0 -50%; opacity: 0.1; pointer-events: none; }
-.folha-parte { padding: clamp(22px, 3.6vw, 42px) clamp(18px, 4.4vw, 52px); display: grid; gap: 20px; }
+
+.folha-parte { padding: clamp(24px, 3.6vw, 44px) clamp(18px, 4.4vw, 52px); display: grid; gap: 22px; }
 .folha-parte + .folha-parte { border-top: 1px solid var(--linha); }
-.vencida { margin: 10px 10px 0; padding: 14px clamp(14px, 4vw, 42px); background: var(--alerta); font-weight: 600; border-radius: 8px; }
-.abertura h1 { max-width: 24ch; overflow-wrap: anywhere; }
-.ficha { display: grid; gap: 16px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
-.ficha dt, .custos dt { font-size: 0.85rem; color: var(--cinza); }
-.ficha dd { font-weight: 600; overflow-wrap: anywhere; }
+.parte-titulo { display: grid; gap: 4px; }
+.parte-titulo h2 { font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem); }
+.parte-titulo p { color: var(--cinza); }
+.icone-exclusivo { color: #b58800; vertical-align: -3px; }
 
-.ofertas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
-.oferta { display: grid; gap: 12px; padding: clamp(18px, 2.4vw, 28px); border: 1px solid var(--linha); border-radius: 12px; min-width: 0; }
-.oferta header { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
-.oferta h2 { font-size: 1.4rem; }
-.oferta h3 { padding-top: 14px; border-top: 1px solid var(--linha); }
+.vencida { display: flex; gap: 12px; align-items: flex-start; margin: 10px 10px 0; padding: 14px clamp(14px, 4vw, 42px); background: var(--alerta); font-weight: 600; border-radius: 8px; }
+.vencida .icone { flex: none; margin-top: 2px; }
+
+/* Abertura: a frase para o cliente e o cartão do veículo lado a lado. */
+.abertura { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(22px, 4vw, 48px); }
+.abertura-texto { display: grid; gap: 14px; }
+.abertura h1 { font-size: clamp(1.7rem, 1.35rem + 1.3vw, 2.5rem); max-width: 22ch; overflow-wrap: anywhere; }
+.abertura-apoio { color: var(--cinza); max-width: 46ch; }
+.selo-prazo { justify-self: start; display: inline-flex; gap: 7px; align-items: center; padding: 5px 12px 5px 10px; border-radius: 99px; background: var(--placa-clara); color: var(--placa-escura); font-weight: 700; font-size: 0.86rem; }
+.selo-prazo.vencido { background: var(--alerta-clara); color: #6b4e00; }
+
+.cartao-veiculo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 14px; align-items: center; padding: clamp(18px, 2.4vw, 26px); border-radius: 14px; background: linear-gradient(160deg, #f6faf8, #eaf3ef); border: 1px solid #d3e4dc; }
+.cartao-veiculo-icone { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: var(--placa); color: #fff; box-shadow: 0 8px 18px -8px #00694bb3; }
+.cartao-veiculo-nome { display: grid; min-width: 0; }
+.cartao-veiculo-nome small { color: var(--cinza); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.74rem; font-weight: 700; }
+.cartao-veiculo-nome b { font-size: 1.08rem; line-height: 1.3; overflow-wrap: anywhere; }
+.ficha { grid-column: 1 / -1; display: grid; gap: 14px 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr)); padding-top: 16px; border-top: 1px dashed #c3d6ce; }
+.ficha dt { display: flex; gap: 6px; align-items: center; font-size: 0.8rem; color: var(--cinza); }
+.ficha dt .icone { color: var(--placa); }
+.ficha dd { font-weight: 700; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+/* Planos: o escolhido ganha a faixa verde em cima. */
+.ofertas { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); align-items: start; }
+.oferta { position: relative; display: grid; gap: 12px; padding: clamp(20px, 2.4vw, 28px); border: 1.5px solid var(--linha); border-radius: 14px; min-width: 0; background: var(--papel); transition: box-shadow 0.2s, translate 0.2s; }
+.oferta:hover { box-shadow: 0 14px 30px -18px #0d2a2159; }
+.oferta header { display: grid; gap: 2px; }
+.oferta h3 { font-size: 1.45rem; }
+.oferta h4 { padding-top: 14px; border-top: 1px solid var(--linha); font-size: 0.95rem; }
 .oferta-descricao { color: var(--cinza); }
-.oferta.escolhida { border: 3px solid var(--placa); }
-.oferta-desconto { font-weight: 600; color: var(--placa); }
-.ofertas.uma .servicos { columns: 2 260px; column-gap: 36px; }
+.oferta.escolhida { border: 2px solid var(--placa); box-shadow: 0 20px 40px -24px #00694b8c; padding-top: 0; overflow: hidden; }
+.oferta-faixa { display: flex; gap: 6px; align-items: center; margin: 0 calc(-1 * clamp(20px, 2.4vw, 28px)) 6px; padding: 9px clamp(20px, 2.4vw, 28px); background: var(--placa); color: #fff; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.02em; }
+.oferta .preco { color: var(--asfalto); }
+.oferta.escolhida .preco { color: var(--placa-escura); }
+.oferta-desconto { justify-self: start; padding: 4px 10px; border-radius: 6px; background: var(--placa-clara); font-weight: 700; color: var(--placa-escura); font-size: 0.9rem; }
+.oferta-adesao { color: var(--cinza); }
 
-.custos { display: grid; gap: 22px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
-.custos > div { display: grid; gap: 2px; align-content: start; }
-.custos dd { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.custos dd.explica { font-size: 0.92rem; font-weight: 400; color: var(--cinza); }
-.contato { grid-template-columns: 1fr auto; align-items: center; background: var(--placa-clara); }
+.oferta .servicos { display: grid; gap: 8px; line-height: 1.35; }
+.oferta .servicos li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; padding: 0; }
+.oferta .servicos li::before { content: none; }
+.oferta .servicos li .icone { margin-top: 2px; color: var(--placa); }
+.oferta .servicos li.exclusivo { font-weight: 600; }
+.oferta .servicos li.exclusivo .icone { color: #b58800; }
+.oferta .servicos li small { color: var(--cinza); font-weight: 500; }
+.ofertas.uma .servicos { display: block; columns: 2 260px; column-gap: 36px; }
+.ofertas.uma .servicos li { margin-bottom: 8px; break-inside: avoid; }
+
+.servicos-mais { display: grid; gap: 8px; }
+.servicos-mais summary { cursor: pointer; justify-self: start; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border-radius: 99px; border: 1.5px solid var(--linha); font-weight: 700; color: var(--placa); }
+.servicos-mais summary::-webkit-details-marker { display: none; }
+.servicos-mais summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; transition: rotate 0.2s; }
+.servicos-mais[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.servicos-mais summary:hover { background: var(--placa-clara); border-color: var(--placa); }
+.servicos-mais .aberto, .servicos-mais[open] .fechado { display: none; }
+.servicos-mais[open] .aberto { display: inline; }
+.servicos-mais[open] summary { order: 2; }
+
+/* Custos: três quadros com ícone. */
+.custos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.custos > div { display: grid; gap: 4px; align-content: start; padding: 18px; border-radius: 12px; background: var(--fundo); }
+.custos dt { display: flex; gap: 10px; align-items: center; font-size: 0.86rem; color: var(--cinza); font-weight: 600; margin-bottom: 4px; }
+.custo-icone { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--papel); color: var(--placa); box-shadow: 0 1px 2px #0d2a2126; flex: none; }
+.custos dd { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.custos dd.explica { font-size: 0.9rem; font-weight: 400; color: var(--cinza); }
+
+/* Quem atende: selo com as iniciais e os botões. */
+.contato { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px 22px; background: linear-gradient(120deg, var(--placa-clara), #f3f9f6); }
+.avatar { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--placa); color: #fff; font-weight: 800; font-size: 1.3rem; letter-spacing: 0.02em; box-shadow: 0 0 0 4px #fff, 0 8px 20px -8px #00694bb3; }
 .contato small { color: var(--cinza); }
 .contato h2 { font-size: 1.5rem; }
-.folha-rodape { padding: 16px clamp(18px, 4.4vw, 52px) 22px; font-size: 0.82rem; color: var(--cinza); }
+.contato .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.folha-rodape { display: flex; gap: 8px; align-items: center; padding: 16px clamp(18px, 4.4vw, 52px) 22px; font-size: 0.82rem; color: var(--cinza); }
+.folha-rodape svg { flex: none; color: var(--placa); }
+
+/* Barra do celular: aparece só em tela estreita, presa embaixo. */
+.barra-contato { display: none; }
+
+@media (max-width: 760px) {
+  .abertura { grid-template-columns: minmax(0, 1fr); }
+  .contato { grid-template-columns: auto minmax(0, 1fr); }
+  .contato .acoes { grid-column: 1 / -1; }
+  .contato .botao { flex: 1 1 200px; }
+}
 
 @media (max-width: 700px) {
-  .proposta { background: var(--papel); }
+  .proposta { background: var(--papel); padding-bottom: 92px; }
   .folha { border-radius: 0; box-shadow: none; }
   .folha-topo { margin: 8px; outline-width: 8px; }
   .folha-topo dl { width: 100%; justify-content: space-between; padding-top: 14px; border-top: 1px solid #ffffff40; }
-  .contato { grid-template-columns: minmax(0, 1fr); }
-  .contato .botao { width: 100%; }
+  .barra-contato { position: fixed; z-index: 20; inset: auto 0 0; display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #ffffffeb; backdrop-filter: blur(10px); border-top: 1px solid var(--linha); box-shadow: 0 -10px 30px -18px #0d2a2180; }
+  .barra-contato > div { display: grid; min-width: 0; }
+  .barra-contato small { color: var(--cinza); font-size: 0.78rem; }
+  .barra-contato b { font-size: 1.2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .barra-contato b small { font-weight: 500; }
+  .barra-contato .botao { flex: none; }
 }
 
 @media print {
@@ -48,17 +124,23 @@
   body, .proposta { background: #fff; }
   .proposta { padding: 0; min-height: 0; }
   .folha { width: 100%; box-shadow: none; border-radius: 0; overflow: visible; }
-  .folha-topo, .contato, .etiqueta, .vencida, .servicos li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .folha-topo, .contato, .vencida, .oferta-faixa, .cartao-veiculo, .cartao-veiculo-icone, .avatar, .custos > div, .selo-prazo, .oferta-desconto { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .folha-topo { padding: 12px 20px; }
-  .folha-parte { padding: 11px 18px; gap: 8px; }
-  .abertura h1 { max-width: none; font-size: 1.7rem; }
+  .folha-parte { padding: 9px 18px; gap: 6px; }
+  .abertura { grid-template-columns: 1.1fr 1fr; }
+  .abertura h1 { max-width: none; font-size: 1.9rem; }
   .ficha { gap: 8px 20px; }
   .custos { grid-template-columns: repeat(3, 1fr); }
-  .servicos { gap: 3px; line-height: 1.28; }
+  .oferta .servicos { gap: 1px; line-height: 1.22; }
+  .servicos-mais summary { display: none; }
   .folha-rodape { padding: 8px 18px 0; }
   .ofertas { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .oferta { padding: 11px 14px; gap: 5px; }
-  .oferta h3 { padding-top: 7px; }
-  .oferta, .custos, .contato, .ficha { break-inside: avoid; }
-  .nao-imprime { display: none; }
+  .oferta { padding: 11px 14px; gap: 5px; box-shadow: none; }
+  .oferta.escolhida { padding-top: 0; }
+  .oferta h4 { padding-top: 7px; }
+  .ficha { grid-template-columns: repeat(2, 1fr); }
+  .custos, .contato, .ficha, .oferta header, .servicos li { break-inside: avoid; }
+  .parte-titulo, .oferta-faixa, .oferta h4 { break-after: avoid; }
+  .oferta { break-inside: auto; }
+  .nao-imprime, .barra-contato { display: none !important; }
 }

@@ -102,6 +102,21 @@ export function trechosQueBatem(texto: string, busca: string): [number, number][
   return trechos.sort((a, b) => a[0] - b[0]);
 }
 
+/** Dias de uma data AAAA-MM-DD até outra, sem passar por fuso. */
+export function diasEntre(de: string, ate: string) {
+  const utc = (d: string) => Date.UTC(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10)));
+  return Math.round((utc(ate) - utc(de)) / 86_400_000);
+}
+
+/** As iniciais do nome, para o selo de quem atende: "Rafael Nogueira" → "RN". */
+export const iniciais = (nome: string) =>
+  nome
+    .split(/\s+/)
+    .filter(Boolean)
+    .filter((_, i, todas) => i === 0 || i === todas.length - 1)
+    .map((p) => p[0].toUpperCase())
+    .join("");
+
 export const numeroDaCotacao = (n: number) => String(n).padStart(6, "0");
 
 export const percentual = (bps: number) => `${(bps / 100).toLocaleString("pt-BR")}%`;
