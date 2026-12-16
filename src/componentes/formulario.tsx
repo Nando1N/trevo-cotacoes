@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useId, useRef, useState, ty
 import Link from "next/link";
 import { Icone, type NomeDoIcone } from "@/ds/icone";
 import { centavosDe, mascaraDinheiro } from "@/formato";
+import "@/estilos/telas/campos.css";
 
 /** O que a ação do servidor responde. `campo` é o name do campo errado: a tela marca e leva o cursor até ele. */
 export type Retorno = { erro?: string; ok?: string; campo?: string } | null;
