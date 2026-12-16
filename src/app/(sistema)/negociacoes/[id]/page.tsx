@@ -7,6 +7,7 @@ import { exigirPerfil } from "@/banco/sessao";
 import type { Tables } from "@/banco/tipos";
 import { EnviarProposta } from "@/componentes/enviar-proposta";
 import { MudarEtapa } from "@/componentes/mudar-etapa";
+import { TopoDoCartao } from "@/componentes/topo-do-cartao";
 import { Trilha } from "@/ds/estrutura";
 import { Icone, type NomeDoIcone } from "@/ds/icone";
 import { planoEscolhido, type Retrato } from "@/cotacao/retrato";
@@ -152,19 +153,6 @@ export default async function Negociacao({ params }: { params: Promise<{ id: str
         </div>
       </div>
     </>
-  );
-}
-
-/** Topo de um cartão: ícone num quadrado verde-claro, título e, à direita, uma ação. */
-function TopoDoCartao({ icone, titulo, children }: { icone: NomeDoIcone; titulo: string; children?: ReactNode }) {
-  return (
-    <div className="topo-do-cartao">
-      <span className="icone-do-cartao">
-        <Icone nome={icone} tamanho={20} />
-      </span>
-      <h2>{titulo}</h2>
-      {children && <div className="acao-do-cartao">{children}</div>}
-    </div>
   );
 }
 

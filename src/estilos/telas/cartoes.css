@@ -1,0 +1,7 @@
+/* Topo de cartão com ícone (componentes/topo-do-cartao.tsx). */
+.topo-do-cartao { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.titulo-do-cartao { flex: 1; min-width: min(100%, 12rem); display: grid; gap: 2px; }
+.titulo-do-cartao :is(h2, h3) { font-size: var(--text-h3); line-height: var(--text-h3-lh); overflow-wrap: anywhere; }
+.titulo-do-cartao p { color: var(--muted); font-size: var(--text-body-sm); }
+.icone-do-cartao { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-md); background: var(--primary-subtle); color: var(--on-primary-subtle); }
+.acao-do-cartao { flex: none; display: flex; align-items: center; gap: var(--space-2); }
