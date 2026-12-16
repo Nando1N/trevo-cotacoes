@@ -1,3 +1,9 @@
+---
+tags: [projeto]
+status: vivo
+atualizado: 2026-12-16
+---
+
 # Histórico
 
 Cada entrega começou por uma issue e entrou por um PR com o que muda para quem usa.

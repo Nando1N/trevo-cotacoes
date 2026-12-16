@@ -1,3 +1,9 @@
+---
+tags: [regra]
+status: decidido
+atualizado: 2026-12-16
+---
+
 # Qual tabela vale (R1 a R4)
 
 A regional sai do estado onde o veículo **circula**, e não de onde o cliente mora. Sem estado, só cota a base que atende uma regional só. A base precisa atender a regional.

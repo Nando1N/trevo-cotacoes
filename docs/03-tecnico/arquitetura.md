@@ -1,3 +1,9 @@
+---
+tags: [tecnico]
+status: decidido
+atualizado: 2026-12-16
+---
+
 # Arquitetura
 
 Next.js 16 com TypeScript, Supabase (Postgres, login e permissões) e CSS puro. Nenhuma biblioteca de interface.

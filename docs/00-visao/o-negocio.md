@@ -1,3 +1,9 @@
+---
+tags: [visao, negocio]
+status: decidido
+atualizado: 2026-12-16
+---
+
 # O negócio
 
 A Trevo é uma marca fictícia de **proteção veicular**. O associado paga uma mensalidade e conta com a proteção se bater, for roubado ou precisar de guincho. Quem vende precisa responder três perguntas do cliente: quanto é por mês, o que está incluído e quanto sai do meu bolso se acontecer alguma coisa.
@@ -40,4 +46,4 @@ stateDiagram-v2
 
 Gerar e enviar andam o funil sozinhos. O resto é decisão de quem vende, e qualquer etapa pode ser corrigida.
 
-Continue em [as 26 regras](../regras/regras.md) ou em [produto](produto.md).
+Continue em [as 26 regras](../02-regras-de-negocio/regras.md) ou em [produto](../01-produto/produto.md).

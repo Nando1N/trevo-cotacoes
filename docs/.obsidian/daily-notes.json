@@ -1,0 +1,5 @@
+{
+  "folder": "06-diario",
+  "format": "YYYY-MM/YYYY-MM-DD",
+  "template": "_templates/diario"
+}

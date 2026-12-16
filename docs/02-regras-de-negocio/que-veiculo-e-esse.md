@@ -1,3 +1,9 @@
+---
+tags: [regra]
+status: decidido
+atualizado: 2026-12-16
+---
+
 # Que veículo é esse (R5 a R9)
 
 Marca e modelo são comparados sem acento, sem maiúscula e sem pontuação. Dentro da marca:

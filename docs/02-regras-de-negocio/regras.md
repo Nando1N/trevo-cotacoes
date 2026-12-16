@@ -1,3 +1,9 @@
+---
+tags: [regra, moc]
+status: decidido
+atualizado: 2026-12-16
+---
+
 # As 26 regras
 
 O cálculo mora em [`src/motor`](../../src/motor), sem banco, tela ou relógio: entra o pedido e a configuração, sai um resultado. Aqui as regras estão agrupadas pela pergunta que respondem. Os testes citam o número de cada regra, em [`regras.test.ts`](../../src/motor/regras.test.ts).

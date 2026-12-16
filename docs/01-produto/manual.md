@@ -1,3 +1,9 @@
+---
+tags: [produto, manual]
+status: vivo
+atualizado: 2026-12-16
+---
+
 # Manual de como cotar
 
 Para quem vende. Do cliente à proposta, em cinco passos. Os preços das imagens são inventados.
@@ -6,7 +12,7 @@ Para quem vende. Do cliente à proposta, em cinco passos. Os preços das imagens
 
 Use o e-mail e a senha que o administrador passou. O **Início** mostra quem precisa de você agora, do mais urgente ao menos urgente.
 
-![Início com a lista do que fazer agora](imagens/telas/inicio.webp)
+![Início com a lista do que fazer agora](../imagens/telas/inicio.webp)
 
 ## 2. Cadastre o cliente e o veículo
 
@@ -18,7 +24,7 @@ Clique em **Nova negociação**.
 4. Escolha o ano. O valor FIPE vem sozinho.
 5. Escolha o estado onde o veículo **circula**. É ele que define o preço.
 
-![Nova negociação preenchida](imagens/telas/nova-negociacao.webp)
+![Nova negociação preenchida](../imagens/telas/nova-negociacao.webp)
 
 > **A busca FIPE não respondeu?** Digite ano e valor à mão. O preço sai do mesmo jeito.
 
@@ -31,7 +37,7 @@ Os planos aparecem lado a lado. Em negrito, o que muda de um para outro.
 - **Cupom** de 5, 10 ou 15% desconta só da mensalidade.
 - **Combinar outro valor** muda a adesão.
 
-![Planos lado a lado com cupom de 5%](imagens/telas/cotacao.webp)
+![Planos lado a lado com cupom de 5%](../imagens/telas/cotacao.webp)
 
 Confira o resumo à direita e clique em **Gerar cotação**. Depois de gerada, ela não muda. Para outro valor, gere uma nova.
 
@@ -39,11 +45,11 @@ Confira o resumo à direita e clique em **Gerar cotação**. Depois de gerada, e
 
 **Enviar no WhatsApp** abre a conversa com a mensagem e o link prontos. Você lê e envia. Se mandou de outra forma, clique em **Já enviei de outro jeito**.
 
-![Cotação pronta para enviar](imagens/telas/enviar.webp)
+![Cotação pronta para enviar](../imagens/telas/enviar.webp)
 
 O cliente abre o link sem login e pode salvar em PDF.
 
-<img src="imagens/telas/proposta-celular.webp" alt="Proposta no celular do cliente" width="300">
+<img src="../imagens/telas/proposta-celular.webp" alt="Proposta no celular do cliente" width="300">
 
 ## 5. Acompanhe
 
@@ -53,7 +59,7 @@ O cliente abre o link sem login e pode salvar em PDF.
 
 No **Funil**, arraste o cartão ou troque a etapa nele. Se a venda não saiu, marque **Perdida** e escreva o motivo.
 
-![Funil](imagens/telas/funil.webp)
+![Funil](../imagens/telas/funil.webp)
 
 ## Quando não aparece preço
 
@@ -74,7 +80,7 @@ No **Funil**, arraste o cartão ou troque a etapa nele. Se a venda não saiu, ma
 
 A tabela atual vale até a véspera. As cotações antigas ficam como estão.
 
-![Tabelas por regional](imagens/telas/tabelas.webp)
+![Tabelas por regional](../imagens/telas/tabelas.webp)
 
 ### Mudar o que um plano inclui
 
@@ -88,4 +94,4 @@ A tabela atual vale até a véspera. As cotações antigas ficam como estão.
 
 **Configuração > Conferência** recalcula os dez casos oficiais com as tabelas do momento. Depois de um reajuste é esperado que deixem de bater: eles foram escritos para os preços recebidos.
 
-![Conferência dos casos oficiais](imagens/telas/conferencia.webp)
+![Conferência dos casos oficiais](../imagens/telas/conferencia.webp)

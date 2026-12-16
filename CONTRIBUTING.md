@@ -7,4 +7,4 @@
 
 Antes de pedir revisão: `npm run lint`, `npm run tipos` e `npm test`. Mudou o banco? `npm run test:banco`. Mudou tela? `npm run test:telas` e uma olhada em 320 px.
 
-Mudou uma regra de preço? O teste dela e [docs/regras/regras.md](docs/regras/regras.md) vão no mesmo PR.
+Mudou uma regra de preço? O teste dela e [docs/regras/regras.md](docs/02-regras-de-negocio/regras.md) vão no mesmo PR.

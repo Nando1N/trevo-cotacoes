@@ -1,3 +1,9 @@
+---
+tags: [regra]
+status: decidido
+atualizado: 2026-12-16
+---
+
 # Quanto custa (R14 a R17)
 
 A adesão é a da faixa ou, se vazia, a padrão da tabela. Adesão **zero** é zero, e não vazia. A participação é a mesma em todos os planos. O rastreador só informa.

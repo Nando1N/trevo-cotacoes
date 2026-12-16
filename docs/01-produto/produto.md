@@ -1,3 +1,9 @@
+---
+tags: [produto]
+status: decidido
+atualizado: 2026-12-16
+---
+
 # Produto
 
 O que orientou as telas: **o vendedor está com o cliente esperando**. Cada tela responde o que ele precisa fazer em seguida.

@@ -5,38 +5,52 @@
   "nodeSizeMultiplier": 1.4,
   "colorGroups": [
     {
-      "query": "path:regras",
-      "color": {
-        "a": 1,
-        "rgb": 43128
-      }
-    },
-    {
-      "query": "path:negocio",
+      "query": "path:00-visao",
       "color": {
         "a": 1,
         "rgb": 16764723
       }
     },
     {
-      "query": "path:tecnico",
+      "query": "path:01-produto",
+      "color": {
+        "a": 1,
+        "rgb": 16752451
+      }
+    },
+    {
+      "query": "path:02-regras-de-negocio",
+      "color": {
+        "a": 1,
+        "rgb": 43128
+      }
+    },
+    {
+      "query": "path:03-tecnico",
       "color": {
         "a": 1,
         "rgb": 5017087
       }
     },
     {
-      "query": "path:projeto",
+      "query": "path:04-padroes",
+      "color": {
+        "a": 1,
+        "rgb": 15033434
+      }
+    },
+    {
+      "query": "path:05-projeto",
       "color": {
         "a": 1,
         "rgb": 11566335
       }
     },
     {
-      "query": "path:privado",
+      "query": "path:06-diario",
       "color": {
         "a": 1,
-        "rgb": 15033434
+        "rgb": 9083541
       }
     }
   ]

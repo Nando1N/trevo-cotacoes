@@ -1,3 +1,9 @@
+---
+tags: [projeto, ia]
+status: vivo
+atualizado: 2026-12-16
+---
+
 # Uso de IA
 
 O teste pede que o sistema seja construído com IA. Esta página conta como foi, sem enfeite.
@@ -31,6 +37,10 @@ O teste pede que o sistema seja construído com IA. Esta página conta como foi,
 - **O PDF saía em duas páginas.** Só apareceu ao gerar o arquivo de verdade.
 - **Um teste de permissão falhou por culpa do próprio teste**, que repetia o celular do cliente em outro campo. O sistema estava certo, e o dado do teste foi corrigido.
 - **Desligar o cadastro público desligou também o login por e-mail** no ambiente local. Corrigido na configuração.
+
+## A memória entre sessões
+
+Uma IA não lembra da conversa anterior. Por isso o projeto lembra por ela: as regras, as lições e o diário ficam no cofre, e o `CLAUDE.md` os carrega no começo de cada sessão. No fim de cada uma, o diário e o [estado atual](../00-visao/estado-atual.md) são atualizados.
 
 ## Para continuar com IA
 

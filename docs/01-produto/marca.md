@@ -1,3 +1,9 @@
+---
+tags: [produto, marca]
+status: decidido
+atualizado: 2026-12-16
+---
+
 # A marca
 
 **Trevo Proteção Veicular.** O símbolo é um trevo rodoviário visto de cima: cada alça sai de uma via e volta na outra. Também é o trevo da sorte.

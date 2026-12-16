@@ -110,7 +110,7 @@
       "width": 320,
       "height": 520,
       "type": "file",
-      "file": "regras/qual-tabela-vale.md"
+      "file": "02-regras-de-negocio/qual-tabela-vale.md"
     },
     {
       "id": "r1",
@@ -119,7 +119,7 @@
       "width": 320,
       "height": 520,
       "type": "file",
-      "file": "regras/que-veiculo-e-esse.md"
+      "file": "02-regras-de-negocio/que-veiculo-e-esse.md"
     },
     {
       "id": "r2",
@@ -128,7 +128,7 @@
       "width": 320,
       "height": 520,
       "type": "file",
-      "file": "regras/em-que-faixa-cai.md"
+      "file": "02-regras-de-negocio/em-que-faixa-cai.md"
     },
     {
       "id": "r3",
@@ -137,7 +137,7 @@
       "width": 320,
       "height": 520,
       "type": "file",
-      "file": "regras/quanto-custa.md"
+      "file": "02-regras-de-negocio/quanto-custa.md"
     },
     {
       "id": "r4",
@@ -146,7 +146,7 @@
       "width": 320,
       "height": 520,
       "type": "file",
-      "file": "regras/o-que-esta-incluido.md"
+      "file": "02-regras-de-negocio/o-que-esta-incluido.md"
     },
     {
       "id": "r5",
@@ -155,7 +155,7 @@
       "width": 320,
       "height": 520,
       "type": "file",
-      "file": "regras/o-que-da-para-negociar.md"
+      "file": "02-regras-de-negocio/o-que-da-para-negociar.md"
     },
     {
       "id": "r6",
@@ -164,7 +164,7 @@
       "width": 320,
       "height": 520,
       "type": "file",
-      "file": "regras/o-que-fica-gravado.md"
+      "file": "02-regras-de-negocio/o-que-fica-gravado.md"
     },
     {
       "id": "b0",
@@ -173,7 +173,7 @@
       "width": 440,
       "height": 420,
       "type": "file",
-      "file": "tecnico/arquitetura.md"
+      "file": "03-tecnico/arquitetura.md"
     },
     {
       "id": "b1",
@@ -182,7 +182,7 @@
       "width": 440,
       "height": 420,
       "type": "file",
-      "file": "tecnico/banco.md"
+      "file": "03-tecnico/banco.md"
     },
     {
       "id": "b2",
@@ -191,7 +191,7 @@
       "width": 440,
       "height": 420,
       "type": "file",
-      "file": "tecnico/seguranca.md"
+      "file": "03-tecnico/seguranca.md"
     },
     {
       "id": "b3",
@@ -200,7 +200,7 @@
       "width": 440,
       "height": 420,
       "type": "file",
-      "file": "projeto/decisoes.md"
+      "file": "05-projeto/decisoes.md"
     },
     {
       "id": "b4",
@@ -209,7 +209,7 @@
       "width": 440,
       "height": 420,
       "type": "file",
-      "file": "projeto/uso-de-ia.md"
+      "file": "05-projeto/uso-de-ia.md"
     }
   ],
   "edges": [

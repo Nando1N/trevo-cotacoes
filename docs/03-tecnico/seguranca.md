@@ -1,3 +1,9 @@
+---
+tags: [tecnico, seguranca]
+status: decidido
+atualizado: 2026-12-16
+---
+
 # Segurança
 
 ## Quem pode o quê
