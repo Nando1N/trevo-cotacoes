@@ -53,7 +53,8 @@ export const mascaraAno = (texto: string) => soDigitos(texto).slice(0, 4);
 /** Só o que um valor em reais pode ter: números, ponto e vírgula. */
 export const mascaraDinheiro = (texto: string) => texto.replace(/[^\d.,]/g, "");
 
-const semAcento = (texto: string) =>
+/** Minúsculo, sem acento e com um espaço só entre as palavras: "São  Paulo" vira "sao paulo". */
+export const semAcento = (texto: string) =>
   texto
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -63,7 +64,7 @@ const semAcento = (texto: string) =>
 
 /** Texto sem acento, minúsculo, letra por letra: a posição de cada letra é a mesma do original. */
 const plano = (texto: string) => [...texto].map((c) => semAcento(c) || c).join("").toLowerCase();
-const palavrasDa = (busca: string) => semAcento(busca).split(" ").filter(Boolean);
+export const palavrasDa = (busca: string) => semAcento(busca).split(" ").filter(Boolean);
 
 /**
  * As opções que batem com o que foi digitado, sem olhar acento nem maiúscula.
