@@ -10,7 +10,7 @@ atualizado: 2026-12-16
 
 ## Em uma frase
 
-O sistema está **publicado em https://trevo-cotacoes.vercel.app**, completo, testado e documentado. Falta o dono do projeto testar, aprovar e enviar a entrega.
+O sistema está **publicado em https://trevo-cotacoes.vercel.app** e foi **entregue em 16/12/2026, às 17:37**, um dia antes do prazo. Agora é esperar a análise (18/12) e preparar a entrevista (21/12).
 
 ## Pronto
 
@@ -41,10 +41,9 @@ O sistema está **publicado em https://trevo-cotacoes.vercel.app**, completo, te
 
 | # | O quê | Quem |
 |---|---|---|
-| 1 | Testar o app no celular, como vendedor e como administrador, e aprovar | dono do projeto |
-| 2 | Enviar o formulário de entrega até 17/12, 19h | dono do projeto, com a IA |
-| 3 | Abrir o app antes da avaliação e da entrevista, para o banco não pausar | IA ou dono do projeto |
-| 4 | Olhar o redesenho na `main`: Design System 1.0 ([#35](https://github.com/Nando1N/trevo-cotacoes/pull/35)), todas as telas ([#37](https://github.com/Nando1N/trevo-cotacoes/pull/37)), proposta e funil ([#39](https://github.com/Nando1N/trevo-cotacoes/pull/39)) e as telas de negociação, cotações e cadastros (`38-telas`, [auditoria das telas](../01-produto/auditoria-telas.md)) | dono do projeto |
+| 1 | Abrir o app antes da análise (18/12) e da entrevista (21/12), para o banco não pausar | IA ou dono do projeto |
+| 2 | Preparar a entrevista presencial de 21/12 | dono do projeto, com a IA |
+| 3 | Se precisar corrigir algo, "Mudar a entrega" na página do teste aceita até 17/12, 19h | dono do projeto |
 
 ## Riscos
 
