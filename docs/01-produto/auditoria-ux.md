@@ -6,7 +6,7 @@ atualizado: 2026-12-16
 
 # Redesenho e auditoria de experiência (16/12/2026)
 
-O redesenho aplicou o [Design System 1.0](../04-padroes/design-system.md) em todas as telas, na branch `36-redesenho`. Nenhuma regra comercial, cálculo, permissão, dado ou fluxo mudou: o motor, o banco, as migrações e as ações do servidor não foram tocados. A [auditoria visual](auditoria-visual.md) é a base do que foi corrigido.
+O redesenho aplicou o [Design System 1.0](../04-padroes/design-system.md) em todas as telas, na branch `36-redesenho` ([#37](https://github.com/Nando1N/trevo-cotacoes/pull/37)). Depois vieram duas branches empilhadas, só locais até o dono do projeto autorizar: `38-proposta` (proposta nova, web e PDF) e `39-funil` (funil refinado e auditoria com o axe). Nenhuma regra comercial, cálculo, permissão, dado ou fluxo mudou: o motor, o banco, as migrações e as ações do servidor não foram tocados. A [auditoria visual](auditoria-visual.md) é a base do que foi corrigido.
 
 ## Como foi conferido
 
@@ -14,8 +14,10 @@ O redesenho aplicou o [Design System 1.0](../04-padroes/design-system.md) em tod
 - **Larguras:** 360, 390, 430, 768, 1024, 1280 e 1440 px, nos dois temas. Para cada combinação, um script conferiu se havia rolagem lateral e erro de página, e tirou uma foto da página inteira.
 - **Resultado:** nenhuma rolagem lateral e nenhum erro de página em nenhuma combinação.
 - **Menu:** medido a 1024, 1440 e 2560 px na largura mínima e na máxima. Nenhum texto passa da borda.
-- **PDF da proposta:** proposta com 2 planos e 21 serviços em A4. Tudo cabe numa página: o carro, os dois planos, os custos e o contato.
-- **Testes:** 229 de regra, 28 de banco e 26 de tela passando, além de lint, tipos e build.
+- **PDF da proposta:** na `36-redesenho`, 2 planos e 21 serviços em A4, em duas páginas (carro e planos; custos e contato). Na `38-proposta`, a proposta nova sai em 2 páginas A4, com o cabeçalho da tabela de serviços repetido e nada cortado.
+- **Acessibilidade automática:** `@axe-core/playwright` 4.14.1, dentro dos testes de tela (`telas/acessibilidade.spec.ts`). Regras WCAG 2.1 A e AA, nas 22 rotas, nos dois temas, a 390 e 1440 px: **nenhuma violação**. A outra sessão de QA rodou o axe antes, em 9 telas da `36-redesenho`, com o mesmo resultado.
+- **Olhar humano:** as 22 rotas fotografadas a 360 px nos dois temas e conferidas uma a uma: nada cortado, nada saindo da tela, contraste legível.
+- **Testes na `39-funil` (16/12):** 238 de regra, 28 de banco e 32 de tela passando, além de lint, tipos e build.
 
 ## Cobertura por rota
 
@@ -44,9 +46,9 @@ O redesenho aplicou o [Design System 1.0](../04-padroes/design-system.md) em tod
 | `/configuracao/design-system` | ok | ok | ok | teste de tela |
 | `/p/[token]` proposta | ok | claro de propósito | ok | teste de tela, PDF conferido |
 | proposta que não existe | ok | claro de propósito | ok | abre sem erro |
-| página que não existe | ok | ok | ok | abre sem erro |
+| página que não existe | ok | claro, fora da área com tema | ok | abre sem erro |
 
-Nas telas de negociação e de configuração com "abre sem erro", o redesenho mudou só o CSS, e não o JSX. As páginas de erro e de "não existe" ganharam a marca e um caminho de volta.
+Todas as 22 rotas passam pelo axe. Nas telas de negociação e de configuração com "abre sem erro", o redesenho mudou só o CSS, e não o JSX. As páginas de erro e de "não existe" ganharam a marca e um caminho de volta.
 
 ## O que já foi feito (essenciais)
 
@@ -58,9 +60,30 @@ Nas telas de negociação e de configuração com "abre sem erro", o redesenho m
 | E4 | Página de erro sem saída | a pessoa fica presa | botões "Tentar de novo" e "Ir para o início" | nenhum |
 | E5 | Proposta do cliente com efeitos (brilho, desfoque) | parecia peça de marketing, pesada no celular | papel limpo nos tokens, mesma estrutura e mesma impressão | conferido no PDF |
 
+| E6 | A proposta não seguia a direção nova: era a proposta antiga com cores novas | não parecia uma proposta comercial de verdade | capa verde com a logo e a da montadora, veículo completo, cartões dos planos, todos os serviços comparados, valores e condições, consultor e rodapé (`38-proposta`) | só tela: os valores vêm prontos do retrato da cotação |
+| E7 | Cartões do funil com alturas diferentes, sem logo e sem ações | o funil parecia desalinhado, e abrir ou cotar pedia vários cliques | cartões da mesma altura, logo da montadora, menu de ações, selo do próximo passo, aviso de onde o cartão cai ao arrastar, rolagem dentro da coluna (`39-funil`) | a consulta do funil passou a trazer ano e placa, que já existiam na tabela |
+
+## Proposta comercial (`38-proposta`)
+
+- **Segue a direção nova?** Na `36-redesenho`, não: só cabia em A4. Por isso foi refeita na `38-proposta`.
+- **Estrutura:** capa (logo do Trevo, número, validade, prazo, título com o nome do cliente e o carro), seu veículo (logo da montadora, ano, placa quando há, FIPE, onde circula), planos, serviços e coberturas (o que muda entre os planos e o que todos têm), valores e condições, consultor com WhatsApp e PDF, rodapé.
+- **Componentes novos:** `LogoDaMontadora` (`src/componentes/montadora.tsx`, com o pacote `simple-icons`, CC0) e `compararServicos` (`src/cotacao/servicos.ts`, com 7 testes). Reaproveitados: marca, ícones, botões e a barra de contato do celular.
+- **Sem foto de carro, de propósito:** o briefing proíbe imagem genérica e o sistema não guarda foto do veículo.
+- **Limites:** logo só para as montadoras que o `simple-icons` tem; as outras mostram as iniciais. Os serviços não têm categoria no banco, então aparecem na ordem da proposta.
+
+## Funil (`39-funil`)
+
+- Cartão com a mesma estrutura e a mesma altura em todas as colunas: logo e marca, cliente, ano e modelo, mensalidade, selo do próximo passo e responsável.
+- Coluna com nome, contagem e uma cor discreta por etapa. No computador, a coluna rola por dentro.
+- Mantido: arrastar, o seletor de etapa pelo teclado, o clique que abre a negociação, a busca (agora também pela placa) e o motivo da perda.
+- Novo: menu de ações no cartão (abrir, cotar, editar) e, ao arrastar, o aviso "Soltar em …" na coluna de destino.
+- Responsivo: 5 colunas no computador, uma etapa por vez com abas até 1180 px.
+
 ## Proposto, sem implementar
 
 Estas mudanças alteram o comportamento de dados ou de consulta, mesmo sem mexer em regra. Pelo briefing, ficam documentadas para decisão.
+
+Nada desta lista foi implementado. Cada item espera a aprovação do dono do projeto.
 
 ### Alta prioridade
 
@@ -82,6 +105,8 @@ Estas mudanças alteram o comportamento de dados ou de consulta, mesmo sem mexer
 
 - Densidade compacta como preferência, no mesmo cookie do menu.
 - Atalhos para as ações mais comuns da negociação (cotar, enviar).
+- Categoria dos serviços no banco, para a proposta agrupar assistência, cobertura e benefício.
+- Foto do veículo, se a operação tiver uma fonte própria e autorizada.
 - Relatórios por vendedor e por regional, que já estão [fora do escopo](../05-projeto/decisoes.md#o-que-ficou-de-fora).
 
 ## O que já existia e foi mantido
@@ -89,9 +114,12 @@ Estas mudanças alteram o comportamento de dados ou de consulta, mesmo sem mexer
 - **Funil:** arrastar o cartão muda a etapa, e o seletor no cartão faz o mesmo pelo teclado. A regra de etapa não mudou.
 - **Formulários:** máscaras, campos obrigatórios e retorno de gravação do [#26](https://github.com/Nando1N/trevo-cotacoes/pull/26).
 - **Atalhos:** `?` abre a lista, `/` vai para a busca, e agora `[` recolhe o menu.
+- **Página que não existe:** fica clara também no tema escuro, como o login, porque mora fora da área do sistema. Não é defeito, mas pode ganhar o tema depois.
 
-## Pendências
+## Pendências e limitações para conferir à mão
 
-- **Acessibilidade automática (axe):** não está instalada no projeto. O contraste é conferido pelos testes de tokens e o teclado pelos testes de tela. Rodar o axe precisa de autorização para instalar o pacote.
-- **Telas com "abre sem erro":** um teste de tela para o detalhe e a edição da negociação, regionais, bases, serviços e planos.
-- **Celular de verdade:** as larguras foram simuladas no Chrome. Falta abrir num aparelho.
+- **Celular de verdade:** as larguras foram simuladas no Chrome. Falta abrir num aparelho, como vendedor e como administrador.
+- **Leitor de tela:** o axe confere nomes e papéis, mas não a experiência de ouvir a tela. Falta passar o NVDA ou o TalkBack no funil e na proposta.
+- **Proposta com placa e montadora sem logo:** o banco local não tem esses casos. O nome da marca tem teste de unidade, mas falta ver na tela.
+- **Telas com "abre sem erro":** falta um teste de tela para o detalhe e a edição da negociação, regionais, bases, serviços e planos.
+- **Dependências novas:** `simple-icons` (CC0, roda na tela) e `@axe-core/playwright` (MPL-2.0, só nos testes). Instaladas com a autorização do dono do projeto, mas ainda não publicadas.
