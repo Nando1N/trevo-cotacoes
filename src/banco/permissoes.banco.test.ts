@@ -92,6 +92,23 @@ describe("sem login", () => {
   });
   it("não chama o motor", async () =>
     expect((await anonimo.rpc("dados_do_motor", { p_marca: "FIAT" })).error?.code).toBe("42501"));
+  // A recusa tem de vir da função, e não só da tabela: uma função que roda como dono passa por cima do RLS.
+  const algum = "00000000-0000-0000-0000-000000000000";
+  it.each([
+    ["dados_do_motor", { p_marca: "FIAT" }],
+    ["gravar_cotacao", { p_negociacao: algum, p_autor: algum, p_status: "ok", p_data: "2026-12-14", p_valida_ate: "2026-12-21", p_retrato: {} }],
+    ["marcar_proposta_enviada", { p_cotacao: algum }],
+    ["salvar_regional", { p_id: "x", p_nome: "x", p_ufs: [] }],
+    ["salvar_base", { p_id: "x", p_nome: "x", p_publico: "interno", p_regionais: [] }],
+    ["salvar_composicao", { p_plano: "x", p_regional: "x", p_atende: false, p_servicos: [], p_adicionais: [] }],
+    ["salvar_faixas", { p_tabela: "x", p_categoria: "x", p_faixas: [] }],
+    ["duplicar_tabela", { p_origem: "x", p_id: "y", p_nome: "y", p_vigente_de: "2030-01-01" }],
+    ["salvar_adicional", { p_id: "x", p_nome: "x", p_preco_centavos: 0, p_conflita_com: [] }],
+  ])("não executa %s", async (funcao, args) => {
+    const { error } = await anonimo.rpc(funcao as never, args as never);
+    expect(error?.code).toBe("42501");
+    expect(error?.message).toMatch(/function/);
+  });
 });
 
 describe("vendedor", () => {
@@ -114,6 +131,16 @@ describe("vendedor", () => {
     const c = await novaCotacao();
     const fraude = { negociacao_id: c.negociacao, status: "ok", criada_por: idVendedor, data_da_cotacao: "2026-12-14", retrato: {} };
     expect((await vendedor.from("cotacoes").insert(fraude)).error?.code).toBe("42501");
+    // Nem pela função que o servidor usa depois de calcular.
+    const pelaFuncao = await vendedor.rpc("gravar_cotacao", {
+      p_negociacao: c.negociacao,
+      p_autor: idVendedor,
+      p_status: "ok",
+      p_data: "2026-12-14",
+      p_valida_ate: "2026-12-21",
+      p_retrato: retrato,
+    });
+    expect(pelaFuncao.error?.code).toBe("42501");
   });
   it("não vê nem mexe na negociação do colega", async () => {
     const c = await novaCotacao();
