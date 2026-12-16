@@ -8,11 +8,12 @@ const principal = (id: string) =>
 
 async function trocarPreco(page: Page, adicional: string, preco: string) {
   await page.goto("/configuracao/adicionais");
-  const linha = page.locator(".cadastro", { has: page.locator("summary", { hasText: adicional }) });
-  await linha.locator("summary").click();
-  await linha.getByLabel("Preço por mês").fill(preco);
-  await linha.getByRole("button", { name: "Salvar" }).click();
-  await expect(linha.getByText("já vale nos planos")).toBeVisible();
+  await page.locator(".lista-lateral a", { hasText: adicional }).click();
+  const detalhe = page.locator(".detalhe");
+  await expect(detalhe.getByRole("heading", { name: adicional })).toBeVisible();
+  await detalhe.getByLabel("Preço por mês").fill(preco);
+  await detalhe.getByRole("button", { name: "Salvar" }).click();
+  await expect(detalhe.getByText("já vale nos planos")).toBeVisible();
 }
 
 test("vendedor não entra na configuração", async ({ page }) => {
@@ -92,15 +93,16 @@ test("usuário criado entra, e sem acesso sai na hora", async ({ page, browser, 
   const senha = crypto.randomUUID();
   await entrar(page, "ADMIN");
   await page.goto("/configuracao/usuarios");
-  await page.getByText("Novo usuário").click();
-  const novo = page.locator(".cadastro.novo");
+  await page.getByRole("link", { name: "Novo usuário" }).click();
+  const novo = page.locator(".detalhe");
+  await expect(novo.getByRole("heading", { name: "Novo usuário" })).toBeVisible();
   await novo.locator("[name=nome]").fill("Pessoa de Teste");
   await novo.locator("[name=whatsapp]").fill("11900000099");
   await novo.locator("[name=base_id]").selectOption({ index: 1 });
   await novo.locator("[name=email]").fill(email);
   await novo.locator("[name=senha]").fill(senha);
   await novo.getByRole("button", { name: "Criar acesso" }).click();
-  const linha = page.locator(".cadastro", { hasText: email });
+  const linha = page.locator(".lista-lateral a", { hasText: email });
   await expect(linha).toBeVisible();
   try {
     const outra = await (await browser.newContext({ baseURL })).newPage();
@@ -110,10 +112,12 @@ test("usuário criado entra, e sem acesso sai na hora", async ({ page, browser, 
     await outra.locator("main button").click();
     await expect(outra.getByRole("heading", { name: "Olá, Pessoa" })).toBeVisible();
 
-    await linha.locator("summary").click();
-    await linha.getByLabel("Acesso").selectOption("nao");
-    await linha.getByRole("button", { name: "Salvar" }).click();
-    await expect(linha.getByText("Usuário salvo.")).toBeVisible();
+    await linha.click();
+    const detalhe = page.locator(".detalhe");
+    await expect(detalhe.getByRole("heading", { name: "Pessoa de Teste" })).toBeVisible();
+    await detalhe.getByLabel("Acesso").selectOption("nao");
+    await detalhe.getByRole("button", { name: "Salvar" }).click();
+    await expect(detalhe.getByText("Usuário salvo.")).toBeVisible();
     await outra.goto("/negociacoes");
     await expect(outra).toHaveURL(/\/entrar/);
   } finally {

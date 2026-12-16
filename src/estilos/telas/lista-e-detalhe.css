@@ -33,7 +33,7 @@
 
 .formulario.no-detalhe .caixas legend { font-size: var(--text-h3); font-weight: var(--weight-semibold); padding-bottom: var(--space-1); }
 .formulario.no-detalhe .caixas > p { grid-column: 1 / -1; margin-bottom: var(--space-3); }
-@media (min-width: 760px) { .formulario.no-detalhe .grade-campos { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+@media (min-width: 760px) { .formulario.no-detalhe .grade-campos.nome-e-tipo { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
 .formulario.no-detalhe > .acoes { justify-content: flex-end; padding-top: var(--space-5); border-top: var(--border-width) solid var(--border); }
 
 /* Opções em grade: cada uma num quadro que fica verde ao marcar. */
@@ -67,3 +67,4 @@
   .detalhe > .cartao > .excluir { position: static; }
   .formulario.no-detalhe > .acoes > * { flex: 1; }
 }
+.icone-do-item { font-weight: var(--weight-semibold); font-size: var(--text-body-sm); }

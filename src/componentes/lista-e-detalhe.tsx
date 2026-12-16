@@ -49,13 +49,16 @@ export function ItemDaLista({
   href,
   atual,
   icone,
+  iniciais,
   titulo,
   selo,
   resumo,
 }: {
   href: string;
   atual: boolean;
-  icone: NomeDoIcone;
+  icone?: NomeDoIcone;
+  /** No lugar do ícone, as iniciais de uma pessoa. */
+  iniciais?: string;
   titulo: string;
   selo?: ReactNode;
   resumo?: ReactNode;
@@ -63,9 +66,7 @@ export function ItemDaLista({
   return (
     <li>
       <Link className="item-da-lista" href={href} aria-current={atual ? "page" : undefined} scroll={false}>
-        <span className="icone-do-item">
-          <Icone nome={icone} tamanho={20} />
-        </span>
+        <span className="icone-do-item">{iniciais ?? (icone && <Icone nome={icone} tamanho={20} />)}</span>
         <span className="texto-do-item">
           <span>
             <b>{titulo}</b>
@@ -93,3 +94,56 @@ export function TopoDoDetalhe({ icone, titulo, descricao }: { icone: NomeDoIcone
     </header>
   );
 }
+
+/** Busca e filtro no topo da lista. Os dois moram no endereço e continuam ao escolher um item. */
+export function FiltrosDaLista({
+  aqui,
+  rotuloDaBusca,
+  busca,
+  filtro,
+}: {
+  aqui: string;
+  rotuloDaBusca: string;
+  busca: string;
+  filtro?: { nome: string; atual: string; rotulo: string; opcoes: { valor: string; rotulo: string }[] };
+}) {
+  return (
+    <div className="filtros-da-lista">
+      <form role="search" className="com-icone" action={aqui}>
+        <Icone nome="busca" tamanho={18} />
+        <input name="busca" type="search" aria-label={rotuloDaBusca} placeholder={rotuloDaBusca} defaultValue={busca} />
+        {filtro?.atual && <input type="hidden" name={filtro.nome} value={filtro.atual} />}
+      </form>
+      {filtro && (
+        <nav className="filtro-publico" aria-label={filtro.rotulo}>
+          {filtro.opcoes.map((o) => (
+            <Link
+              key={o.rotulo}
+              href={`${aqui}?${new URLSearchParams({ ...(busca && { busca }), ...(o.valor && { [filtro.nome]: o.valor }) })}`}
+              aria-current={filtro.atual === o.valor ? "page" : undefined}
+            >
+              {o.rotulo}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </div>
+  );
+}
+
+/** Caixa de explicação no fim do cadastro: o que este cadastro muda no resto do sistema. */
+export function Explicacao({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <aside className="sobre">
+      <Icone nome="info" tamanho={20} />
+      <div>
+        <b>{titulo}</b>
+        <p>{children}</p>
+      </div>
+    </aside>
+  );
+}
+
+/** Endereço da lista com a busca e o filtro atuais, mais o que vier em extra. */
+export const enderecoCom = (aqui: string, atuais: Record<string, string>, extra: Record<string, string> = {}) =>
+  `${aqui}?${new URLSearchParams({ ...Object.fromEntries(Object.entries(atuais).filter(([, v]) => v)), ...extra })}`;

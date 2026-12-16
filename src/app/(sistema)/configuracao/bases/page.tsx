@@ -3,7 +3,7 @@ import { bancoDoUsuario } from "@/banco/servidor";
 import { Marcar } from "@/componentes/cadastro";
 import { Excluir } from "@/componentes/excluir";
 import { Campo, Formulario } from "@/componentes/formulario";
-import { ItemDaLista, ListaEDetalhe, TopoDoDetalhe } from "@/componentes/lista-e-detalhe";
+import { enderecoCom, Explicacao, FiltrosDaLista, ItemDaLista, ListaEDetalhe, TopoDoDetalhe } from "@/componentes/lista-e-detalhe";
 import { CabecalhoDaPagina, Trilha } from "@/ds/estrutura";
 import { Icone } from "@/ds/icone";
 import { palavrasDa, semAcento } from "@/formato";
@@ -27,13 +27,9 @@ const Publico = ({ valor = "interno" }: { valor?: string }) => (
 );
 
 const Sobre = () => (
-  <aside className="sobre">
-    <Icone nome="info" tamanho={20} />
-    <div>
-      <b>Sobre as bases</b>
-      <p>Cada vendedor cota pela base dele. Se a base atende uma só regional, o estado do veículo é opcional na cotação.</p>
-    </div>
-  </aside>
+  <Explicacao titulo="Sobre as bases">
+    Cada vendedor cota pela base dele. Se a base atende uma só regional, o estado do veículo é opcional na cotação.
+  </Explicacao>
 );
 
 export default async function Bases({
@@ -54,8 +50,7 @@ export default async function Bases({
     (b) => (!publico || b.publico === publico) && palavras.every((p) => semAcento(b.nome).includes(p)),
   );
   // Filtro e busca continuam ao escolher outra base.
-  const com = (extra: Record<string, string>) =>
-    `${AQUI}?${new URLSearchParams({ ...(busca && { busca }), ...(publico && { publico }), ...extra })}`;
+  const com = (extra: Record<string, string>) => enderecoCom(AQUI, { busca, publico }, extra);
   const criando = nova !== undefined || todas.length === 0;
   const escolhida = criando ? undefined : (todas.find((b) => b.id === id) ?? bases[0]);
   const atendeDe = (b: (typeof todas)[number]) => b.base_regionais.map((r) => r.regional_id);
@@ -80,24 +75,12 @@ export default async function Bases({
         escolheu={!!id || criando}
         voltar={{ href: com({}), rotulo: "Todas as bases" }}
         topoDaLista={
-          <div className="filtros-da-lista">
-            <form role="search" className="com-icone">
-              <Icone nome="busca" tamanho={18} />
-              <input name="busca" type="search" aria-label="Buscar base" placeholder="Buscar base" defaultValue={busca} />
-              {publico && <input type="hidden" name="publico" value={publico} />}
-            </form>
-            <nav className="filtro-publico" aria-label="Filtrar por público">
-              {FILTROS.map((f) => (
-                <Link
-                  key={f.rotulo}
-                  href={`${AQUI}?${new URLSearchParams({ ...(busca && { busca }), ...(f.valor && { publico: f.valor }) })}`}
-                  aria-current={publico === f.valor ? "page" : undefined}
-                >
-                  {f.rotulo}
-                </Link>
-              ))}
-            </nav>
-          </div>
+          <FiltrosDaLista
+            aqui={AQUI}
+            rotuloDaBusca="Buscar base"
+            busca={busca}
+            filtro={{ nome: "publico", atual: publico, rotulo: "Filtrar por público", opcoes: FILTROS }}
+          />
         }
         itens={
           bases.length ? (
@@ -121,7 +104,7 @@ export default async function Bases({
           <section className="cartao" key={escolhida.id}>
             <TopoDoDetalhe icone="camadas" titulo={escolhida.nome} descricao="Edite a base e marque as regionais que ela atende." />
             <Formulario acao={salvarBase.bind(null, escolhida.id)} botao="Salvar alterações" cancelar="desfazer" classe="no-detalhe">
-              <div className="grade-campos">
+              <div className="grade-campos nome-e-tipo">
                 <Campo rotulo="Nome da base" obrigatorio>
                   <input name="nome" required defaultValue={escolhida.nome} />
                 </Campo>
@@ -143,7 +126,7 @@ export default async function Bases({
           <section className="cartao" key={`nova-${todas.length}`}>
             <TopoDoDetalhe icone="camadas" titulo="Nova base" descricao="Dê um nome, escolha o público e marque as regionais que ela atende." />
             <Formulario acao={salvarBase.bind(null, null)} botao="Criar base" cancelar={AQUI} classe="no-detalhe">
-              <div className="grade-campos">
+              <div className="grade-campos nome-e-tipo">
                 <Campo rotulo="Nome da base" obrigatorio>
                   <input name="nome" required />
                 </Campo>
