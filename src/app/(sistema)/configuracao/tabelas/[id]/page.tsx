@@ -64,7 +64,7 @@ export default async function Tabela({
           </Formulario>
         </Cadastro>
         <Cadastro titulo="Vigência e adesão padrão" resumo="Nome, datas e lista de veículos.">
-          <Formulario acao={salvarTabela.bind(null, id)}>
+          <Formulario acao={salvarTabela.bind(null, id)} avisarAoSair>
             <CamposDaTabela tabela={dados} listas={(listas ?? []).map((l) => l.id)} />
           </Formulario>
           <Excluir tipo="tabelas" id={id} nome={tabela.nome} rotulo="Excluir tabela" />
