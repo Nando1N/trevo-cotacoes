@@ -1,10 +1,11 @@
 # O que não vai para a Vercel: preços da operação, segredos, documentação e testes.
-dados
+# A barra no começo prende a pasta à raiz: sem ela, "telas" também escondia src/estilos/telas.
+/dados
 .env*
 !.env.example
-docs
-telas
-test-results
-playwright-report
-scripts
-supabase
+/docs
+/telas
+/test-results
+/playwright-report
+/scripts
+/supabase

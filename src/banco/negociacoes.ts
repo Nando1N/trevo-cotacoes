@@ -13,7 +13,7 @@ export async function listarNegociacoes(filtro: { abertas?: boolean } = {}) {
   let consulta = banco
     .from("negociacoes")
     .select(
-      "id, etapa, motivo_perda, cliente_nome, cliente_celular, marca, modelo, atualizada_em, perfis!negociacoes_vendedor_id_fkey(nome), cotacoes(status, valida_ate, retrato, proposta_situacao(*))",
+      "id, etapa, motivo_perda, cliente_nome, cliente_celular, marca, modelo, ano_modelo, placa, atualizada_em, perfis!negociacoes_vendedor_id_fkey(nome), cotacoes(status, valida_ate, retrato, proposta_situacao(*))",
     )
     .order("atualizada_em", { ascending: false })
     .limit(LIMITE)
