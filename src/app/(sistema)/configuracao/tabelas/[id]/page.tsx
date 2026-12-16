@@ -6,6 +6,8 @@ import { CamposDaTabela } from "@/componentes/campos-da-tabela";
 import { Excluir } from "@/componentes/excluir";
 import { Faixas } from "@/componentes/faixas";
 import { Campo, Formulario } from "@/componentes/formulario";
+import { TopoDoCartao } from "@/componentes/topo-do-cartao";
+import { CabecalhoDaPagina, Trilha } from "@/ds/estrutura";
 import { dia } from "@/formato";
 import { hojeNoBrasil, somarDias } from "@/motor/datas";
 import { duplicarTabela, salvarTabela } from "../../acoes";
@@ -42,18 +44,11 @@ export default async function Tabela({
 
   return (
     <>
-      <div className="cabecalho">
-        <div>
-          <Link className="voltar" href="/configuracao/tabelas">
-            Tabelas de preços
-          </Link>
-          <h1>{tabela.nome}</h1>
-          <p>
-            {regional.nome}, desde {dia(tabela.vigente_de)}
-            {tabela.vigente_ate && ` até ${dia(tabela.vigente_ate)}`}
-          </p>
-        </div>
-      </div>
+      <Trilha passos={[{ rotulo: "Tabelas de preços", href: "/configuracao/tabelas" }, { rotulo: tabela.nome }]} />
+      <CabecalhoDaPagina
+        titulo={tabela.nome}
+        descricao={`${regional.nome}, desde ${dia(tabela.vigente_de)}${tabela.vigente_ate ? ` até ${dia(tabela.vigente_ate)}` : ""}.`}
+      />
 
       <section className="cartao cadastros">
         <Cadastro titulo="Duplicar para reajuste" resumo="Copia todas as faixas para uma tabela que começa em outra data.">
@@ -72,13 +67,13 @@ export default async function Tabela({
           <Formulario acao={salvarTabela.bind(null, id)}>
             <CamposDaTabela tabela={dados} listas={(listas ?? []).map((l) => l.id)} />
           </Formulario>
-          <Excluir tipo="tabelas" id={id} nome={tabela.nome} />
+          <Excluir tipo="tabelas" id={id} nome={tabela.nome} rotulo="Excluir tabela" />
         </Cadastro>
       </section>
 
       {atual && (
         <section className="cartao">
-          <h2>Faixas de preço</h2>
+          <TopoDoCartao icone="tabela" titulo="Faixas de preço" apoio="Uma aba por categoria. O número diz quantas faixas ela tem." />
           <nav className="abas" aria-label="Categoria">
             {abas.map((c) => (
               <Link
