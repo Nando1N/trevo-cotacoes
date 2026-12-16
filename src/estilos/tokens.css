@@ -1,0 +1,216 @@
+/*
+ * Trevo · Design System 1.0 · tokens
+ *
+ * A única fonte de cor, letra, espaço, raio, borda, sombra, altura de controle, camada e
+ * movimento. Componentes usam os tokens SEMÂNTICOS (segunda parte). As primitivas (primeira
+ * parte) só aparecem aqui dentro.
+ *
+ * Tema: cada cor semântica é light-dark(claro, escuro). Quem escolhe é o color-scheme, que o
+ * tema da área logada já troca pelo data-tema (cookie "tema", ver src/componentes/tema.ts):
+ *   :root:has([data-tema="escuro"])  { color-scheme: dark }
+ *   :root:has([data-tema="sistema"]) { color-scheme: light dark }
+ * Login e proposta pública não têm data-tema, então ficam sempre claros.
+ *
+ * Documentação: docs/04-padroes/design-system.md
+ */
+
+:root {
+  /* ---------- 1. primitivas ---------- */
+
+  /* verde: âncoras da marca em 100 (Soft Mint), 600 (Emerald), 700 (Forest Green) e 900 (Deep Forest) */
+  --verde-50: #f3faf7;
+  --verde-100: #e6f5ee;
+  --verde-200: #c6e9d8;
+  --verde-300: #8ee3bf;
+  --verde-400: #34d399;
+  --verde-500: #14a676;
+  --verde-600: #0a7a5b;
+  --verde-700: #065f46;
+  --verde-800: #054d39;
+  --verde-900: #043d2e;
+  --verde-950: #02251c;
+
+  /* neutro levemente esverdeado: âncoras em 50 (Warm White), 400 (Muted Gray) e 900 (Graphite) */
+  --neutro-0: #ffffff;
+  --neutro-50: #f6f7f5;
+  --neutro-100: #eff1ef;
+  --neutro-200: #e1e5e3;
+  --neutro-300: #c9cfcc;
+  --neutro-400: #8b9491;
+  --neutro-500: #6a7470;
+  --neutro-600: #545d5a;
+  --neutro-700: #3a4441;
+  --neutro-800: #2a3430;
+  --neutro-850: #222c28;
+  --neutro-900: #202824;
+  --neutro-925: #1a221e;
+  --neutro-950: #141b18;
+  --neutro-975: #0f1512;
+
+  --ambar-100: #fff4d6;
+  --ambar-400: #ffcf33;
+  --ambar-700: #8a5a00;
+  --vermelho-100: #fdecea;
+  --vermelho-300: #ff8a80;
+  --vermelho-700: #b42318;
+  --azul-100: #e8f0fb;
+  --azul-300: #8ab8f0;
+  --azul-700: #1d5fa8;
+
+  /* ---------- 2. cores semânticas (claro, escuro) ---------- */
+
+  --background: light-dark(var(--neutro-50), var(--neutro-975));
+  --foreground: light-dark(var(--neutro-900), #edf1ef);
+  --surface: light-dark(var(--neutro-0), var(--neutro-950));
+  --surface-secondary: light-dark(var(--neutro-100), var(--neutro-925));
+  --surface-elevated: light-dark(var(--neutro-0), var(--neutro-850));
+  --surface-hover: light-dark(var(--neutro-100), var(--neutro-850));
+  --surface-pressed: light-dark(var(--neutro-200), var(--neutro-800));
+
+  --muted: light-dark(var(--neutro-600), #a3ada9); /* texto de apoio */
+  --subtle: light-dark(#646e6a, #919b97); /* legenda, placeholder, ícone apagado */
+  --border: light-dark(var(--neutro-200), var(--neutro-800)); /* divisória e contorno de bloco */
+  --border-strong: light-dark(var(--neutro-300), var(--neutro-700));
+  --border-control: light-dark(#7d8783, #5f6b66); /* campo, caixa de marcar: 3:1 com o fundo */
+
+  --primary: light-dark(var(--verde-700), var(--verde-400)); /* ação principal */
+  --primary-hover: light-dark(var(--verde-800), var(--verde-300));
+  --primary-active: light-dark(var(--verde-900), #2bbf8a);
+  --on-primary: light-dark(var(--neutro-0), #04251b); /* texto sobre --primary */
+  --primary-subtle: light-dark(var(--verde-100), #12302a); /* fundo suave: opção marcada, item ativo */
+  --on-primary-subtle: light-dark(var(--verde-800), var(--verde-300));
+  --primary-text: light-dark(var(--verde-700), var(--verde-400)); /* verde como letra: link, destaque */
+
+  --accent: light-dark(var(--verde-600), var(--verde-300)); /* destaque secundário: gráfico, número em alta */
+
+  --success: light-dark(#157a4a, #5bd69a);
+  --success-subtle: light-dark(#e5f4ea, #12301f);
+  --warning: light-dark(var(--ambar-700), #f5c451);
+  --warning-subtle: light-dark(var(--ambar-100), #33280e);
+  --warning-solid: var(--ambar-400); /* âmbar da marca, para selo de atenção, com texto --on-warning-solid */
+  --on-warning-solid: var(--neutro-900);
+  --danger: light-dark(var(--vermelho-700), var(--vermelho-300));
+  --danger-subtle: light-dark(var(--vermelho-100), #3a1714);
+  --on-danger: light-dark(var(--neutro-0), #2b0a07);
+  --info: light-dark(var(--azul-700), var(--azul-300));
+  --info-subtle: light-dark(var(--azul-100), #142338);
+
+  --focus-ring: light-dark(var(--verde-600), var(--verde-300));
+  --overlay: light-dark(rgb(15 21 18 / 0.42), rgb(0 0 0 / 0.62));
+  --selection: light-dark(var(--verde-200), #1f4a3c);
+
+  /* marca: o símbolo usa --marca-simbolo (src/componentes/marca.tsx) */
+  --marca-simbolo: light-dark(var(--verde-700), var(--verde-400));
+  --marca-descricao: light-dark(#66706c, #a3ada9);
+
+  /* ---------- 3. tipografia ---------- */
+  /* Inter. Tamanhos fluidos entre o celular (360 px) e o notebook (1280 px). */
+  --font-sans: var(--font-inter, "Inter"), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --numeric: "tnum" 1, "case" 1; /* números de largura igual: colunas de valor alinham */
+
+  --text-display: clamp(2.25rem, 1.76rem + 2.17vw, 3rem); /* 36 → 48 */
+  --text-display-lh: 1.08;
+  --text-h1: clamp(1.75rem, 1.5rem + 1.09vw, 2rem); /* 28 → 32 */
+  --text-h1-lh: 1.18;
+  --text-h2: clamp(1.375rem, 1.3rem + 0.33vw, 1.5rem); /* 22 → 24 */
+  --text-h2-lh: 1.28;
+  --text-h3: clamp(1.125rem, 1.09rem + 0.16vw, 1.1875rem); /* 18 → 19 */
+  --text-h3-lh: 1.4;
+  --text-body-lg: 1.0625rem; /* 17 */
+  --text-body-lg-lh: 1.6;
+  --text-body: 0.9375rem; /* 15 */
+  --text-body-lh: 1.6;
+  --text-body-sm: 0.8125rem; /* 13 */
+  --text-body-sm-lh: 1.5;
+  --text-label: 0.8125rem; /* 13 */
+  --text-label-lh: 1.35;
+  --text-caption: 0.75rem; /* 12 */
+  --text-caption-lh: 1.35;
+  --text-numeric-lg: clamp(1.75rem, 1.5rem + 1.09vw, 2.25rem); /* 28 → 36: preço, métrica */
+  --text-numeric-lg-lh: 1.1;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-tight: -0.022em; /* display e h1 */
+  --tracking-snug: -0.012em; /* h2, h3 e números grandes */
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em; /* rótulo em maiúsculas */
+
+  /* ---------- 4. espaço (passo de 4 px) ---------- */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.25rem; /* 20 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --space-10: 2.5rem; /* 40 */
+  --space-12: 3rem; /* 48 */
+  --space-16: 4rem; /* 64 */
+  --space-20: 5rem; /* 80 */
+  --gutter: clamp(1rem, 0.6rem + 1.8vw, 2.5rem); /* margem da página: 16 → 40 */
+
+  /* ---------- 5. raio, borda e sombra ---------- */
+  --radius-sm: 6px; /* caixa de marcar, selo pequeno */
+  --radius-md: 10px; /* botão, campo */
+  --radius-lg: 14px; /* bloco, cartão */
+  --radius-xl: 20px; /* janela */
+  --radius-full: 999px;
+  --border-width: 1px;
+  --border-width-control: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  --shadow-sm: 0 1px 2px light-dark(rgb(16 24 20 / 0.06), rgb(0 0 0 / 0.4));
+  --shadow-md: 0 8px 24px -8px light-dark(rgb(16 24 20 / 0.14), rgb(0 0 0 / 0.55));
+  --shadow-lg: 0 24px 56px -16px light-dark(rgb(16 24 20 / 0.24), rgb(0 0 0 / 0.7));
+
+  /* ---------- 6. controles e layout ---------- */
+  --control-sm: 2rem; /* 32 */
+  --control-md: 2.5rem; /* 40 */
+  --control-lg: 3rem; /* 48 */
+  --container: 80rem; /* 1280 */
+  --container-narrow: 47.5rem; /* 760: formulário, texto */
+  --sidebar: 16rem; /* 256 */
+  --header: 3.5rem; /* 56 */
+  /* Breakpoints (não dá para usar variável em @media: os valores ficam escritos nos @media)
+     sm 480 · md 768 · lg 1024 · xl 1280 · 2xl 1536 */
+
+  /* ---------- 7. camadas ---------- */
+  --z-base: 0;
+  --z-dropdown: 30;
+  --z-sticky: 40;
+  --z-header: 50;
+  --z-overlay: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+  --z-tooltip: 90;
+
+  /* ---------- 8. movimento ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 260ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* No toque, o controle médio sobe para 44 px (alvo mínimo de toque). */
+@media (pointer: coarse) {
+  :root {
+    --control-sm: 2.25rem;
+    --control-md: 2.75rem;
+  }
+}
+
+/* Quem pediu menos movimento não vê animação nem transição de tema. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
