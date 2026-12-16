@@ -34,6 +34,7 @@ const GRUPOS: { titulo?: string; admin?: boolean; itens: Item[] }[] = [
       ["/configuracao/tabelas", "Tabelas de preços", "tabela"],
       ["/configuracao/usuarios", "Usuários", "grupo"],
       ["/configuracao/conferencia", "Conferência", "check"],
+      ["/configuracao/design-system", "Design System", "documento"],
     ],
   },
 ];

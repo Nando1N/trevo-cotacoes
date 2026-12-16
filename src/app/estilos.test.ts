@@ -2,12 +2,18 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 // Guarda contra erro de CSS que nenhum teste de tela vê: o navegador descarta o valor em silêncio.
-const ARQUIVOS = ["src/app/globals.css", "src/app/p/[token]/proposta.css"];
+const ARQUIVOS = [
+  "src/app/globals.css",
+  "src/app/p/[token]/proposta.css",
+  "src/estilos/tokens.css",
+  "src/ds/ds.css",
+  "src/app/(sistema)/configuracao/design-system/demonstracao.css",
+];
 const css = Object.fromEntries(ARQUIVOS.map((a) => [a, readFileSync(a, "utf8")]));
 const definicoes = (texto: string) =>
   [...texto.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, nome, valor]) => ({ nome, valor }));
-// A proposta também usa as variáveis do globals.css. --letra vem do next/font e --planos, do style das faixas.
-const definidas = new Set([...Object.values(css).flatMap((t) => definicoes(t).map((d) => d.nome)), "--letra", "--planos"]);
+// A proposta também usa as variáveis do globals.css. --letra e --font-inter vêm do next/font e --planos, do style das faixas.
+const definidas = new Set([...Object.values(css).flatMap((t) => definicoes(t).map((d) => d.nome)), "--letra", "--font-inter", "--planos"]);
 
 describe.each(ARQUIVOS)("%s", (arquivo) => {
   it("nenhuma variável aponta para ela mesma", () => {

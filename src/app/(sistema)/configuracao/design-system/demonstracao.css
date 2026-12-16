@@ -1,0 +1,49 @@
+/* Só a página de demonstração. Tudo sai dos tokens. */
+.ds-demo { display: grid; gap: var(--space-12); max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter) var(--space-16); background: var(--background); }
+.ds-demo .ds-cabecalho-pagina { padding-bottom: 0; }
+.ds-demo-indice { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding-block: var(--space-3); border-block: var(--border-width) solid var(--border); font-size: var(--text-body-sm); }
+.ds-demo-secao { display: grid; gap: var(--space-6); scroll-margin-top: var(--space-6); min-width: 0; }
+.ds-demo-secao > header { display: grid; gap: var(--space-1); max-width: 40rem; }
+.ds-demo-exemplo { display: grid; gap: var(--space-3); min-width: 0; }
+.ds-demo-linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
+.ds-demo-coluna { display: grid; gap: var(--space-3); min-width: 0; }
+.ds-demo-grade { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start; }
+.ds-demo-grade svg { max-width: 100%; height: auto; }
+.ds-demo-sobre-verde { background: var(--primary); border-color: transparent; color: var(--on-primary); --marca-simbolo: var(--on-primary); }
+.ds-demo-sobre-verde .ds-sobrelinha { color: inherit; opacity: 0.8; }
+
+.ds-demo-cores { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.ds-demo-cores > div { display: grid; gap: var(--space-3); align-content: start; }
+.ds-demo-cores ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.ds-demo-cores li { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.ds-demo-cores li > span:last-child { display: grid; min-width: 0; font-size: var(--text-body-sm); line-height: 1.35; }
+.ds-demo-cores code, .ds-demo-tipos code { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--muted); overflow-wrap: anywhere; }
+.ds-demo-cores small { color: var(--subtle); font-size: var(--text-caption); }
+.ds-demo-amostra { flex: none; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); border: var(--border-width) solid var(--border-strong); }
+
+.ds-demo-tipos { display: grid; gap: var(--space-5); }
+.ds-demo-tipos > div { display: grid; gap: var(--space-2) var(--space-6); grid-template-columns: minmax(0, 1fr); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border); }
+.ds-demo-tipos > div > .ds-caption { color: var(--muted); }
+.ds-demo-tipos p { margin: 0; overflow-wrap: anywhere; }
+.ds-demo-tipos small { font-size: var(--text-body-sm); font-weight: var(--weight-regular); color: var(--muted); }
+@media (min-width: 768px) { .ds-demo-tipos > div { grid-template-columns: 13rem minmax(0, 1fr); align-items: baseline; } }
+.ds-demo-valores { display: grid; justify-items: end; width: max-content; margin: 0; padding: 0; list-style: none; }
+
+.ds-demo-espaco { display: flex; align-items: center; gap: var(--space-3); }
+.ds-demo-espaco i { display: block; height: var(--space-3); background: var(--primary); border-radius: 2px; }
+.ds-demo-espaco code, .ds-demo-raio, .ds-demo-sombra, .ds-demo-altura { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--muted); }
+.ds-demo-raio, .ds-demo-sombra { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; background: var(--surface); border: var(--border-width) solid var(--border-strong); }
+.ds-demo-sombra { border-color: var(--border); border-radius: var(--radius-lg); }
+.ds-demo-altura { display: inline-grid; place-items: center; padding-inline: var(--space-4); border: var(--border-width) dashed var(--border-control); border-radius: var(--radius-md); }
+
+.ds-demo-estado { display: grid; justify-items: start; gap: var(--space-1); }
+.ds-demo-busca { width: min(100%, 24rem); }
+.ds-demo-esqueleto { display: flex; align-items: center; gap: var(--space-3); width: min(100%, 18rem); }
+.ds-demo-esqueleto > span:last-child { display: grid; gap: var(--space-2); flex: 1; }
+
+.ds-demo-molduras { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+
+.ds-demo-moldura { display: grid; gap: var(--space-3); min-width: 0; }
+.ds-demo-moldura > div { height: 34rem; overflow: hidden; border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-xl); background: var(--background); }
+.ds-demo-moldura[data-tamanho="celular"] > div { width: min(100%, 22.5rem); height: 40rem; }
+.ds-demo-miolo { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-6) var(--space-5); }

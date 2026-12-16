@@ -22,10 +22,10 @@ atualizado: 2026-12-16
 | Pasta | O que guarda |
 |---|---|
 | `00-visao` | [o negócio](00-visao/o-negocio.md), as palavras e o [estado atual](00-visao/estado-atual.md) |
-| `01-produto` | por que cada [tela](01-produto/produto.md) é assim, a [marca](01-produto/marca.md) e o [manual](01-produto/manual.md) |
+| `01-produto` | por que cada [tela](01-produto/produto.md) é assim, a [marca](01-produto/marca.md), o [manual](01-produto/manual.md) e a [auditoria visual](01-produto/auditoria-visual.md) |
 | `02-regras-de-negocio` | [as 26 regras](02-regras-de-negocio/regras.md), uma nota por tema |
 | `03-tecnico` | [arquitetura](03-tecnico/arquitetura.md), [banco](03-tecnico/banco.md), [segurança](03-tecnico/seguranca.md), [publicação](03-tecnico/publicacao.md) |
-| `04-padroes` | [regras para quem programa](04-padroes/regras-para-ia.md), [padrões de código](04-padroes/padroes-de-codigo.md), [lições aprendidas](04-padroes/licoes-aprendidas.md) |
+| `04-padroes` | [regras para quem programa](04-padroes/regras-para-ia.md), [padrões de código](04-padroes/padroes-de-codigo.md), [design system](04-padroes/design-system.md), [lições aprendidas](04-padroes/licoes-aprendidas.md) |
 | `05-projeto` | [decisões e o que ficou de fora](05-projeto/decisoes.md), [uso de IA](05-projeto/uso-de-ia.md), [histórico](05-projeto/historico.md) |
 | `06-diario` | uma nota por dia de trabalho, e o [índice](06-diario/diario.md) |
 | `99-canvas` | quadros visuais |

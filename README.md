@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/imagens/simbolo.svg" width="96" alt="Símbolo da Trevo: um trevo rodoviário visto de cima">
+  <img src="docs/imagens/simbolo.svg" width="96" alt="Símbolo da Trevo: um trevo de quatro pétalas">
 </p>
 <h1 align="center">Trevo Proteção Veicular</h1>
 <p align="center"><b>Do cliente à proposta, sem fazer conta.</b></p>
