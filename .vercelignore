@@ -1,0 +1,10 @@
+# O que não vai para a Vercel: preços da operação, segredos, documentação e testes.
+dados
+.env*
+!.env.example
+docs
+telas
+test-results
+playwright-report
+scripts
+supabase

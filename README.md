@@ -11,7 +11,7 @@ O vendedor cadastra o cliente e o veículo, compara os planos com o preço da ta
 
 ![Demonstração: do cadastro à proposta aberta no celular](docs/imagens/demonstracao.webp)
 
-[Vídeo em alta](docs/imagens/demonstracao.mp4) · [Manual de como cotar](docs/01-produto/manual.md) · [Documentação](docs/000-inicio.md)
+**[Abrir o app](https://trevo-cotacoes.vercel.app)** · [Vídeo em alta](docs/imagens/demonstracao.mp4) · [Manual de como cotar](docs/01-produto/manual.md) · [Documentação](docs/000-inicio.md)
 
 > A Trevo é uma marca fictícia, criada para um teste técnico. Pessoas e preços das imagens são inventados.
 
@@ -40,6 +40,10 @@ O vendedor cadastra o cliente e o veículo, compara os planos com o preço da ta
 - **O servidor calcula duas vezes**, na prévia e na hora de gravar. Se o preço mudou no meio, ele recusa e mostra o novo.
 - **O banco protege o resultado.** Permissões e imutabilidade valem mesmo que uma tela tenha defeito.
 - **Os casos oficiais rodam em três lugares**: nos testes, no banco local e na tela de Conferência.
+
+## Testar o app publicado
+
+Em https://trevo-cotacoes.vercel.app. Os acessos de teste, um de administrador e um de vendedor, foram enviados junto com a entrega e não ficam no repositório.
 
 ## Rodar pelo código
 
