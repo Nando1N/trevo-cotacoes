@@ -11,9 +11,9 @@ const POR_PAGINA = 25;
 export default async function Cotacoes({
   searchParams,
 }: {
-  searchParams: Promise<{ busca?: string; pagina?: string }>;
+  searchParams: Promise<{ busca?: string; pagina?: string; foco?: string }>;
 }) {
-  const { busca = "", pagina: p = "1" } = await searchParams;
+  const { busca = "", pagina: p = "1", foco } = await searchParams;
   const perfil = await exigirPerfil();
   const pagina = Math.max(1, Math.trunc(Number(p)) || 1);
   const banco = await bancoDoUsuario();
@@ -36,13 +36,15 @@ export default async function Cotacoes({
           <h1>Cotações</h1>
           <p>Cada cotação guarda os valores do dia em que foi gerada, mesmo que a tabela mude depois.</p>
         </div>
-        <form className="busca" role="search">
+        <form className="busca-historico" role="search">
           <input
             name="busca"
             type="search"
             aria-label="Buscar por cliente ou número"
             placeholder="Cliente ou número"
             defaultValue={busca}
+            // O atalho "/" de outra tela chega aqui com ?foco=busca.
+            autoFocus={foco === "busca"}
           />
           <button className="botao claro">Buscar</button>
         </form>

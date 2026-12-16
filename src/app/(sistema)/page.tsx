@@ -3,6 +3,7 @@ import { listarNegociacoes } from "@/banco/negociacoes";
 import { bancoDoUsuario } from "@/banco/servidor";
 import { exigirPerfil } from "@/banco/sessao";
 import { linkDoWhatsapp } from "@/formato";
+import { Icone } from "@/componentes/icones";
 import { hojeNoBrasil } from "@/motor/datas";
 
 const NA_TELA = 12;
@@ -36,7 +37,8 @@ export default async function Inicio() {
           <h1>Olá, {perfil.nome.split(" ")[0]}</h1>
           <p>{daEquipe ? "O dia da equipe inteira." : "O seu dia, na ordem de quem está mais perto de fechar."}</p>
         </div>
-        <Link className="botao" href="/negociacoes/nova">
+        <Link className="botao" href="/negociacoes/nova" aria-keyshortcuts="N">
+          <Icone nome="mais" />
           Nova negociação
         </Link>
       </div>

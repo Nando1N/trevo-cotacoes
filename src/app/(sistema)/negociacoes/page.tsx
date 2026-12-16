@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LIMITE, listarNegociacoes } from "@/banco/negociacoes";
 import { exigirPerfil } from "@/banco/sessao";
+import { Icone } from "@/componentes/icones";
 import { Funil } from "@/componentes/funil";
 
 export const metadata = { title: "Funil" };
@@ -18,7 +19,8 @@ export default async function PaginaDoFunil() {
             <span className="so-no-computador">Arraste o cartão ou troque a etapa nele.</span>
           </p>
         </div>
-        <Link className="botao" href="/negociacoes/nova">
+        <Link className="botao" href="/negociacoes/nova" aria-keyshortcuts="N">
+          <Icone nome="mais" />
           Nova negociação
         </Link>
       </div>
