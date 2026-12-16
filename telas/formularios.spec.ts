@@ -44,8 +44,9 @@ test("os campos formatam enquanto se digita e o estado se acha pelo nome", async
 test("o erro do servidor marca o campo certo e leva o cursor até ele", async ({ page }) => {
   await entrar(page, "ADMIN");
   await page.goto("/configuracao/usuarios");
-  await page.getByText("Novo usuário").click();
-  const novo = page.locator(".cadastro.novo");
+  await page.getByRole("link", { name: "Novo usuário" }).click();
+  const novo = page.locator(".detalhe");
+  await expect(novo.getByRole("heading", { name: "Novo usuário" })).toBeVisible();
   await novo.locator("[name=nome]").fill("Pessoa Repetida");
   await novo.locator("[name=whatsapp]").fill("11900000098");
   await novo.locator("[name=base_id]").selectOption({ index: 1 });

@@ -30,17 +30,6 @@ export function Cadastro({
   );
 }
 
-export function TopoDaConfiguracao({ titulo, children }: { titulo: string; children: ReactNode }) {
-  return (
-    <div className="cabecalho">
-      <div>
-        <h1>{titulo}</h1>
-        <p>{children}</p>
-      </div>
-    </div>
-  );
-}
-
 /** Caixas de marcar com o mesmo nome de campo. */
 export function Marcar({
   nome,

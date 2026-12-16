@@ -6,6 +6,7 @@ import type { Escolhas } from "@/cotacao/retrato";
 import { dia, percentual, reais } from "@/formato";
 import type { PlanoCotado, ResultadoDaCotacao } from "@/motor/tipos";
 import { Campo, Dinheiro } from "./formulario";
+import { TopoDoCartao } from "./topo-do-cartao";
 
 const CUPONS = [null, 5, 10, 15];
 
@@ -118,7 +119,7 @@ export function Cotador({
       </div>
 
       <aside className="cartao resumo">
-        <h2>{planos ? "Resumo" : "Registro"}</h2>
+        <TopoDoCartao icone={planos ? "documento" : "alerta"} titulo={planos ? "Resumo" : "Registro"} />
         {planos && (
           <>
             <fieldset className="opcoes">
