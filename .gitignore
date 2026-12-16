@@ -27,3 +27,6 @@ docs/.trash/
 # saída dos testes de navegador
 test-results/
 playwright-report/
+
+# notas particulares do cofre
+docs/privado/

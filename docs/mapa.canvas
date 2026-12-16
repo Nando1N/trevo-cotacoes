@@ -1,0 +1,288 @@
+{
+  "nodes": [
+    {
+      "id": "venda",
+      "x": -40,
+      "y": -80,
+      "width": 2520,
+      "height": 700,
+      "type": "group",
+      "label": "O caminho da venda"
+    },
+    {
+      "id": "regras",
+      "x": -40,
+      "y": 700,
+      "width": 2520,
+      "height": 660,
+      "type": "group",
+      "label": "De onde sai o preço"
+    },
+    {
+      "id": "base",
+      "x": -40,
+      "y": 1440,
+      "width": 2520,
+      "height": 560,
+      "type": "group",
+      "label": "O que sustenta"
+    },
+    {
+      "id": "cliente",
+      "x": 0,
+      "y": 0,
+      "width": 560,
+      "height": 380,
+      "type": "file",
+      "file": "imagens/telas/nova-negociacao.webp"
+    },
+    {
+      "id": "cliente-t",
+      "x": 0,
+      "y": 420,
+      "width": 560,
+      "height": 130,
+      "type": "text",
+      "text": "**1. Cliente e veículo**\nUma tela só. A FIPE ajuda, mas não trava.",
+      "color": "4"
+    },
+    {
+      "id": "planos",
+      "x": 630,
+      "y": 0,
+      "width": 560,
+      "height": 380,
+      "type": "file",
+      "file": "imagens/telas/cotacao.webp"
+    },
+    {
+      "id": "planos-t",
+      "x": 630,
+      "y": 420,
+      "width": 560,
+      "height": 130,
+      "type": "text",
+      "text": "**2. Comparar planos**\nLado a lado, com o que muda em negrito.",
+      "color": "4"
+    },
+    {
+      "id": "enviar",
+      "x": 1260,
+      "y": 0,
+      "width": 560,
+      "height": 380,
+      "type": "file",
+      "file": "imagens/telas/enviar.webp"
+    },
+    {
+      "id": "enviar-t",
+      "x": 1260,
+      "y": 420,
+      "width": 560,
+      "height": 130,
+      "type": "text",
+      "text": "**3. Gerar e enviar**\nGerada, a cotação não muda mais.",
+      "color": "4"
+    },
+    {
+      "id": "funil",
+      "x": 1890,
+      "y": 0,
+      "width": 560,
+      "height": 380,
+      "type": "file",
+      "file": "imagens/telas/funil.webp"
+    },
+    {
+      "id": "funil-t",
+      "x": 1890,
+      "y": 420,
+      "width": 560,
+      "height": 130,
+      "type": "text",
+      "text": "**4. Acompanhar**\nO funil anda junto com a venda.",
+      "color": "4"
+    },
+    {
+      "id": "r0",
+      "x": 0,
+      "y": 770,
+      "width": 320,
+      "height": 520,
+      "type": "file",
+      "file": "regras/qual-tabela-vale.md"
+    },
+    {
+      "id": "r1",
+      "x": 356,
+      "y": 770,
+      "width": 320,
+      "height": 520,
+      "type": "file",
+      "file": "regras/que-veiculo-e-esse.md"
+    },
+    {
+      "id": "r2",
+      "x": 712,
+      "y": 770,
+      "width": 320,
+      "height": 520,
+      "type": "file",
+      "file": "regras/em-que-faixa-cai.md"
+    },
+    {
+      "id": "r3",
+      "x": 1068,
+      "y": 770,
+      "width": 320,
+      "height": 520,
+      "type": "file",
+      "file": "regras/quanto-custa.md"
+    },
+    {
+      "id": "r4",
+      "x": 1424,
+      "y": 770,
+      "width": 320,
+      "height": 520,
+      "type": "file",
+      "file": "regras/o-que-esta-incluido.md"
+    },
+    {
+      "id": "r5",
+      "x": 1780,
+      "y": 770,
+      "width": 320,
+      "height": 520,
+      "type": "file",
+      "file": "regras/o-que-da-para-negociar.md"
+    },
+    {
+      "id": "r6",
+      "x": 2136,
+      "y": 770,
+      "width": 320,
+      "height": 520,
+      "type": "file",
+      "file": "regras/o-que-fica-gravado.md"
+    },
+    {
+      "id": "b0",
+      "x": 0,
+      "y": 1510,
+      "width": 440,
+      "height": 420,
+      "type": "file",
+      "file": "tecnico/arquitetura.md"
+    },
+    {
+      "id": "b1",
+      "x": 500,
+      "y": 1510,
+      "width": 440,
+      "height": 420,
+      "type": "file",
+      "file": "tecnico/banco.md"
+    },
+    {
+      "id": "b2",
+      "x": 1000,
+      "y": 1510,
+      "width": 440,
+      "height": 420,
+      "type": "file",
+      "file": "tecnico/seguranca.md"
+    },
+    {
+      "id": "b3",
+      "x": 1500,
+      "y": 1510,
+      "width": 440,
+      "height": 420,
+      "type": "file",
+      "file": "projeto/decisoes.md"
+    },
+    {
+      "id": "b4",
+      "x": 2000,
+      "y": 1510,
+      "width": 440,
+      "height": 420,
+      "type": "file",
+      "file": "projeto/uso-de-ia.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "cliente-planos",
+      "fromNode": "cliente",
+      "fromSide": "right",
+      "toNode": "planos",
+      "toSide": "left"
+    },
+    {
+      "id": "planos-enviar",
+      "fromNode": "planos",
+      "fromSide": "right",
+      "toNode": "enviar",
+      "toSide": "left"
+    },
+    {
+      "id": "enviar-funil",
+      "fromNode": "enviar",
+      "fromSide": "right",
+      "toNode": "funil",
+      "toSide": "left"
+    },
+    {
+      "id": "r0-r1",
+      "fromNode": "r0",
+      "fromSide": "right",
+      "toNode": "r1",
+      "toSide": "left"
+    },
+    {
+      "id": "r1-r2",
+      "fromNode": "r1",
+      "fromSide": "right",
+      "toNode": "r2",
+      "toSide": "left"
+    },
+    {
+      "id": "r2-r3",
+      "fromNode": "r2",
+      "fromSide": "right",
+      "toNode": "r3",
+      "toSide": "left"
+    },
+    {
+      "id": "r3-r4",
+      "fromNode": "r3",
+      "fromSide": "right",
+      "toNode": "r4",
+      "toSide": "left"
+    },
+    {
+      "id": "r4-r5",
+      "fromNode": "r4",
+      "fromSide": "right",
+      "toNode": "r5",
+      "toSide": "left"
+    },
+    {
+      "id": "r5-r6",
+      "fromNode": "r5",
+      "fromSide": "right",
+      "toNode": "r6",
+      "toSide": "left"
+    },
+    {
+      "id": "planos-t-r1",
+      "fromNode": "planos-t",
+      "fromSide": "bottom",
+      "toNode": "r1",
+      "toSide": "top",
+      "label": "o motor calcula"
+    }
+  ]
+}

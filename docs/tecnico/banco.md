@@ -1,6 +1,6 @@
 # Banco
 
-O esquema está em [`supabase/migrations`](../supabase/migrations). Os nomes seguem o arquivo recebido, para a carga e as regras falarem a mesma língua.
+O esquema está em [`supabase/migrations`](../../supabase/migrations). Os nomes seguem o arquivo recebido, para a carga e as regras falarem a mesma língua.
 
 ```mermaid
 erDiagram

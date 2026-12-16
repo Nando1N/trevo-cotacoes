@@ -40,4 +40,4 @@ stateDiagram-v2
 
 Gerar e enviar andam o funil sozinhos. O resto é decisão de quem vende, e qualquer etapa pode ser corrigida.
 
-Continue em [as 26 regras](regras.md) ou em [produto](produto.md).
+Continue em [as 26 regras](../regras/regras.md) ou em [produto](produto.md).

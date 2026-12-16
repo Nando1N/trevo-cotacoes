@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "ctime": 1,
+      "path": "inicio.md",
+      "title": "Início"
+    },
+    {
+      "type": "file",
+      "ctime": 2,
+      "path": "mapa.canvas",
+      "title": "Mapa"
+    },
+    {
+      "type": "file",
+      "ctime": 3,
+      "path": "manual.md",
+      "title": "Manual de como cotar"
+    },
+    {
+      "type": "file",
+      "ctime": 4,
+      "path": "regras/regras.md",
+      "title": "As 26 regras"
+    },
+    {
+      "type": "file",
+      "ctime": 5,
+      "path": "projeto/decisoes.md",
+      "title": "Decisões"
+    }
+  ]
+}

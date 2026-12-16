@@ -1,6 +1,6 @@
 # Trevo: regras para quem programa aqui, gente ou IA
 
-Leia antes [docs/arquitetura.md](docs/arquitetura.md) e [docs/regras.md](docs/regras.md).
+Leia antes [docs/tecnico/arquitetura.md](docs/tecnico/arquitetura.md) e [docs/regras/regras.md](docs/regras/regras.md).
 
 - **Preço só sai de `src/motor`.** Nenhuma tela soma, desconta ou arredonda.
 - **Dinheiro é inteiro, em centavos.** Data é `AAAA-MM-DD`, e "hoje" é o de São Paulo.
@@ -8,7 +8,7 @@ Leia antes [docs/arquitetura.md](docs/arquitetura.md) e [docs/regras.md](docs/re
 - **Toda ação do servidor confere quem pede**, e a regra de acesso existe também no banco.
 - **A chave de serviço fica no servidor.** `dados.json`, `.env.local` e senha nunca entram em commit.
 - **Esquema muda por migração nova.** Depois, gere os tipos de novo.
-- **Nomes do negócio em português**, como em [docs/negocio.md](docs/negocio.md).
+- **Nomes do negócio em português**, como em [docs/negocio/o-negocio.md](docs/negocio/o-negocio.md).
 - **Tela nova funciona em 320 px, com teclado e sem rolagem lateral.**
 - Regra mudou? Teste e documentação mudam no mesmo PR.
 

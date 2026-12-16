@@ -1,0 +1,43 @@
+{
+  "showAttachments": false,
+  "showOrphans": false,
+  "hideUnresolved": true,
+  "nodeSizeMultiplier": 1.4,
+  "colorGroups": [
+    {
+      "query": "path:regras",
+      "color": {
+        "a": 1,
+        "rgb": 43128
+      }
+    },
+    {
+      "query": "path:negocio",
+      "color": {
+        "a": 1,
+        "rgb": 16764723
+      }
+    },
+    {
+      "query": "path:tecnico",
+      "color": {
+        "a": 1,
+        "rgb": 5017087
+      }
+    },
+    {
+      "query": "path:projeto",
+      "color": {
+        "a": 1,
+        "rgb": 11566335
+      }
+    },
+    {
+      "query": "path:privado",
+      "color": {
+        "a": 1,
+        "rgb": 15033434
+      }
+    }
+  ]
+}

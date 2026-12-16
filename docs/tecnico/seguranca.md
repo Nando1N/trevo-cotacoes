@@ -28,4 +28,4 @@ Cada linha vale em três lugares: a tela não mostra, o servidor confere e **o b
 - O limite de tentativas de login é o do próprio Supabase.
 - Não há verificação em duas etapas.
 
-Encontrou um problema? Veja [SECURITY.md](../SECURITY.md).
+Encontrou um problema? Veja [SECURITY.md](../../SECURITY.md).

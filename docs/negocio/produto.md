@@ -16,7 +16,7 @@ A tela abre com três números (abertas, enviadas, vendas) e entrega o resto do 
 | 6 | Cotar | ainda sem cotação |
 | 7 | Dar um retorno | ficou fora da tabela |
 
-Proposta enviada há pouco não aparece: é a vez do cliente. A regra está em [`proximo-passo.ts`](../src/cotacao/proximo-passo.ts).
+Proposta enviada há pouco não aparece: é a vez do cliente. A regra está em [`proximo-passo.ts`](../../src/cotacao/proximo-passo.ts).
 
 ## Nova negociação: uma tela só
 
@@ -47,4 +47,4 @@ No computador, cinco colunas com arrastar. No celular, uma etapa por vez. Todo c
 
 ## Marca
 
-O símbolo é um **trevo rodoviário** visto de cima, que também é o trevo da sorte. O verde `#00694B`, o filete branco e a letra Overpass vêm das placas de estrada. O amarelo só aparece quando algo pede atenção. Está em [`docs/imagens`](imagens).
+O símbolo é um **trevo rodoviário** visto de cima, que também é o trevo da sorte. O verde `#00694B`, o filete branco e a letra Overpass vêm das placas de estrada. O amarelo só aparece quando algo pede atenção. Está em [`docs/imagens`](../imagens).

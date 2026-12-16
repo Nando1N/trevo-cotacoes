@@ -34,4 +34,4 @@ O teste pede que o sistema seja construído com IA. Esta página conta como foi,
 
 ## Para continuar com IA
 
-As instruções que valem para qualquer agente estão em [`AGENTS.md`](../AGENTS.md).
+As instruções que valem para qualquer agente estão em [`AGENTS.md`](../../AGENTS.md).

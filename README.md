@@ -36,7 +36,7 @@ O vendedor cadastra o cliente e o veículo, compara os planos com o preço da ta
 
 ## Como o preço não erra
 
-- **O cálculo é separado de tudo.** [As 26 regras](docs/regras.md) são funções puras em [`src/motor`](src/motor), em centavos inteiros.
+- **O cálculo é separado de tudo.** [As 26 regras](docs/regras/regras.md) são funções puras em [`src/motor`](src/motor), em centavos inteiros.
 - **O servidor calcula duas vezes**, na prévia e na hora de gravar. Se o preço mudou no meio, ele recusa e mostra o novo.
 - **O banco protege o resultado.** Permissões e imutabilidade valem mesmo que uma tela tenha defeito.
 - **Os casos oficiais rodam em três lugares**: nos testes, no banco local e na tela de Conferência.
@@ -64,7 +64,7 @@ A carga precisa do `dados.json` recebido no teste, na pasta `dados`. Ele tem os 
 
 ## Documentação
 
-A pasta [`docs`](docs/inicio.md) é um cofre do Obsidian e também se lê aqui: [negócio](docs/negocio.md), [regras](docs/regras.md), [produto](docs/produto.md), [arquitetura](docs/arquitetura.md), [banco](docs/banco.md), [segurança](docs/seguranca.md), [decisões e o que ficou de fora](docs/decisoes.md), [publicação](docs/publicacao.md) e [como a IA participou](docs/uso-de-ia.md).
+A pasta [`docs`](docs/inicio.md) é um cofre do Obsidian e também se lê aqui: [negócio](docs/negocio/o-negocio.md), [regras](docs/regras/regras.md), [produto](docs/negocio/produto.md), [arquitetura](docs/tecnico/arquitetura.md), [banco](docs/tecnico/banco.md), [segurança](docs/tecnico/seguranca.md), [decisões e o que ficou de fora](docs/projeto/decisoes.md), [publicação](docs/tecnico/publicacao.md) e [como a IA participou](docs/projeto/uso-de-ia.md).
 
 ## In English
 
