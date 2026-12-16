@@ -20,7 +20,7 @@ atualizado: 2026-12-16
 | `src/motor`, qualquer valor ou regra de preço | [as regras](../02-regras-de-negocio/regras.md) e a nota do tema |
 | `supabase/migrations`, `src/banco` | [banco](../03-tecnico/banco.md) e [segurança](../03-tecnico/seguranca.md) |
 | login, permissões, proposta pública | [segurança](../03-tecnico/seguranca.md) |
-| telas e componentes | [produto](../01-produto/produto.md), [marca](../01-produto/marca.md) e [padrões de código](padroes-de-codigo.md) |
+| telas e componentes | [produto](../01-produto/produto.md), [marca](../01-produto/marca.md), [design system](design-system.md) e [padrões de código](padroes-de-codigo.md) |
 | fluxo de venda ou palavras da tela | [o negócio](../00-visao/o-negocio.md) e o [manual](../01-produto/manual.md) |
 | publicação | [publicação](../03-tecnico/publicacao.md) |
 | qualquer coisa | [lições aprendidas](licoes-aprendidas.md) |
